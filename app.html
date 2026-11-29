@@ -26965,7 +26965,7 @@ const handle = async (m, post) => {
         start(lastPick); }
       catch { say("Couldn't look that up just now. Check you're online and try again."); } };
     // where you are: your car, or you
-    const here = () => { const w = T.car?.in ? T.car.where?.() : null; return w && w.x != null ? [w.x, w.z] : [F.pos.x, F.pos.z]; };
+    const here = (ride = T.car?.in ? T.car.where?.() : null) => ride?.x != null ? [ride.x, ride.z] : [F.pos.x, F.pos.z];
     const clearParts = () => { try { parts?.remove(); } catch {} parts = null; pinAt = null; };
     const draw = (pts, pin) => { clearParts();
       // Older models only expose terrain height. Logan lifts its road shader higher than Moorooka.
@@ -27038,7 +27038,7 @@ const handle = async (m, post) => {
     G.stop = () => { if (route?.dest?.auto) T.car?.autoStop?.(); route = null; clearParts(); card.hidden = true; document.getElementById("bsGpsBtn")?.setAttribute("aria-pressed", "false"); };
     G.active = () => !!route;
     G.frame = force => { if (!route || dead) return; pinTick(); const now = performance.now(); if (!force && now - hudT < 250) return; hudT = now;
-      const R = route, [x, z] = here(), n = R.at.length; let bi = R.i, bd = Infinity, bt = 0;
+      const ride = T.car?.in ? T.car.where?.() : null, R = route, [x, z] = here(ride), n = R.at.length; let bi = R.i, bd = Infinity, bt = 0;
       for (let i = Math.max(0, R.i - 15); i < Math.min(n - 1, R.i + 80); i++) { const ax = R.pts[i * 2], az = R.pts[i * 2 + 1], dx = R.pts[i * 2 + 2] - ax, dz = R.pts[i * 2 + 3] - az, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2)), d = Math.hypot(x - ax - dx * t, z - az - dz * t);
         if (d < bd) { bd = d; bi = i; bt = t; } }
       R.i = bi; const along = R.at[bi] + (R.at[Math.min(n - 1, bi + 1)] - R.at[bi]) * bt, left = R.at[n - 1] - along, toDest = Math.hypot(R.dest.x - x, R.dest.z - z);
@@ -27055,6 +27055,23 @@ const handle = async (m, post) => {
       if (R.car !== !!T.car?.in && now - rerouteT > 1500) { rerouteT = now; start(R.dest); return; }  // got in or out of a car: driving keeps to the one-ways
       if (bd < 35) R.on = true;  // (off the route only counts once you've been on it: you may start off in a park)
       if (R.on && bd > 35) { if (!offT) offT = now; if (now - offT > 1500 && now - rerouteT > 3000) { rerouteT = now; offT = 0; start(R.dest); return; } } else offT = 0;
+      // Hint ground imagery along the actual driving lane through the bend. The renderer expires stale hints.
+      const renderer = T.pair?.cur;
+      if (cfg.place === "inv" && renderer?.setDrivingRouteHint && R.car && bd < 20 && ride?.kind === "car" && ride.speed > 0) {
+        const dir = ride.dir ?? ride.heading, fx = Math.sin(dir), fz = Math.cos(dir);
+        let ahead = Math.min(450, ride.speed * 1.8), hx, hz;
+        for (let j = bi; j + 1 < n; j++) {
+          const ax = R.pts[2 * j], az = R.pts[2 * j + 1], dx = R.pts[2 * j + 2] - ax, dz = R.pts[2 * j + 3] - az;
+          const length = Math.hypot(dx, dz), t = j === bi ? bt : 0, remaining = length * (1 - t);
+          if (remaining < 1e-5) continue;
+          if (hx === undefined && !(fx * dx + fz * dz >= 0.5 * length)) break;
+          const target = t + Math.min(ahead, remaining) / length;
+          hx = ax + dx * target; hz = az + dz * target;
+          ahead -= remaining;
+          if (ahead <= 0) break;
+        }
+        if (hx !== undefined) renderer.setDrivingRouteHint(hx, hz);
+      }
       const nx = R.turns.find(q => q.at > along + 3);
       cb.textContent = nx ? `${nx.text}` : `Arrive at ${to}`; cs.textContent = nx ? `in ${fmt(nx.at - along)} · ${fmt(left)} to ${to}` : `in ${fmt(left)}`;
       // the arrow: towards the line 25 m ahead, turned to how you're facing
