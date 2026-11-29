@@ -246,3 +246,36 @@ test("passing a moving car preserves along-lane speed on a glance and clears its
     assert.ok(approached && car.z>8 && car.v>30 && car.v<=32,JSON.stringify(car));
   }
 });
+
+test("a manual car can drive along a wall from a shallow overlap in forward and reverse",async()=>{
+  const {invCivicCollision}=await collision;
+  const {T,drive}=await world();
+  const grid=T.invStatic=invCivicCollision((x,z)=>[x,z],()=>false);
+  grid.worldBox(0,0,0,2,30);
+  for(const v of [10,-10]){
+    const car={...at(-1.95,0),dir:0,v,steer:0};
+    assert.ok(Math.abs(grid.depth(car.x,car.z,car.h,2.22,.98)-.03)<1e-9);
+    drive(car,v,1/60);
+    assert.ok(car.z*Math.sign(v)>.14,JSON.stringify(car));
+    assert.equal(grid.depth(car.x,car.z,car.h,2.22,.98),0);
+  }
+  const nose={...at(-3.19,0,Math.PI/2),dir:Math.PI/2,v:10,steer:0};
+  drive(nose,10,1/60);
+  assert.equal(nose.v,0);
+  assert.equal(nose.x,-3.19);
+  nose.v=-10;
+  drive(nose,-10,1/60);
+  assert.ok(nose.x < -3.34);
+  assert.equal(grid.depth(nose.x,nose.z,nose.h,2.22,.98),0);
+
+  const creep={...at(-1.95,0),dir:0,v:.6,steer:0};
+  drive(creep,.6,1/60);
+  assert.ok(Math.abs(creep.x+1.96)<1e-9);
+  assert.ok(Math.abs(creep.z-.01)<1e-9);
+
+  grid.worldBox(-2,2.4,0,2,.2);
+  const corner={...at(-1.95,0),dir:0,v:10,steer:0};
+  drive(corner,10,1/60);
+  assert.equal(corner.v,0);
+  assert.equal(corner.z,0);
+});

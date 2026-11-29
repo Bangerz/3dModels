@@ -30743,7 +30743,10 @@ const handle = async (m, post) => {
                 }
                 const sign = Math.sign(car.v), retained = Math.min(Math.abs(car.v),speed);
                 const scale = retained/speed, remaining = st*(1-fraction);
-                const sx = cx + tx*scale*remaining, sz = cz + tz*scale*remaining;
+                // A car can start slightly inside a wall. Ease its existing overlap out along
+                // the contact normal, bounded by this substep's travel, before testing the slide.
+                const push = solid && fraction === 0 ? Math.min(T.invStatic.depth(cx,cz,ch,length,width), retained*remaining) : 0;
+                const sx = cx + tx*scale*remaining + push*face.x, sz = cz + tz*scale*remaining + push*face.z;
                 const direction = Math.atan2(tx*sign,tz*sign);
                 // Recheck one remaining slide at the contact heading. A second obstacle ends
                 // this substep, so a wall corner or a neighbouring car cannot be crossed.
