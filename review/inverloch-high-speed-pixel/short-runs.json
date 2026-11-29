@@ -1,0 +1,1657 @@
+{
+  "groups": {
+    "handling60": {
+      "runs": {
+        "A1": {
+          "label": "handling60-A1",
+          "fileSHA256": "b7205e081cdbb6c3eca381eda97a6df4f998fb9eafc7baf49d21b7e684246f0e",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.01,
+              "Cuttriss passing traffic": 2.17,
+              "A'Beckett square impact": -13.46
+            },
+            "maxInputDelayMs": 10.8,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 35.5
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 23.6
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.9,
+            "p99Ms": 24.5,
+            "worstMs": 59.1,
+            "sceneFps": 59.683
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.086,
+            "virtualSkinC": 30.6532,
+            "batteryC": 29.2,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": null,
+          "runnerSensorPollOffsetsS": [
+            -10.23,
+            0.09
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 752
+          }
+        },
+        "B1": {
+          "label": "handling60-B1",
+          "fileSHA256": "274da5272557190eb656c84f17f8962bdc6c52a68cf4377c326fe262a4e1b984",
+          "assetSHA256": {
+            "host": "8afc05c9cd59ecc821778db91891479e4f4db857ecffcf0bb3fda7904fd09228",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 108.51,
+              "Cuttriss passing traffic": 114.92,
+              "A'Beckett square impact": 0.0
+            },
+            "maxInputDelayMs": 11,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 30.1
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 23.8
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 23.0,
+            "p99Ms": 24.294,
+            "worstMs": 42.2,
+            "sceneFps": 59.921
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.091,
+            "virtualSkinC": 32.380604,
+            "batteryC": 29.5,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": null,
+          "runnerSensorPollOffsetsS": [
+            -9.48,
+            0.09
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 755
+          }
+        },
+        "B2": {
+          "label": "handling60-B2",
+          "fileSHA256": "1f1510b8cd1d58d37641e9aa2e92968cacfedc49341180336fce3ec591805112",
+          "assetSHA256": {
+            "host": "8afc05c9cd59ecc821778db91891479e4f4db857ecffcf0bb3fda7904fd09228",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 108.53,
+              "Cuttriss passing traffic": 114.92,
+              "A'Beckett square impact": 0.0
+            },
+            "maxInputDelayMs": 9.6,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 31.8
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 24
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.9,
+            "p99Ms": 24.047,
+            "worstMs": 35.1,
+            "sceneFps": 59.921
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.081,
+            "virtualSkinC": 33.480297,
+            "batteryC": 29.5,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": null,
+          "runnerSensorPollOffsetsS": [
+            -9.05,
+            0.08
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 755
+          }
+        },
+        "A2": {
+          "label": "handling60-A2",
+          "fileSHA256": "dfd2bc4d85bad0f2169e47154ba5798a29cce1b08a5ad2cfea7d40e5789fe1cd",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": -12.69,
+              "Cuttriss passing traffic": 2.18,
+              "A'Beckett square impact": -13.48
+            },
+            "maxInputDelayMs": 10.8,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 30.2
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 23.9
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 23.0,
+            "p99Ms": 25.088,
+            "worstMs": 37.1,
+            "sceneFps": 59.921
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.078,
+            "virtualSkinC": 34.1832,
+            "batteryC": 29.5,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.236,
+            "virtualSkinC": 34.3674,
+            "batteryC": 29.7,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.74,
+            0.08,
+            13.84
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 755
+          }
+        },
+        "B3": {
+          "label": "handling60-B3",
+          "fileSHA256": "c6a778e3ce45f7d3ff3d3430c2412526105f0b1cd96d03544d2fc8ddb3014642",
+          "assetSHA256": {
+            "host": "8afc05c9cd59ecc821778db91891479e4f4db857ecffcf0bb3fda7904fd09228",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 108.51,
+              "Cuttriss passing traffic": 114.91,
+              "A'Beckett square impact": 0.0
+            },
+            "maxInputDelayMs": 11.1,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 25.9
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 24.8
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.9,
+            "p99Ms": 23.848,
+            "worstMs": 45.6,
+            "sceneFps": 59.841
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.065,
+            "virtualSkinC": 38.161003,
+            "batteryC": 32.4,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.337,
+            "virtualSkinC": 38.311604,
+            "batteryC": 32.4,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -10.03,
+            0.06,
+            13.94
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 754
+          }
+        },
+        "A3": {
+          "label": "handling60-A3",
+          "fileSHA256": "11987b46decce030c574eefc3f5574eb8b3a1a334b2e3c974038240ae2eb1b47",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.01,
+              "Cuttriss passing traffic": 1.98,
+              "A'Beckett square impact": -13.4
+            },
+            "maxInputDelayMs": 11.2,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 26.1
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 23.6
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.8,
+            "p99Ms": 24.049,
+            "worstMs": 43.7,
+            "sceneFps": 59.762
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.099,
+            "virtualSkinC": 38.5359,
+            "batteryC": 32.4,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.248,
+            "virtualSkinC": 38.6414,
+            "batteryC": 32.4,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.65,
+            0.1,
+            13.85
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 753
+          }
+        }
+      },
+      "meanPerRunFrameDeltaMs": {
+        "p95Ms": 0.033,
+        "p99Ms": -0.483,
+        "worstMs": -5.667
+      }
+    },
+    "handling30stall": {
+      "runs": {
+        "A1": {
+          "label": "handling30stall-A1",
+          "fileSHA256": "64577d15d153f41b68261fd6367db500f43b9104684d6344b25691f0aee047e8",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.02,
+              "Cuttriss passing traffic": 2.18,
+              "A'Beckett square impact": -13.4
+            },
+            "maxInputDelayMs": 11.6,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 51.2
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 123.7
+              }
+            },
+            "injectedStallMs": 90
+          },
+          "timing": {
+            "p95Ms": 35.6,
+            "p99Ms": 48.28,
+            "worstMs": 123.7,
+            "sceneFps": 29.762
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.086,
+            "virtualSkinC": 34.6878,
+            "batteryC": 29.7,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 0.371,
+            "virtualSkinC": 34.508804,
+            "batteryC": 29.7,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.49,
+            0.09,
+            12.97
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 375
+          }
+        },
+        "B1": {
+          "label": "handling30stall-B1",
+          "fileSHA256": "19d407fe4268ad2ea09ada880f8e430ca399d58528d8978421c9ec86349b29a5",
+          "assetSHA256": {
+            "host": "8afc05c9cd59ecc821778db91891479e4f4db857ecffcf0bb3fda7904fd09228",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 108.52,
+              "Cuttriss passing traffic": 114.92,
+              "A'Beckett square impact": 0.0
+            },
+            "maxInputDelayMs": 10.9,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 45.9
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 127.2
+              }
+            },
+            "injectedStallMs": 90
+          },
+          "timing": {
+            "p95Ms": 35.4,
+            "p99Ms": 45.826,
+            "worstMs": 127.2,
+            "sceneFps": 29.841
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.078,
+            "virtualSkinC": 34.5623,
+            "batteryC": 29.7,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 0.295,
+            "virtualSkinC": 34.5954,
+            "batteryC": 29.7,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.19,
+            0.08,
+            12.9
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 376
+          }
+        }
+      },
+      "meanPerRunFrameDeltaMs": {
+        "p95Ms": -0.2,
+        "p99Ms": -2.454,
+        "worstMs": 3.5
+      }
+    },
+    "terrain60": {
+      "runs": {
+        "A1": {
+          "label": "terrain60-A1",
+          "fileSHA256": "2a753420888f2a14267eb9d14f085c81e333bc20041441dde4012a5651b2afcb",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.01,
+              "Cuttriss passing traffic": 2.17,
+              "A'Beckett square impact": -13.42
+            },
+            "maxInputDelayMs": 10.2,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 27.4
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 23.9
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 23.235,
+            "p99Ms": 25.029,
+            "worstMs": 43,
+            "sceneFps": 59.921
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.094,
+            "virtualSkinC": 34.771503,
+            "batteryC": 30.1,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.274,
+            "virtualSkinC": 35.0389,
+            "batteryC": 30.1,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.07,
+            0.09,
+            13.87
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 755
+          }
+        },
+        "B1": {
+          "label": "terrain60-B1",
+          "fileSHA256": "b813e123580390096d281ef0a94afafe26c3d0c5e388ead8720ccd778f9dde53",
+          "assetSHA256": {
+            "host": "0f81931ed97ba394e2f4187ac971e52d3ddbcbf07624e4917341dff0fd725b77",
+            "model": "233fb39986a4f958c00e4645922fa6322301c6f9d0a12538cecedb433817b881",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.01,
+              "Cuttriss passing traffic": 1.99,
+              "A'Beckett square impact": -13.37
+            },
+            "maxInputDelayMs": 9.6,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 33,
+                "intermediateWeightRows": 30,
+                "broadbeachIntermediateRows": 15,
+                "broadbeachFullyShown": true,
+                "worstMs": 32.1
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 71,
+                "intermediateWeightRows": 66,
+                "broadbeachIntermediateRows": 30,
+                "broadbeachFullyShown": true,
+                "worstMs": 24.3
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.8,
+            "p99Ms": 24.592,
+            "worstMs": 42.3,
+            "sceneFps": 59.841
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.093,
+            "virtualSkinC": 35.462906,
+            "batteryC": 30.1,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.349,
+            "virtualSkinC": 35.658104,
+            "batteryC": 30.1,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -8.94,
+            0.09,
+            13.95
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 754
+          }
+        },
+        "B2": {
+          "label": "terrain60-B2",
+          "fileSHA256": "ebf0574286611b7922f04c75f9f4f6d816dad09ee9dae8f6bd907def0d82130b",
+          "assetSHA256": {
+            "host": "0f81931ed97ba394e2f4187ac971e52d3ddbcbf07624e4917341dff0fd725b77",
+            "model": "233fb39986a4f958c00e4645922fa6322301c6f9d0a12538cecedb433817b881",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.01,
+              "Cuttriss passing traffic": 1.98,
+              "A'Beckett square impact": -13.39
+            },
+            "maxInputDelayMs": 10.7,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 32,
+                "intermediateWeightRows": 29,
+                "broadbeachIntermediateRows": 15,
+                "broadbeachFullyShown": true,
+                "worstMs": 37.4
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 70,
+                "intermediateWeightRows": 65,
+                "broadbeachIntermediateRows": 30,
+                "broadbeachFullyShown": true,
+                "worstMs": 24.6
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.7,
+            "p99Ms": 24.3,
+            "worstMs": 41.8,
+            "sceneFps": 59.921
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.106,
+            "virtualSkinC": 35.8291,
+            "batteryC": 30.1,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.256,
+            "virtualSkinC": 36.179104,
+            "batteryC": 30.6,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.84,
+            0.11,
+            13.86
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 755
+          }
+        },
+        "A2": {
+          "label": "terrain60-A2",
+          "fileSHA256": "85bb5e4d07b7b7982f1764afd4aa4d1cbc017ed783bc26faedfa0387089fa837",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.01,
+              "Cuttriss passing traffic": 1.98,
+              "A'Beckett square impact": -13.38
+            },
+            "maxInputDelayMs": 11.3,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 32.2
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 39.7
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.835,
+            "p99Ms": 24.688,
+            "worstMs": 39.7,
+            "sceneFps": 59.921
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.085,
+            "virtualSkinC": 36.3483,
+            "batteryC": 30.6,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.214,
+            "virtualSkinC": 36.678402,
+            "batteryC": 30.6,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.48,
+            0.08,
+            13.81
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 755
+          }
+        }
+      },
+      "meanPerRunFrameDeltaMs": {
+        "p95Ms": -0.285,
+        "p99Ms": -0.413,
+        "worstMs": 0.7
+      }
+    },
+    "grade60": {
+      "runs": {
+        "A1": {
+          "label": "grade60-A1",
+          "fileSHA256": "5cf198b1f9c350de02056081860aeae67e96ab83950af6eec81726ff5c812fba",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "b6cde1c155f8ecde34cc834d4f3ebf56408459b8f9810893c7ce9eb81df4801b",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "jointRiseMm": {
+              "-2": 79.819,
+              "0": 80.574,
+              "2": 80.511
+            },
+            "speedKmh": 85.5,
+            "heaveMm": 40.85,
+            "pitchRateDegS": 21.35,
+            "seamWorstMs": 26.6
+          },
+          "timing": {
+            "p95Ms": 22.97,
+            "p99Ms": 26.431,
+            "worstMs": 26.6,
+            "sceneFps": 60
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.099,
+            "virtualSkinC": 36.751003,
+            "batteryC": 30.6,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 0.671,
+            "virtualSkinC": 36.940403,
+            "batteryC": 30.6,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.22,
+            0.1,
+            2.42
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 105
+          }
+        },
+        "B1": {
+          "label": "grade60-B1",
+          "fileSHA256": "c010cae41e61f1d4e9b4e4f1fd32957f74a7ca4d12e57b905eed6b703d1e8c3e",
+          "assetSHA256": {
+            "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+            "model": "716955073a0e1b56e63ea179034b2aa3721091887b06076b5e7498d9ae81fd96",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "b6cde1c155f8ecde34cc834d4f3ebf56408459b8f9810893c7ce9eb81df4801b",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "jointRiseMm": {
+              "-2": 0.531,
+              "0": 0.585,
+              "2": 0.532
+            },
+            "speedKmh": 85.5,
+            "heaveMm": 10.1,
+            "pitchRateDegS": 4.88,
+            "seamWorstMs": 23.3
+          },
+          "timing": {
+            "p95Ms": 22.5,
+            "p99Ms": 23.097,
+            "worstMs": 23.3,
+            "sceneFps": 60
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.092,
+            "virtualSkinC": 37.0457,
+            "batteryC": 30.6,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 0.691,
+            "virtualSkinC": 37.2162,
+            "batteryC": 31.2,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -8.77,
+            0.09,
+            2.44
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 105
+          }
+        }
+      },
+      "meanPerRunFrameDeltaMs": {
+        "p95Ms": -0.47,
+        "p99Ms": -3.334,
+        "worstMs": -3.3
+      }
+    },
+    "integrated60": {
+      "runs": {
+        "A1": {
+          "label": "integrated60-A1",
+          "fileSHA256": "91082a32d307f7d4f730d412dce0987f455fd015428f70bcc60fb2797438ccb3",
+          "assetSHA256": {
+            "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.01,
+              "Cuttriss passing traffic": 1.98,
+              "A'Beckett square impact": -13.47
+            },
+            "maxInputDelayMs": 9.9,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 31.7
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 23.8
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.8,
+            "p99Ms": 25.844,
+            "worstMs": 46.4,
+            "sceneFps": 59.841
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.088,
+            "virtualSkinC": 37.2962,
+            "batteryC": 31.2,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.446,
+            "virtualSkinC": 37.4309,
+            "batteryC": 31.2,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.97,
+            0.09,
+            14.05
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 754
+          }
+        },
+        "B1": {
+          "label": "integrated60-B1",
+          "fileSHA256": "4b800714a38c1623b1c97fb39538f54002f2c54da3e15e5199ab44d615aa3924",
+          "assetSHA256": {
+            "host": "30b0955e67a4501ed1bb4a5be85ade4f70b7d61c60452f0c31b8c0999f65b21a",
+            "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 108.51,
+              "Cuttriss passing traffic": 114.91,
+              "A'Beckett square impact": 0.0
+            },
+            "maxInputDelayMs": 11.3,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 32,
+                "intermediateWeightRows": 29,
+                "broadbeachIntermediateRows": 15,
+                "broadbeachFullyShown": true,
+                "worstMs": 34.7
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 68,
+                "intermediateWeightRows": 63,
+                "broadbeachIntermediateRows": 30,
+                "broadbeachFullyShown": true,
+                "worstMs": 40.7
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 22.9,
+            "p99Ms": 23.747,
+            "worstMs": 40.7,
+            "sceneFps": 59.921
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.087,
+            "virtualSkinC": 37.7079,
+            "batteryC": 31.2,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.166,
+            "virtualSkinC": 37.754604,
+            "batteryC": 31.2,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -10.26,
+            0.09,
+            13.77
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "411x758": 755
+          }
+        },
+        "B2": {
+          "label": "integrated60-B2",
+          "fileSHA256": "703dc10130964c8756818f856399688e1cce0b19aae0b4f94f4e815a499682d8",
+          "assetSHA256": {
+            "host": "30b0955e67a4501ed1bb4a5be85ade4f70b7d61c60452f0c31b8c0999f65b21a",
+            "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 108.51,
+              "Cuttriss passing traffic": 114.91,
+              "A'Beckett square impact": 0.0
+            },
+            "maxInputDelayMs": 12.8,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 32,
+                "intermediateWeightRows": 29,
+                "broadbeachIntermediateRows": 15,
+                "broadbeachFullyShown": true,
+                "worstMs": 27.1
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 73,
+                "intermediateWeightRows": 68,
+                "broadbeachIntermediateRows": 29,
+                "broadbeachFullyShown": true,
+                "worstMs": 39.6
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 23.0,
+            "p99Ms": 24.792,
+            "worstMs": 39.6,
+            "sceneFps": 60
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.094,
+            "virtualSkinC": 37.152603,
+            "batteryC": 31.8,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.24,
+            "virtualSkinC": 37.434303,
+            "batteryC": 31.8,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.24,
+            0.09,
+            13.84
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 756
+          }
+        },
+        "A2": {
+          "label": "integrated60-A2",
+          "fileSHA256": "ff6e4ab801b7241e7874a2374a948aeedcd4f2127654e2934250fc1b62d855a1",
+          "assetSHA256": {
+            "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+            "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+            "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+            "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+          },
+          "inputsSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+          "settings": [
+            "Chrome/157.0.8103.78",
+            "17",
+            "128",
+            "0",
+            "Physical size: 1080x2400",
+            "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+            [
+              411,
+              758
+            ],
+            [
+              412,
+              915
+            ],
+            [
+              534,
+              985
+            ],
+            2.625,
+            "portrait-primary",
+            "-536_-1414",
+            2
+          ],
+          "result": {
+            "npcSideClosingMps": 3.36,
+            "npcMotionMps": 10,
+            "after250Kmh": {
+              "A'Beckett fence scrape": 105.03,
+              "Cuttriss passing traffic": 2.18,
+              "A'Beckett square impact": -13.39
+            },
+            "maxInputDelayMs": 10.1,
+            "bends": {
+              "Cuttriss bend": {
+                "slotChangeRows": 3,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 31.7
+              },
+              "Cuttriss boosted bend": {
+                "slotChangeRows": 6,
+                "intermediateWeightRows": 0,
+                "broadbeachIntermediateRows": 0,
+                "broadbeachFullyShown": true,
+                "worstMs": 31.8
+              }
+            },
+            "injectedStallMs": 0
+          },
+          "timing": {
+            "p95Ms": 23.1,
+            "p99Ms": 25.2,
+            "worstMs": 32.3,
+            "sceneFps": 59.841
+          },
+          "virtualSkinStart": {
+            "offsetSeconds": 0.082,
+            "virtualSkinC": 37.7526,
+            "batteryC": 31.8,
+            "thermalStatus": 0
+          },
+          "virtualSkinEnd": {
+            "offsetSeconds": 1.275,
+            "virtualSkinC": 37.958103,
+            "batteryC": 31.8,
+            "thermalStatus": 0
+          },
+          "runnerSensorPollOffsetsS": [
+            -9.66,
+            0.08,
+            13.88
+          ],
+          "runThermalStatusMax": 0,
+          "sampleErrors": [],
+          "assetErrors": [],
+          "wakeLock": true,
+          "buffers": {
+            "534x985": 754
+          }
+        }
+      },
+      "meanPerRunFrameDeltaMs": {
+        "p95Ms": -0.0,
+        "p99Ms": -1.252,
+        "worstMs": 0.8
+      }
+    }
+  },
+  "gaps": {},
+  "invalid": {}
+}

@@ -1,0 +1,449 @@
+{
+  "gps": {
+    "A": {
+      "total": {
+        "count": 392,
+        "fps": 59.39,
+        "p95": 23.45,
+        "p99": 25.06,
+        "worst": 47.3,
+        "over50ms": 0
+      },
+      "first": {
+        "count": 195,
+        "fps": 59.09,
+        "p95": 23.63,
+        "p99": 28.82,
+        "worst": 46.7,
+        "over50ms": 0
+      },
+      "last": {
+        "count": 197,
+        "fps": 59.7,
+        "p95": 23.1,
+        "p99": 23.6,
+        "worst": 47.3,
+        "over50ms": 0
+      },
+      "windowS": 3.3,
+      "therm": [
+        {
+          "timeS": -10.05,
+          "skinC": 38.64,
+          "batteryC": 32.4,
+          "status": 0
+        },
+        {
+          "timeS": 0.08,
+          "skinC": 38.81,
+          "batteryC": 32.4,
+          "status": 0
+        },
+        {
+          "timeS": 7.53,
+          "skinC": 38.88,
+          "batteryC": 32.8,
+          "status": 0
+        }
+      ],
+      "startTemp": {
+        "timeS": 0.08,
+        "skinC": 38.81,
+        "batteryC": 32.4,
+        "status": 0
+      },
+      "endTemp": {
+        "timeS": 7.53,
+        "skinC": 38.88,
+        "batteryC": 32.8,
+        "status": 0
+      },
+      "peakTemp": 38.88,
+      "maxThermalStatus": 0,
+      "hashes": {
+        "host": "648a168f90a313d798f7be197d6b4f9812b8bf4a29252843fe94cecf6b9c73bd",
+        "model": "233fb39986a4f958c00e4645922fa6322301c6f9d0a12538cecedb433817b881",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "sceneFps": 59.545,
+      "missedInputs": 0,
+      "checks": 2,
+      "sampleErrors": [],
+      "requestErrors": [],
+      "buffers": {
+        "534x985": 393
+      }
+    },
+    "B": {
+      "total": {
+        "count": 394,
+        "fps": 59.7,
+        "p95": 23.4,
+        "p99": 24.12,
+        "worst": 47,
+        "over50ms": 0
+      },
+      "first": {
+        "count": 197,
+        "fps": 59.7,
+        "p95": 22.82,
+        "p99": 23.82,
+        "worst": 24.9,
+        "over50ms": 0
+      },
+      "last": {
+        "count": 197,
+        "fps": 59.7,
+        "p95": 23.6,
+        "p99": 24.13,
+        "worst": 47,
+        "over50ms": 0
+      },
+      "windowS": 3.3,
+      "therm": [
+        {
+          "timeS": -9.16,
+          "skinC": 38.88,
+          "batteryC": 32.8,
+          "status": 0
+        },
+        {
+          "timeS": 0.1,
+          "skinC": 39.07,
+          "batteryC": 32.8,
+          "status": 1
+        },
+        {
+          "timeS": 7.57,
+          "skinC": 39.08,
+          "batteryC": 32.8,
+          "status": 1
+        }
+      ],
+      "startTemp": {
+        "timeS": 0.1,
+        "skinC": 39.07,
+        "batteryC": 32.8,
+        "status": 1
+      },
+      "endTemp": {
+        "timeS": 7.57,
+        "skinC": 39.08,
+        "batteryC": 32.8,
+        "status": 1
+      },
+      "peakTemp": 39.08,
+      "maxThermalStatus": 1,
+      "hashes": {
+        "host": "0f81931ed97ba394e2f4187ac971e52d3ddbcbf07624e4917341dff0fd725b77",
+        "model": "233fb39986a4f958c00e4645922fa6322301c6f9d0a12538cecedb433817b881",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "sceneFps": 59.848,
+      "missedInputs": 0,
+      "checks": 2,
+      "sampleErrors": [],
+      "requestErrors": [],
+      "buffers": {
+        "534x985": 395
+      }
+    },
+    "routeVertices": 83,
+    "controlTrace": "c19f3f4e38172ce9e1a4668f73d53cbb327ded06e1de912266613507133f2d74",
+    "hintCalls": [
+      0,
+      24
+    ],
+    "distanceM": [
+      57.79,
+      82.02
+    ]
+  },
+  "warm": {
+    "A": {
+      "total": {
+        "count": 10528,
+        "fps": 59.68,
+        "p95": 22.6,
+        "p99": 24.1,
+        "worst": 308.8,
+        "over50ms": 6
+      },
+      "first": {
+        "count": 2393,
+        "fps": 59.83,
+        "p95": 22.7,
+        "p99": 23.9,
+        "worst": 82.1,
+        "over50ms": 2
+      },
+      "last": {
+        "count": 2388,
+        "fps": 59.7,
+        "p95": 22.7,
+        "p99": 24.9,
+        "worst": 29.9,
+        "over50ms": 0
+      },
+      "windowS": 40.0,
+      "therm": [
+        {
+          "timeS": -9.21,
+          "skinC": 39.08,
+          "batteryC": 32.8,
+          "status": 1
+        },
+        {
+          "timeS": 0.1,
+          "skinC": 39.26,
+          "batteryC": 32.8,
+          "status": 1
+        },
+        {
+          "timeS": 16.07,
+          "skinC": 39.31,
+          "batteryC": 32.8,
+          "status": 1
+        },
+        {
+          "timeS": 31.71,
+          "skinC": 39.31,
+          "batteryC": 33.4,
+          "status": 1
+        },
+        {
+          "timeS": 47.36,
+          "skinC": 39.36,
+          "batteryC": 33.4,
+          "status": 1
+        },
+        {
+          "timeS": 62.93,
+          "skinC": 39.47,
+          "batteryC": 33.4,
+          "status": 1
+        },
+        {
+          "timeS": 78.73,
+          "skinC": 39.71,
+          "batteryC": 33.4,
+          "status": 1
+        },
+        {
+          "timeS": 94.4,
+          "skinC": 39.76,
+          "batteryC": 33.9,
+          "status": 1
+        },
+        {
+          "timeS": 110.1,
+          "skinC": 39.85,
+          "batteryC": 33.9,
+          "status": 1
+        },
+        {
+          "timeS": 125.72,
+          "skinC": 39.97,
+          "batteryC": 33.9,
+          "status": 1
+        },
+        {
+          "timeS": 141.6,
+          "skinC": 40.08,
+          "batteryC": 33.9,
+          "status": 1
+        },
+        {
+          "timeS": 157.26,
+          "skinC": 40.19,
+          "batteryC": 34.3,
+          "status": 1
+        },
+        {
+          "timeS": 172.91,
+          "skinC": 40.29,
+          "batteryC": 34.3,
+          "status": 1
+        },
+        {
+          "timeS": 177.39,
+          "skinC": 40.32,
+          "batteryC": 34.3,
+          "status": 1
+        }
+      ],
+      "startTemp": {
+        "timeS": 0.1,
+        "skinC": 39.26,
+        "batteryC": 32.8,
+        "status": 1
+      },
+      "endTemp": {
+        "timeS": 177.39,
+        "skinC": 40.32,
+        "batteryC": 34.3,
+        "status": 1
+      },
+      "peakTemp": 40.32,
+      "maxThermalStatus": 1,
+      "hashes": {
+        "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+        "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "sceneFps": 59.688,
+      "missedInputs": 0,
+      "checks": 70,
+      "sampleErrors": [],
+      "requestErrors": [],
+      "buffers": {
+        "534x985": 10529
+      }
+    },
+    "B": {
+      "total": {
+        "count": 10551,
+        "fps": 59.81,
+        "p95": 22.7,
+        "p99": 24.2,
+        "worst": 136.2,
+        "over50ms": 1
+      },
+      "first": {
+        "count": 2397,
+        "fps": 59.92,
+        "p95": 22.8,
+        "p99": 23.9,
+        "worst": 40.3,
+        "over50ms": 0
+      },
+      "last": {
+        "count": 2384,
+        "fps": 59.6,
+        "p95": 22.8,
+        "p99": 26.92,
+        "worst": 31.3,
+        "over50ms": 0
+      },
+      "windowS": 40.0,
+      "therm": [
+        {
+          "timeS": -9.83,
+          "skinC": 38.93,
+          "batteryC": 34.6,
+          "status": 1
+        },
+        {
+          "timeS": 0.08,
+          "skinC": 38.88,
+          "batteryC": 34.6,
+          "status": 1
+        },
+        {
+          "timeS": 15.87,
+          "skinC": 39.24,
+          "batteryC": 34.6,
+          "status": 1
+        },
+        {
+          "timeS": 31.5,
+          "skinC": 39.54,
+          "batteryC": 34.6,
+          "status": 1
+        },
+        {
+          "timeS": 47.14,
+          "skinC": 39.72,
+          "batteryC": 34.8,
+          "status": 1
+        },
+        {
+          "timeS": 62.85,
+          "skinC": 39.88,
+          "batteryC": 34.8,
+          "status": 1
+        },
+        {
+          "timeS": 78.66,
+          "skinC": 39.97,
+          "batteryC": 34.8,
+          "status": 1
+        },
+        {
+          "timeS": 94.35,
+          "skinC": 40.07,
+          "batteryC": 34.8,
+          "status": 1
+        },
+        {
+          "timeS": 110.02,
+          "skinC": 40.18,
+          "batteryC": 34.9,
+          "status": 1
+        },
+        {
+          "timeS": 125.68,
+          "skinC": 40.32,
+          "batteryC": 34.9,
+          "status": 1
+        },
+        {
+          "timeS": 141.54,
+          "skinC": 40.48,
+          "batteryC": 35.1,
+          "status": 1
+        },
+        {
+          "timeS": 157.22,
+          "skinC": 40.54,
+          "batteryC": 35.1,
+          "status": 1
+        },
+        {
+          "timeS": 172.95,
+          "skinC": 40.63,
+          "batteryC": 35.1,
+          "status": 1
+        },
+        {
+          "timeS": 177.42,
+          "skinC": 40.63,
+          "batteryC": 35.1,
+          "status": 1
+        }
+      ],
+      "startTemp": {
+        "timeS": 0.08,
+        "skinC": 38.88,
+        "batteryC": 34.6,
+        "status": 1
+      },
+      "endTemp": {
+        "timeS": 177.42,
+        "skinC": 40.63,
+        "batteryC": 35.1,
+        "status": 1
+      },
+      "peakTemp": 40.63,
+      "maxThermalStatus": 1,
+      "hashes": {
+        "host": "30b0955e67a4501ed1bb4a5be85ade4f70b7d61c60452f0c31b8c0999f65b21a",
+        "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "sceneFps": 59.819,
+      "missedInputs": 0,
+      "checks": 70,
+      "sampleErrors": [],
+      "requestErrors": [],
+      "buffers": {
+        "534x985": 10552
+      }
+    },
+    "controlTrace": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a"
+  }
+}
