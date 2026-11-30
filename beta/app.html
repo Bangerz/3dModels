@@ -1280,6 +1280,7 @@ body.bstown .bs-ud { top: auto; right: auto; left: 50%; bottom: calc(22px + env(
 .bs-upchip { position: absolute; top: calc(98px + env(safe-area-inset-top)); left: 16px; z-index: 2; padding: 4px 10px; border-radius: 12px; pointer-events: none; background: rgba(20, 22, 34, 0.72); color: #fff; font: 600 0.74rem/1.3 var(--ui); white-space: nowrap; }
 .bs-upchip b { font-weight: 600; }
 .bs-upchip .bs-upshort { display: block; font-weight: 500; opacity: 0.86; }
+.bs-upchip .bs-upmob { display: none; }
 .bs-upchip[hidden], body.bsheld .bs-upchip { display: none; }
 #bsMeBtn.bsteal { animation: bsTealFlash 0.6s ease-in-out 4; }  /* getting into a car: Settings flashes teal four times */
 @keyframes bsTealFlash { 50% { background: #14b8a6; color: #fff; box-shadow: 0 0 12px #14b8a6; } }
@@ -1907,6 +1908,8 @@ body.bsme .bs-height, body.bstown.bsme .bs-height { left: 16px; top: calc(62px +
   body.bstown:has(.bs-upchip:not([hidden])) .bs-ptr { max-width: calc(50% - 22px); }
   body.bstown .bs-upchip:not(.open) { height: auto; padding: 5px 14px; line-height: 1.3; border-radius: 14px; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
   body.bstown .bs-upchip.open { border-radius: 19px; padding: 9px 14px; }
+  /* just the short words on a phone or tablet: Fast acceleration, Sharp turning (Ash, 1 December 2026) */
+  .bs-upchip .bs-upfull, .bs-upchip .bs-upshort { display: none; } .bs-upchip .bs-upmob { display: inline; }
   .bs-gps, .bs-race { left: 16px; right: 16px; width: auto; max-width: none; transform: none; }
   .bs-gps > div { flex: 1 1 auto; }
 }
@@ -9882,12 +9885,13 @@ const handle = async (m, post) => {
     // the loading screen goes once the town's up, the view has held still for a moment and (where the model can say so, as
     // Logan's does) everything around you is in, so nothing pops in as it lifts (or if it didn't start)
     // (and it stays up until the game runs smoothly: Ash, 20 November 2026, "initially when the game loads it's too laggy, perhaps more
-    // time on the spinner". While it's up, every frame's time is noted; it lifts once the last 60 frames (a second, at 60 a second) have no hitch in them, a frame
-    // no longer than twice the usual and at most 70 ms usual, or after 15 seconds whatever happens. Only frames are counted: nothing in
+    // time on the spinner". While it's up, every frame's time is noted; it lifts once the last 90 frames (1.5 s, at 60 a second) have no hitch in them, a frame
+    // no longer than twice the usual and at most 70 ms usual, and not before 3.5 s, or after 20 seconds whatever happens. Ash, 1 December 2026: "Keep the
+    // spinner going a little longer so you can preload the game a bit as is jerky at start": it was 60 frames, 1.5 s and 15 s. Only frames are counted: nothing in
     // the loading itself, or in what's fetched or when, is changed)
     { let onAt = 0, last = "", still = 0, raf = 0, prev = 0; const ft = [];
-      const tick = t => { if (prev) { ft.push(t - prev); if (ft.length > 60) ft.shift(); } prev = t; raf = exLoad ? requestAnimationFrame(tick) : 0; };
-      const smooth = () => { if (ft.length < 60) return false; const s = [...ft].sort((a, b) => a - b), med = s[30]; return med < 70 && s[59] < Math.max(60, med * 2); };
+      const tick = t => { if (prev) { ft.push(t - prev); if (ft.length > 90) ft.shift(); } prev = t; raf = exLoad ? requestAnimationFrame(tick) : 0; };
+      const smooth = () => { if (ft.length < 90) return false; const s = [...ft].sort((a, b) => a - b), med = s[45]; return med < 70 && s[89] < Math.max(60, med * 2); };
       const done = () => { cancelAnimationFrame(raf); exLoadDone(); };
       const watch = () => {
         if (BS.town !== T || T.dead || Date.now() - t0 > (cfg.wait || 45000)) { done(); return; }
@@ -9895,7 +9899,7 @@ const handle = async (m, post) => {
           if (!onAt) { onAt = at; raf = requestAnimationFrame(tick); const sm = exLoad?.querySelector("small"); if (sm) sm.textContent = "Nearly there: getting the streets ready"; }
           const k = F ? [F.pos.x, F.pos.y, F.pos.z, F.yaw, F.pitch].map(v => v.toFixed(2)).join() : "";
           if (k !== last) { last = k; still = at; }
-          if (at - onAt > 1500 && at - still > 400 && (!T.model?.settled || T.model.settled() || at - onAt > 8000) && (smooth() || at - onAt > 15000)) { done(); return; } }
+          if (at - onAt > 3500 && at - still > 400 && (!T.model?.settled || T.model.settled() || at - onAt > 10000) && (smooth() || at - onAt > 20000)) { done(); return; } }
         setTimeout(watch, 120); };
       setTimeout(watch, 120); }
     const t0 = Date.now(), go = () => {
@@ -24302,6 +24306,10 @@ const handle = async (m, post) => {
       refill: `Your car: boost refills in ${to(r.boostBack, r.boostBack / PERK_X.refill, " s")}`,
       grip: `Your car: turning ${to(r.carTurn, r.carTurn * PERK_X.grip, "%")}, turning circle ${to(circle(r.carTurn), circle(r.carTurn * PERK_X.grip), " m")}, at 60 km/h ${to(atSpeed(r.carTurn, 1.2), atSpeed(r.carTurn * PERK_X.grip, PERK_X.gripFade), "\u00b0")} a second, handbrake spin ${to(r.slideTurn, r.slideTurn * PERK_X.gripSlide, "\u00b0")} a second` }[id] || ""; };
   // each upgrade in a few words, shown beside its name on the chip while you drive, run or fly (Ash, 21 November 2026)
+  // on a phone or tablet the badge says only this, in a couple of words, with no line under it (Ash, 1 December 2026: "Instead of launch
+  // control make it shorter on mobile just fast acceleration, sharp turning etc. no subline")
+  const UP_MOB = { turbo: "Strong boost", launch: "Fast acceleration", nitro: "Long boost", refill: "Fast boost refill", grip: "Sharp turning",
+    speedy: "Fast running", springy: "High jumps", climber: "Fast climbing", glider: "Slow falling", wings: "Fast flying", flap: "Fast climbing", glide: "Long glides", dive: "Fast diving" };
   const UP_SHORT = { turbo: "much stronger boost", launch: "fast acceleration", nitro: "boost lasts 3x as long", refill: "boost refills 5x faster", grip: "much sharper turns",
     speedy: "runs faster", springy: "jumps twice as high", climber: "climbs 3x as fast", glider: "floats down slowly",
     wings: "flies faster", flap: "climbs twice as fast", glide: "glides much further", dive: "dives much faster" };
@@ -25755,12 +25763,16 @@ const handle = async (m, post) => {
       // Arlo: a few steps across the lawn, a sniff, then off again (only moved while he moves); his tail goes when you're near
       const ME = F.home || { x: F.pos.x, z: F.pos.z, yaw: F.yaw };  // (in Explore mode Arlo stays with your player)
       let d = Math.hypot(ME.x - dog.x, ME.z - dog.z);
-      if (dog.follow && d > 50) { const fx = -Math.sin(ME.yaw), fz = -Math.cos(ME.yaw); dog.x = ME.x - fx * 4; dog.z = ME.z - fz * 4; dog.h = ME.yaw + Math.PI; d = 4; T.snd?.woof?.(); }  // always catches up
+      if (dog.follow && d > 50) { const fx = -Math.sin(ME.yaw), fz = -Math.cos(ME.yaw); dog.x = ME.x + fx * 8; dog.z = ME.z + fz * 8; dog.h = ME.yaw + Math.PI; d = 8; T.snd?.woof?.(); }  // always catches up
       { const show = dog.follow || (d < 12 && !!T.walk && !T.car?.in);  /* (only by his lawn again: Ash, 16 November 2026, "Arlo only available from my house plz") */ if (arloBtn.hidden === show) arloBtn.hidden = !show; const tx = dog.follow ? "Arlo, home" : "Arlo, come!"; if (arloBtn.textContent !== tx) arloBtn.textContent = tx; }
       if (d > 260 || up > 220) { if (dogShown) { for (let i = 0; i < 2; i++) ap.setMatrix(i, FAR.slice()); dogShown = false; } return; }
       let pet = !dogShown; dogShown = true;
       if (dog.follow) { const fx = -Math.sin(ME.yaw), fz = -Math.cos(ME.yaw), rx = Math.cos(ME.yaw), rz = -Math.sin(ME.yaw);
-        if ((dog.offT -= dt) <= 0) { dog.offT = 2.5 + Math.random() * 4; const r = Math.random(); dog.off = [r < 0.45 ? 3 + Math.random() * 5 : r < 0.85 ? -(2 + Math.random() * 4) : 1, (Math.random() - 0.5) * 3]; }
+        // (a little way off, out where you can see him: mostly 7 to 11 m ahead, sometimes 5 to 7 m ahead and off to one side, never behind you
+        // or at your feet, where he's under the bottom of the view. Ash, 1 December 2026, "Arlo comes too close, I want him to stay a tiny bit
+        // back so i can see him")
+        if ((dog.offT -= dt) <= 0) { dog.offT = 2.5 + Math.random() * 4; const r = Math.random(), side = Math.random() < 0.5 ? -1 : 1;
+          dog.off = r < 0.65 ? [7 + Math.random() * 4, (Math.random() - 0.5) * 3] : [5 + Math.random() * 2.5, side * (2 + Math.random() * 1.5)]; }
         const tx = ME.x + fx * dog.off[0] + rx * dog.off[1], tz = ME.z + fz * dog.off[0] + rz * dog.off[1], ex = tx - dog.x, ez = tz - dog.z, L = Math.hypot(ex, ez);
         if (L > 0.35) { const sp = Math.min(L * 2, L > 10 ? 16 : 9), st = Math.min(L, sp * dt), hw = wrap(Math.atan2(ex, ez) - dog.h);
           dog.h += hw * Math.min(1, dt * 10); dog.x += ex / L * st; dog.z += ez / L * st; dog.bob = 0.05 * Math.abs(Math.sin(t * 17)); }
@@ -27557,9 +27569,11 @@ const handle = async (m, post) => {
     // Sprint on a phone (Pandy's cordial): held, like Boost
     const sprint = document.createElement("button"); sprint.type = "button"; sprint.className = "bs-fly-x bs-sprint"; sprint.textContent = "Sprint"; sprint.hidden = true; ($("bsFly") || box).append(sprint);
     const hold = on => e => { BS.fly.sprint = on; sprint.classList.toggle("on", on); e.preventDefault(); };
-    sprint.addEventListener("pointerdown", hold(true)); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) sprint.addEventListener(ev, hold(false));
+    // (every game button's pointer listeners are passive on a phone, like the sticks': one that could cancel makes an iPhone wait for the page
+    // whenever a thumb lands on it, and under lag it cancels the other thumb on the Move stick. Ash, 1 December 2026, "Joystick bug back")
+    sprint.addEventListener("pointerdown", hold(true), { passive: BS_PASSIVE }); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) sprint.addEventListener(ev, hold(false), { passive: BS_PASSIVE });
     const jumpB = document.createElement("button"); jumpB.type = "button"; jumpB.className = "bs-fly-x bs-sprint bs-jumpb"; jumpB.textContent = "Jump"; jumpB.hidden = true; ($("bsFly") || box).append(jumpB);
-    const jhold = on => e => { BS.fly.jumpBtn = on; e.preventDefault(); }; jumpB.addEventListener("pointerdown", jhold(true)); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) jumpB.addEventListener(ev, jhold(false));
+    const jhold = on => e => { BS.fly.jumpBtn = on; e.preventDefault(); }; jumpB.addEventListener("pointerdown", jhold(true), { passive: BS_PASSIVE }); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) jumpB.addEventListener(ev, jhold(false), { passive: BS_PASSIVE });
     // while drunk: a pointer to the doctor at the Moorooka Medical Hub, with how far (Ash, 16 November 2026: "If I get drunk show a pointer to the dr")
     const ptr = document.createElement("div"); ptr.className = "bs-ptr"; ptr.hidden = true; ptr.innerHTML = '<span class="bs-ptr-a" aria-hidden="true">\u27a4</span> <span class="bs-ptr-t"></span>'; box.appendChild(ptr);
     const DOC = MOO_LOCALS.find(q => q.id === "doc");
@@ -28751,14 +28765,15 @@ const handle = async (m, post) => {
     const upChip = Object.assign(document.createElement("div"), { className: "bs-upchip", hidden: true }); chip?.after(upChip); let upLook = 0;
     const upShow = kind => { const p = kind ? townPerks() : {}, L = kind === "car" ? CAR_UPS : kind === "possum" ? POSSUM_UPS : kind === "pigeon" ? PIGEON_UPS : null, u = L && L.find(x => x[0] === p[kind]);
       const k = u ? `${kind}:${u[0]}` : ""; if (upChip.dataset.k !== k) { upChip.dataset.k = k; upChip.replaceChildren();
-        if (u) { const b = document.createElement("b");
-          b.textContent = `${kind === "car" ? "\u2699\ufe0f" : kind === "possum" ? "\ud83d\udc3e" : "\ud83c\udf3e"} ${u[1]}`;
+        if (u) { const b = document.createElement("b"), ic = kind === "car" ? "\u2699\ufe0f" : kind === "possum" ? "\ud83d\udc3e" : "\ud83c\udf3e"; b.className = "bs-upfull";
+          b.textContent = `${ic} ${u[1]}`;
           // a few words of what it does, always on beside its name (Ash, 21 November 2026: "With sports tyres put an always showing very
           // short desc of what it does. Same for other upgrades"), and nothing more: no longer story on a tap (Ash, 25 November 2026:
           // "remove the more detailed view. Just big flaps: climbs twice as fast. No more detail on click. Do for all upgrades")
           // (the name, a colon, then the few words on a line of their own: Ash, 24 November 2026, "Add a line break after control:")
           const sh = document.createElement("span"), sw = UP_SHORT[u[0]] || ""; sh.className = "bs-upshort"; sh.textContent = sw ? sw[0].toUpperCase() + sw.slice(1) : ""; if (sw) b.append(":");
-          upChip.append(b, sh); } }
+          const mb = document.createElement("b"); mb.className = "bs-upmob"; mb.textContent = `${ic} ${UP_MOB[u[0]] || u[1]}`;
+          upChip.append(b, sh, mb); } }
       if (upChip.hidden === !!u) upChip.hidden = !u; };
     const R = townPerkRide(rideSettings()), GOLD = 1 + R.gold / 100, VREV = 6.05, LIFT = R.planeLift / 3.6, CRUISE = Math.max(R.planeTop, R.planeLift * 1.4) / 3.6, JET = Math.max(R.planeBoostTop, R.planeTop) / 3.6, canBoost = P => !P.heli && (P.gold || !!R.planeBoost), touch = matchMedia("(pointer: coarse)").matches, snd = townSound(T.cfg?.place === "inv"); T.snd = snd;
     snd.level(R.volume / 100);
@@ -29342,7 +29357,7 @@ const handle = async (m, post) => {
     const rexSend = (d, to) => T.peers?.rexSend?.(d, to), rexName = id => String(T.peers?.nameOf?.(id) || "A player").replace(/[<>]/g, "").slice(0, 16);
     const spudBtn = document.createElement("button"); spudBtn.type = "button"; spudBtn.className = "bs-fly-x bs-flip bs-spud"; spudBtn.textContent = "Spuds"; spudBtn.dataset.key = "Z"; spudBtn.hidden = true; spudBtn.setAttribute("aria-label", "Fire the spud gun (Z or L)");
     const spudPress = on => e => { spudHeld = on; e.preventDefault(); }, spudOn = { pointerdown: spudPress(true), pointerup: spudPress(false), pointercancel: spudPress(false), pointerleave: spudPress(false), contextmenu: e => e.preventDefault() };
-    Object.entries(spudOn).forEach(([k, f]) => spudBtn.addEventListener(k, f)); $("bsFly")?.append(spudBtn);
+    Object.entries(spudOn).forEach(([k, f]) => spudBtn.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) })); $("bsFly")?.append(spudBtn);
     // Fire the nuke (by the bunker, Mumma at no health), and the white flash and the ghost's pale edges: made when first needed
     let nukeBtn = null, nukeFlash = null, ghostVeil = null, gloomEl = null, deadEl = null;
     // the gloom before Mumma: the edges of the view going dark red, slowly
@@ -29776,7 +29791,7 @@ const handle = async (m, post) => {
     // second at most (Ash, 27 November 2026: "For testing purposes above the standard potato add a laser which deals 50x a potato's dmg,
     // move this small bottom left. Of screen. It's not a normal thing it's testing")
     let laserP = null, laserAt = 0, laserBeam = 0; const laserBtn = document.createElement("button"); laserBtn.type = "button"; laserBtn.className = "bs-fly-x bs-laser"; laserBtn.textContent = "Laser (test)"; laserBtn.hidden = true; laserBtn.setAttribute("aria-label", "Test laser: 50 spuds of damage");
-    laserBtn.addEventListener("pointerdown", e => { e.preventDefault(); laserFire(); }); $("bsFly")?.append(laserBtn);
+    laserBtn.addEventListener("pointerdown", e => { e.preventDefault(); laserFire(); }, { passive: BS_PASSIVE }); $("bsFly")?.append(laserBtn);
     const laserFire = () => { const R = rex, q = meNow() || F.pos; if (!R || !R.live || R.nuke || rexMs() - laserAt < 500) return; laserAt = rexMs(); laserBeam = rexMs() + 160;
       const fx = Math.sin(R.h), fz = Math.cos(R.h); rexHurt(150, R.x + fx * 1.6 * R.s, m.groundAt(R.x, R.z) + 3.4 * R.s + (R.pose?.jump || 0), R.z + fz * 1.6 * R.s, 1); snd.tone?.(1800, 300, 0.25, 0.08, "sawtooth"); };
     const laserTick = () => { const on = !!(isAsh() && rex && rex.live && !rex.nuke && stillIn() && !rexOut); if (laserBtn.hidden === on) laserBtn.hidden = !on;
@@ -29794,7 +29809,7 @@ const handle = async (m, post) => {
     const rollSafe = () => { const u = rexMs() - rollAt; return (u >= 100 && u < 2100) || (!!rex && (rex.nuke === "away" || rex.nuke === "boom")); };  // (and while the nuke's coming in)
     const heliFight = () => !!(rex && rex.live && rex.mum && fighting() && inChoppa() && meNow()?.air);
     const heliBtn = (cls, label, key, aria, go) => { const b = document.createElement("button"); b.type = "button"; b.className = "bs-fly-x bs-flip bs-hpow " + cls; b.textContent = label; b.dataset.key = key; b.hidden = true; b.setAttribute("aria-label", aria);
-      const on = { pointerdown: e => { e.preventDefault(); go(); }, contextmenu: e => e.preventDefault() }; Object.entries(on).forEach(([k, f]) => b.addEventListener(k, f)); $("bsFly")?.append(b); return b; };
+      const on = { pointerdown: e => { e.preventDefault(); go(); }, contextmenu: e => e.preventDefault() }; Object.entries(on).forEach(([k, f]) => b.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) })); $("bsFly")?.append(b); return b; };
     const doRoll = side => { const P = meNow(); if (!heliFight() || !P || rexMs() - rollAt < ROLL_CD) return; rollAt = rexMs();
       const sx = side || F.stick?.x || ((F.keys.has("KeyD") || F.keys.has("ArrowRight") ? 1 : 0) - (F.keys.has("KeyA") || F.keys.has("ArrowLeft") ? 1 : 0));
       const away = rex ? (rexWrap(Math.atan2(rex.x - P.x, rex.z - P.z) - P.h) > 0 ? 1 : -1) : 1;  // (her to the left: off to the right)
@@ -31821,10 +31836,10 @@ const handle = async (m, post) => {
     btn.onclick = () => { C.enter(); btn.blur(); };
     const hold = on => e => { F.boost = on && !!veh; boostBtn.classList.toggle("on", F.boost); e.preventDefault(); };
     const press = { pointerdown: hold(true), pointerup: hold(false), pointercancel: hold(false), pointerleave: hold(false), contextmenu: e => e.preventDefault() };
-    Object.entries(press).forEach(([k, f]) => boostBtn.addEventListener(k, f));
+    Object.entries(press).forEach(([k, f]) => boostBtn.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) }));
     const handBtn = $("bsHandBtn"), pull = on => e => { F.hand = on && (veh === "car" || veh === "possum" || veh === "pigeon"); handBtn.classList.toggle("on", !!F.hand); e.preventDefault(); };
     const handPress = { pointerdown: pull(true), pointerup: pull(false), pointercancel: pull(false), pointerleave: pull(false), contextmenu: e => e.preventDefault() };
-    Object.entries(handPress).forEach(([k, f]) => handBtn.addEventListener(k, f));
+    Object.entries(handPress).forEach(([k, f]) => handBtn.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) }));
     // the possum plants things (Ash, 15 November 2026: "also plant trees or bushes or flowers"): Plant (or G) opens four choices; what
     // it plants goes in just in front of it, into your own map edits (a construction worker can Send or Save them as usual)
     const plantBtn = document.createElement("button"), plantMenu = document.createElement("div");
@@ -32000,7 +32015,7 @@ const handle = async (m, post) => {
     // on a phone it goes on the finger touching it, not on the click after (Ash, 23 November 2026: "With unstuck some users on phone are
     // struggling to press it"): a phone sends no click while another finger is down, and the other thumb is usually on the stick. Boost
     // and the handbrake work the same way
-    let unDown = 0; unBtn.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; e.preventDefault(); unDown = performance.now(); unBtn.onclick(e); });
+    let unDown = 0; unBtn.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; e.preventDefault(); unDown = performance.now(); unBtn.onclick(e); }, { passive: BS_PASSIVE });
     { const tap = unBtn.onclick; unBtn.onclick = e => { if (e.type === "click" && performance.now() - unDown < 800) return; tap(e); }; }
     C.unstick = () => { if (!C.canUnstickWalk() && (veh !== "car" || unBtn.hidden)) return false; recover(); return true; };
     C.carPoke = f => veh === "car" && car ? f(car) : null;  // (for checking: place the car you're driving)
@@ -32019,8 +32034,8 @@ const handle = async (m, post) => {
     const usePower = () => { const to = powerTo(); if (!to) return false; if (pwSpent) toast("Still charging.", 900); return true; };
     const useTrick = () => { const to = powerTo(); if (!to) return false; if (tkWait > 0) return true; const air = /plane|heli/.test(to.k || ""), boss = !!(rexRole && rex?.live && veh === "ride");
       if (T.peers?.power?.(to.id, 2, to.possum && !air, to.gold)) { tkWait = boss ? 10 : R.trickBack; snd.boing(); if (boss) rexSay("BARREL ROLL!", 1100); else toast(air ? "Spin!" : to.possum ? "Jump and roll!" : "Jump!", 1200); } return true; };
-    pwBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); pwHeld = true; usePower(); });
-    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) pwBtn.addEventListener(ev, () => { pwHeld = false; }); tkBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); useTrick(); });
+    pwBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); pwHeld = true; usePower(); }, { passive: BS_PASSIVE });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) pwBtn.addEventListener(ev, () => { pwHeld = false; }, { passive: BS_PASSIVE }); tkBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); useTrick(); }, { passive: BS_PASSIVE });
     $("bsFly")?.append(pwBtn, tkBtn); C.powerKey = k => (k === "B" ? usePower : useTrick)();
     const powersTick = dt => { const to = powerTo(); tkWait = Math.max(0, tkWait - dt);
       const on = !!to && boostPressed() && pwCharge > 0 && !pwSpent;
@@ -32032,15 +32047,15 @@ const handle = async (m, post) => {
       pwBtn.style.setProperty("--charge", Math.round(pwCharge * 100) + "%"); pwBtn.classList.toggle("ready", !pwSpent);
       const air = /plane|heli/.test(to.k || ""), name = rexRole && rex?.live && veh === "ride" ? "Roll" : air ? "Spin" : to.possum ? "Jump 360" : "Jump", tx = tkWait > 0 ? `${name} ${Math.ceil(tkWait)}` : name; if (tkBtn.textContent !== tx) tkBtn.textContent = tx; tkBtn.classList.toggle("ready", tkWait <= 0); };
     const gripBtn = document.createElement("button"); gripBtn.type = "button"; gripBtn.className = "bs-fly-x bs-grip"; gripBtn.textContent = grippy ? "Grippy: on" : "Grippy: off"; gripBtn.dataset.key = "Q"; gripBtn.hidden = true;
-    gripBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); if (veh === "possum") gripAsk = true; else if (veh === "pigeon" || veh === "drone") nestAsk = true; }); $("bsFly")?.append(gripBtn);
+    gripBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); if (veh === "possum") gripAsk = true; else if (veh === "pigeon" || veh === "drone") nestAsk = true; }, { passive: BS_PASSIVE }); $("bsFly")?.append(gripBtn);
     // the pigeon's Coo (X): everyone near hears it
     const cooBtn = document.createElement("button"); cooBtn.type = "button"; cooBtn.className = "bs-fly-x bs-coo"; cooBtn.textContent = "Coo"; cooBtn.dataset.key = "X"; cooBtn.hidden = true; let cooAt = 0;
     C.coo = () => { if (veh !== "pigeon") return false; const now = performance.now(); if (now - cooAt > 1200) { cooAt = now; T.peers?.coo ? T.peers.coo() : snd.coo(1); } return true; };
-    cooBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); C.coo(); }); $("bsFly")?.append(cooBtn);
+    cooBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); C.coo(); }, { passive: BS_PASSIVE }); $("bsFly")?.append(cooBtn);
     C.grip = () => { if (veh === "pigeon" || veh === "drone") { nestAsk = true; return true; } if (veh !== "possum") return false; gripAsk = true; return true; };
     // what the possum is riding on or gripping: a car of the traffic does not stop for it (it was stopping for the possum on its roof)
     C.carrying = () => veh === "possum" && pos ? pos.grip?.ref || pos.ride?.ref || null : null;
-    const flipBtn = $("bsFlipBtn"), flipPress = e => { e.preventDefault(); if (veh === "car" && car?.gold) F.flip = true; }; flipBtn.addEventListener("pointerdown", flipPress);
+    const flipBtn = $("bsFlipBtn"), flipPress = e => { e.preventDefault(); if (veh === "car" && car?.gold) F.flip = true; }; flipBtn.addEventListener("pointerdown", flipPress, { passive: BS_PASSIVE });
     const hidden = () => snd.quiet(document.hidden); document.addEventListener("visibilitychange", hidden);
     C.riding = () => veh === "ride";
     // (the golden possum doubles it all: twice the boost, a mega high jump, and turbo rockets on the back: Ash, 16 November 2026, "The
@@ -32963,6 +32978,9 @@ const handle = async (m, post) => {
   async function checkBuild() {
     const mine = document.querySelector('meta[name="an-build"]')?.content;
     if (!mine || state.mode !== "static") return;
+    // never while Explore is open: coming back to the app (a notification, the control centre) reloaded it to a new version in the
+    // middle of a fight (Ash, 1 December 2026: "The game refreshed in the middle of a fight"). The next check after you leave picks it up
+    if (BS.fly) return;
     try {
       const v = await (await fetch(new URL("version.json", location.href).href + `?t=${Date.now()}`, { cache: "no-store" })).json();
       if (v?.build && v.build !== mine) newBuild = v.build;
@@ -33163,26 +33181,39 @@ const handle = async (m, post) => {
   let tLast = null, tArr = null, tTimer = 0, cands = [], candAt = 0;
   const town = () => window.anTownNow?.(), T3 = () => window.anCam && window.anScene && town()?.on && town()?.cfg?.place === "moo";
   const camInfo = () => { const c = window.anCam, p = c.position, g = town()?.model?.groundAt?.(p.x, p.z) ?? 0; return { x: p.x, y: p.y, z: p.z, alt: Math.max(0, p.y - g) }; };
-  // 1. the ground
-  const terrain = ci => { const A = window.anTerrain; if (!A?.g?.index) return; const hf = A.i, g = A.g, nx = hf.nx, nz = hf.nz, B = 32;
-    const near = 260 + ci.alt * 0.5, fmin = ci.alt > 400 ? 4 : ci.alt > 150 ? 2 : 1;
-    const key = [Math.round(ci.x / 60), Math.round(ci.z / 60), fmin, Math.round(near / 40)].join(",");
-    if (key === tLast) return; tLast = key;
-    const full = (nx - 1) * (nz - 1) * 6; if (!tArr || tArr.length !== full) tArr = new Uint32Array(full);
-    const out = tArr; let n = 0; const V = (c, r) => r * nx + c;
-    const tri = (a, b, c) => { const s = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (s > 0) { const t = b; b = c; c = t; } out[n++] = V(a[0], a[1]); out[n++] = V(b[0], b[1]); out[n++] = V(c[0], c[1]); };
+  // (Beta, Moorooka only. Ash, 29 November 2026, after a lag check: "Do these three in beta only", "Only moorooka". Three jobs here each
+  // used to run in one go and hold up a frame: the ground rebuilt every 60 m you moved (about 8 ms and a 1 MB upload), the look over the
+  // whole scene every 5 s (about 3 ms), and the shop signs and extras sent to the graphics card 40 at a time the first time they came into
+  // view. Now each is done a little at a time, at most about 2 ms in a frame, by the one runner below)
+  let tJob = null, pJob = null, warm = new WeakSet(), wQ = [];
+  const runner = () => { requestAnimationFrame(runner); if (document.hidden || !T3()) return; const t0 = performance.now();
+    try { if (tJob && tJob()) tJob = null; if (pJob && performance.now() - t0 < 2 && pJob()) pJob = null; if (performance.now() - t0 < 1.5) warmOne(); } catch (e) { tJob = pJob = null; console.warn("Moorooka lag saver", e); }
+    const ms = performance.now() - t0; if (ms > cost.frame) cost.frame = ms; };
+  requestAnimationFrame(runner);
+  // 1. the ground. Each 192 m block's coarseness is worked out first (quick), and nothing is rebuilt unless a block's changed. When one
+  // has, the new ground is built a few blocks a frame and swapped in whole when done
+  const plan = ci => { const A = window.anTerrain; if (!A?.g?.index) return null; const hf = A.i, nx = hf.nx, nz = hf.nz, B = 32;
+    const near = 260 + ci.alt * 0.5, fmin = ci.alt > 400 ? 4 : ci.alt > 150 ? 2 : 1, bl = [];
     for (let r0 = 0; r0 < nz - 1; r0 += B) for (let c0 = 0; c0 < nx - 1; c0 += B) { const r1 = Math.min(nz - 1, r0 + B), c1 = Math.min(nx - 1, c0 + B);
       const mx = hf.xMin + (c0 + c1) / 2 * hf.dx, mz = hf.zMin + (r0 + r1) / 2 * hf.dz, d = Math.max(0, Math.hypot(mx - ci.x, mz - ci.z) - B * hf.dx * 0.7);
-      let f = d < near ? 1 : d < near * 2.6 ? 2 : 4; f = Math.max(f, fmin); if ((r1 - r0) % f || (c1 - c0) % f) f = 1;
-      for (let r = r0; r < r1; r += f) for (let c = c0; c < c1; c += f) {
-        const edge = f > 1 && (r === r0 || c === c0 || r + f === r1 || c + f === c1);
-        if (!edge) { tri([c, r], [c, r + f], [c + f, r]); tri([c + f, r], [c, r + f], [c + f, r + f]); continue; }
-        const m = [c + f / 2, r + f / 2], P = []; for (let k = 0; k < f; k++) P.push([c + k, r]); for (let k = 0; k < f; k++) P.push([c + f, r + k]); for (let k = 0; k < f; k++) P.push([c + f - k, r + f]); for (let k = 0; k < f; k++) P.push([c, r + f - k]);
-        for (let k = 0; k < P.length; k++) tri(m, P[k], P[(k + 1) % P.length]); } }
-    const at = g.index; if (at.count * 1 !== full) return; at.array = out; at.clearUpdateRanges?.(); at.addUpdateRange?.(0, n); at.needsUpdate = true;  /* (only the part in use goes to the graphics card: about a third of the 2.6 MB) */ g.setDrawRange(0, n); window.anTerrainTris = n / 3; };
-  // 2 and 3. what's drawn, by distance and height
-  const pick = () => { const L = []; window.anScene.traverse(o => { if (!(o.isMesh || o.isInstancedMesh)) return; let top = o; while (top.parent && top.parent !== window.anScene) top = top.parent;
-      const nm = top.name || ""; if (!/^(buildings|trees|guest|detail|square)$/.test(nm) || o.userData.anDyn) return;
+      let f = d < near ? 1 : d < near * 2.6 ? 2 : 4; f = Math.max(f, fmin); if ((r1 - r0) % f || (c1 - c0) % f) f = 1; bl.push([r0, r1, c0, c1, f]); }
+    return { A, bl, key: bl.map(q => q[4]).join("") }; };
+  const terrain = ci => { if (tJob) return; const P = plan(ci); if (!P || P.key === tLast) return;
+    const { A, bl, key } = P, hf = A.i, g = A.g, nx = hf.nx, nz = hf.nz, full = (nx - 1) * (nz - 1) * 6; if (g.index.count * 1 !== full) return;
+    const out = tArr && tArr.length === full ? tArr : (tArr = new Uint32Array(full)); let n = 0, i = 0; const V = (c, r) => r * nx + c;  /* (the graphics card has its own copy: this one is only read when it's sent) */
+    const tri = (a, b, c) => { const s = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (s > 0) { const t = b; b = c; c = t; } out[n++] = V(a[0], a[1]); out[n++] = V(b[0], b[1]); out[n++] = V(c[0], c[1]); };
+    tJob = () => { const t0 = performance.now();
+      while (i < bl.length && performance.now() - t0 < 1.5) { const [r0, r1, c0, c1, f] = bl[i++];
+        for (let r = r0; r < r1; r += f) for (let c = c0; c < c1; c += f) {
+          const edge = f > 1 && (r === r0 || c === c0 || r + f === r1 || c + f === c1);
+          if (!edge) { tri([c, r], [c, r + f], [c + f, r]); tri([c + f, r], [c, r + f], [c + f, r + f]); continue; }
+          const m = [c + f / 2, r + f / 2], Q = []; for (let k = 0; k < f; k++) Q.push([c + k, r]); for (let k = 0; k < f; k++) Q.push([c + f, r + k]); for (let k = 0; k < f; k++) Q.push([c + f - k, r + f]); for (let k = 0; k < f; k++) Q.push([c, r + f - k]);
+          for (let k = 0; k < Q.length; k++) tri(m, Q[k], Q[(k + 1) % Q.length]); } }
+      if (i < bl.length) return false;
+      const at = g.index; at.array = out; at.clearUpdateRanges?.(); at.addUpdateRange?.(0, n); at.needsUpdate = true;  /* (only the part in use goes to the graphics card) */ g.setDrawRange(0, n); window.anTerrainTris = n / 3; tLast = key; cost.builds++; return true; }; };
+  // 2 and 3. what's drawn, by distance and height. The look over the scene goes a bit at a time too, and only into the groups it's for
+  // (it used to visit every object in the scene and walk up to its group from each)
+  const pickOne = (o, nm, L) => { if (!(o.isMesh || o.isInstancedMesh) || o.userData.anDyn) return;
       let c = null, r = 0;
       const kept = o.userData.anBound; if (kept && kept.n === (o.isInstancedMesh ? o.userData.anN ?? o.count : -1) && kept.v === (o.isInstancedMesh ? o.instanceMatrix?.version : 0)) { L.push({ o, c: kept.c, r: kept.r, mask: o.userData.anMask ?? o.layers.mask, tree: nm === "trees" && o.isInstancedMesh, v0: kept.v }); return; }  // (worked out once: they don't move)
       try { if (o.isInstancedMesh) { const a = o.instanceMatrix?.array; if (!a) return; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y = 0; for (let i = 0; i < o.count; i++) { const x = a[i * 16 + 12], z = a[i * 16 + 14]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; y = a[i * 16 + 13]; }
@@ -33190,23 +33221,39 @@ const handle = async (m, post) => {
         else { const s = o.geometry?.boundingSphere; if (!s) return; o.updateWorldMatrix?.(true, false); const e = o.matrixWorld.elements, sc = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10]));
           if (sc < 1e-3) return; c = [e[0] * s.center.x + e[4] * s.center.y + e[8] * s.center.z + e[12], 0, e[2] * s.center.x + e[6] * s.center.y + e[10] * s.center.z + e[14]]; r = s.radius * sc; } } catch { return; }
       if (r > 420) return; if (o.isInstancedMesh) o.userData.anBound = { n: o.userData.anN ?? o.count, v: o.instanceMatrix?.version, c, r };
-      L.push({ o, c, r, mask: o.userData.anMask ?? o.layers.mask, tree: nm === "trees" && o.isInstancedMesh, at: o.isInstancedMesh ? null : o.matrixWorld.elements.slice(12, 15), v0: o.isInstancedMesh ? o.instanceMatrix?.version : undefined }); });
-    return L; };
+          L.push({ o, c, r, mask: o.userData.anMask ?? o.layers.mask, tree: nm === "trees" && o.isInstancedMesh, at: o.isInstancedMesh ? null : o.matrixWorld.elements.slice(12, 15), v0: o.isInstancedMesh ? o.instanceMatrix?.version : undefined }); };
+  const startPick = () => { const st = [], L = [], tx = [];
+    for (const top of window.anScene.children) if (/^(buildings|trees|guest|detail|square)$/.test(top.name || "")) st.push([top, top.name]);
+    pJob = () => { const t0 = performance.now(); let k = 0; try {
+      while (st.length && (++k % 8 || performance.now() - t0 < 1.5)) { const [o, nm] = st.pop(); const n0 = L.length; pickOne(o, nm, L);
+        if (L.length > n0 && !o.isInstancedMesh) for (const m of [].concat(o.material || [])) for (const t of [m?.map, m?.emissiveMap]) if (t && !warm.has(t)) tx.push([t, L[n0].c]);
+        for (const ch of o.children) st.push([ch, nm]); }
+      if (st.length) return false; } finally { cost.pick = Math.max(cost.pick * 0.9, performance.now() - t0); }
+      const inL = new Set(L.map(x => x.o)); for (const q of cands) if (q.o.layers.mask === 0 && !inL.has(q.o)) q.o.layers.mask = q.mask;  /* (no longer one of these: shown as it was) */
+      cands = L; wQ = tx; return true; }; };
+  // 4. a shop sign or extra's picture goes to the graphics card before you turn to it (anything within the draw distance), one a frame, nearest first, rather
+  // than all at once the first time they come into view
+  // (the model doesn't hand over its renderer, so it's caught as it draws the scene: three.js passes it to the scene's onBeforeRender)
+  let rend = null; const catchR = () => { const sc = window.anScene; if (!sc || sc.userData.anCatch) return; sc.userData.anCatch = true; const prev = sc.onBeforeRender; sc.onBeforeRender = function (r, ...a) { rend = r; return prev.call(this, r, ...a); }; };
+  const warmOne = () => { catchR(); const R = rend; if (!R?.initTexture || !wQ.length) return; const ci = camInfo(), D = Math.min(6000, 700 + ci.alt * 8);  /* (only what's within the draw distance: anything further isn't drawn, so would only take memory) */
+    let bi = -1, bd = 1e9; for (let j = 0; j < wQ.length; j++) { const [t, c] = wQ[j]; if (warm.has(t)) { wQ[j--] = wQ[wQ.length - 1]; wQ.pop(); continue; } const d = Math.hypot(c[0] - ci.x, c[2] - ci.z); if (d < bd) { bd = d; bi = j; } }
+    if (bi < 0 || bd > D) return; const [t] = wQ[bi]; const im = t.image || t.source?.data; if (!im || !(im.width > 0) || !(t.version > 0)) return;
+    warm.add(t); R.initTexture(t); cost.warmed++; };
   // (anything that moves isn't the lag saver's: a car, its wheels' hubcaps, a dinosaur. It judged them by where they'd been at the last
   // look, up to 5 seconds before, and hid them while they were right in front of you: the hubcaps flashed on and off (Ash, 28 November
   // 2026: "Wheels appear to flash on and off. Same for red car. Maybe anti lag related"). Seen to move, it's let go for good, shown as it was)
   const moved = q => { if (q.o.isInstancedMesh ? q.v0 !== undefined && q.o.instanceMatrix?.version !== q.v0 : !!q.at && (Math.abs(q.o.matrixWorld.elements[12] - q.at[0]) > 0.05 || Math.abs(q.o.matrixWorld.elements[14] - q.at[2]) > 0.05 || q.o.matrixWorld.elements[0] === 0)) {
       q.o.userData.anDyn = true; if (q.o.layers.mask === 0) q.o.layers.mask = q.mask; return true; } return false; };
-  const cull = ci => { const now = performance.now(); if (now - candAt > 5000) { for (const q of cands) if (q.o.layers.mask === 0) q.o.layers.mask = q.mask; const t = performance.now(); cands = pick(); cost.pick = Math.max(cost.pick * 0.9, performance.now() - t); candAt = now; }
+  const cull = ci => { const now = performance.now(); if (now - candAt > 5000 && !pJob) { startPick(); candAt = now; }
     const D = Math.min(6000, 700 + ci.alt * 8), thin = ci.alt > 200; let off = 0;
     let dyn = false; for (const q of cands) if (q.o.userData.anDyn || moved(q)) dyn = true; if (dyn) cands = cands.filter(q => !q.o.userData.anDyn);
-    for (const q of cands) { const far = Math.hypot(q.c[0] - ci.x, q.c[2] - ci.z) - q.r > D; const want = far ? 0 : q.mask; if (q.o.layers.mask !== want) q.o.layers.mask = want; if (far) off++;
+    for (const q of cands) { const far = Math.hypot(q.c[0] - ci.x, q.c[2] - ci.z) - q.r > D; const want = far ? 0 : q.mask; if (want === 0 && q.o.userData.anMask === undefined) q.o.userData.anMask = q.mask; if (q.o.layers.mask !== want) q.o.layers.mask = want; if (far) off++;
       if (q.tree) { const N = q.o.userData.anN ?? (q.o.userData.anN = q.o.count), w = thin ? Math.ceil(N / 2) : N; if (q.o.count === N || q.o.count === Math.ceil(N / 2)) q.o.count = w; } }
     window.anDrawInfo = { D: Math.round(D), alt: Math.round(ci.alt), off, of: cands.length, ground: window.anTerrainTris }; };
-  let cost = { cull: 0, terrain: 0, pick: 0 };  // (how long each took last time, in ms: anDrawInfo.ms, for checking it never holds up a frame)
+  let cost = { cull: 0, terrain: 0, pick: 0, frame: 0, builds: 0, warmed: 0 };  // (how long each took last time, in ms: anDrawInfo.ms, for checking it never holds up a frame; frame: the most the runner has taken in one frame)
   setInterval(() => { try { if (!T3()) return; const ci = camInfo(); let t = performance.now(); cull(ci); cost.cull = performance.now() - t;
       if (performance.now() - tTimer > 400) { tTimer = performance.now(); t = tTimer; terrain(ci); cost.terrain = Math.max(cost.terrain * 0.9, performance.now() - t); }
-      if (window.anDrawInfo) window.anDrawInfo.ms = { cull: +cost.cull.toFixed(1), terrain: +cost.terrain.toFixed(1), pick: +cost.pick.toFixed(1) }; } catch (e) { console.warn("Moorooka draw distance", e); } }, 250);
+      if (window.anDrawInfo) window.anDrawInfo.ms = { cull: +cost.cull.toFixed(1), terrain: +cost.terrain.toFixed(1), pick: +cost.pick.toFixed(1), frame: +cost.frame.toFixed(1), builds: cost.builds, warmed: cost.warmed, waiting: wQ.length }; } catch (e) { console.warn("Moorooka draw distance", e); } }, 250);
 })();
 
 

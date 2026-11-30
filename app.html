@@ -1280,6 +1280,7 @@ body.bstown .bs-ud { top: auto; right: auto; left: 50%; bottom: calc(22px + env(
 .bs-upchip { position: absolute; top: calc(98px + env(safe-area-inset-top)); left: 16px; z-index: 2; padding: 4px 10px; border-radius: 12px; pointer-events: none; background: rgba(20, 22, 34, 0.72); color: #fff; font: 600 0.74rem/1.3 var(--ui); white-space: nowrap; }
 .bs-upchip b { font-weight: 600; }
 .bs-upchip .bs-upshort { display: block; font-weight: 500; opacity: 0.86; }
+.bs-upchip .bs-upmob { display: none; }
 .bs-upchip[hidden], body.bsheld .bs-upchip { display: none; }
 #bsMeBtn.bsteal { animation: bsTealFlash 0.6s ease-in-out 4; }  /* getting into a car: Settings flashes teal four times */
 @keyframes bsTealFlash { 50% { background: #14b8a6; color: #fff; box-shadow: 0 0 12px #14b8a6; } }
@@ -1416,6 +1417,20 @@ body.bsboss .bs-boss-offer:not(.bs-boss-lobby) { top: var(--bs-toast-t, calc(160
 .bs-lob-list li:first-child small { background: #ff6a1c; }
 .bs-boss-lobby .bs-lob-town { margin-bottom: 8px; font-size: 0.75rem; opacity: 0.7; }
 .bs-boss-lobby .bs-lob-town[hidden] { display: none; }
+/* (Start the fight first and widest; Invite friends beside it, quieter. Ash, 1 December 2026: "Improve the feel of the load before the
+   boss fight of how that menu works and shows") */
+.bs-boss-lobby button.ok { flex: 1 1 auto; } .bs-boss-lobby button.ok + button:not(.x) { background: rgba(255, 255, 255, 0.14); }
+/* (after Start: the card goes and a big countdown takes the middle of the screen, the ground rumbling louder each second, while the
+   T-rex and its music get ready behind it so the fight starts smooth) */
+.bs-boss-count { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); z-index: 4; pointer-events: none; text-align: center; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
+.bs-boss-count[hidden] { display: none; }
+.bs-boss-count p { margin: 0; font: 800 1rem var(--ui); letter-spacing: 0.02em; }
+.bs-boss-count b { display: block; font: 900 5.5rem/1 var(--ui); -webkit-text-stroke: 3px #b3261e; color: #fff; }
+.bs-boss-count b.pop { animation: bsCount 0.9s ease-out; }
+.bs-boss-count small { display: block; margin-top: 4px; font: 650 0.8rem var(--ui); opacity: 0.9; }
+@keyframes bsCount { from { scale: 1.6; opacity: 0.2; } 30% { scale: 1; opacity: 1; } to { scale: 0.92; } }
+@media (prefers-reduced-motion: reduce) { .bs-boss-count b.pop { animation: none; } }
+@media (max-height: 500px) { .bs-boss-count { top: 18%; } .bs-boss-count b { font-size: 4.2rem; } }
 .bs-boss-lobby button.x { position: absolute; top: 6px; right: 6px; min-height: 32px; width: 32px; padding: 0; font-size: 1.2rem; line-height: 1; }
 /* (a phone on its side: flatter, so it clears the sticks and the buttons beside and under it) */
 @media (max-height: 500px) { .bs-boss-lobby { top: calc(56px + env(safe-area-inset-top)); width: min(440px, calc(100% - 400px)); transform: translateX(calc(-50% - 40px)); padding: 9px 12px; gap: 6px; font-size: 0.85rem; }  /* (a little left of centre: clear of the hotrod's 180 and Spuds) */
@@ -1927,6 +1942,8 @@ body.bsme .bs-height, body.bstown.bsme .bs-height { left: 16px; top: calc(62px +
   body.bstown:has(.bs-upchip:not([hidden])) .bs-ptr { max-width: calc(50% - 22px); }
   body.bstown .bs-upchip:not(.open) { height: auto; padding: 5px 14px; line-height: 1.3; border-radius: 14px; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
   body.bstown .bs-upchip.open { border-radius: 19px; padding: 9px 14px; }
+  /* just the short words on a phone or tablet: Fast acceleration, Sharp turning (Ash, 1 December 2026) */
+  .bs-upchip .bs-upfull, .bs-upchip .bs-upshort { display: none; } .bs-upchip .bs-upmob { display: inline; }
   .bs-gps, .bs-race { left: 16px; right: 16px; width: auto; max-width: none; transform: none; }
   .bs-gps > div { flex: 1 1 auto; }
 }
@@ -9903,12 +9920,13 @@ const handle = async (m, post) => {
     // the loading screen goes once the town's up, the view has held still for a moment and (where the model can say so, as
     // Logan's does) everything around you is in, so nothing pops in as it lifts (or if it didn't start)
     // (and it stays up until the game runs smoothly: Ash, 20 November 2026, "initially when the game loads it's too laggy, perhaps more
-    // time on the spinner". While it's up, every frame's time is noted; it lifts once the last 60 frames (a second, at 60 a second) have no hitch in them, a frame
-    // no longer than twice the usual and at most 70 ms usual, or after 15 seconds whatever happens. Only frames are counted: nothing in
+    // time on the spinner". While it's up, every frame's time is noted; it lifts once the last 90 frames (1.5 s, at 60 a second) have no hitch in them, a frame
+    // no longer than twice the usual and at most 70 ms usual, and not before 3.5 s, or after 20 seconds whatever happens. Ash, 1 December 2026: "Keep the
+    // spinner going a little longer so you can preload the game a bit as is jerky at start": it was 60 frames, 1.5 s and 15 s. Only frames are counted: nothing in
     // the loading itself, or in what's fetched or when, is changed)
     { let onAt = 0, last = "", still = 0, raf = 0, prev = 0; const ft = [];
-      const tick = t => { if (prev) { ft.push(t - prev); if (ft.length > 60) ft.shift(); } prev = t; raf = exLoad ? requestAnimationFrame(tick) : 0; };
-      const smooth = () => { if (ft.length < 60) return false; const s = [...ft].sort((a, b) => a - b), med = s[30]; return med < 70 && s[59] < Math.max(60, med * 2); };
+      const tick = t => { if (prev) { ft.push(t - prev); if (ft.length > 90) ft.shift(); } prev = t; raf = exLoad ? requestAnimationFrame(tick) : 0; };
+      const smooth = () => { if (ft.length < 90) return false; const s = [...ft].sort((a, b) => a - b), med = s[45]; return med < 70 && s[89] < Math.max(60, med * 2); };
       const done = () => { cancelAnimationFrame(raf); exLoadDone(); };
       const watch = () => {
         if (BS.town !== T || T.dead || Date.now() - t0 > (cfg.wait || 45000)) { done(); return; }
@@ -9916,7 +9934,7 @@ const handle = async (m, post) => {
           if (!onAt) { onAt = at; raf = requestAnimationFrame(tick); const sm = exLoad?.querySelector("small"); if (sm) sm.textContent = "Nearly there: getting the streets ready"; }
           const k = F ? [F.pos.x, F.pos.y, F.pos.z, F.yaw, F.pitch].map(v => v.toFixed(2)).join() : "";
           if (k !== last) { last = k; still = at; }
-          if (at - onAt > 1500 && at - still > 400 && (!T.model?.settled || T.model.settled() || at - onAt > 8000) && (smooth() || at - onAt > 15000)) { done(); return; } }
+          if (at - onAt > 3500 && at - still > 400 && (!T.model?.settled || T.model.settled() || at - onAt > 10000) && (smooth() || at - onAt > 20000)) { done(); return; } }
         setTimeout(watch, 120); };
       setTimeout(watch, 120); }
     const t0 = Date.now(), go = () => {
@@ -12502,6 +12520,39 @@ const handle = async (m, post) => {
     { kind: "sign", addr: "1160 Ipswich Road", a: [-1135.8, 280.6], b: [-1139.9, 298.7], n: [-0.9753, -0.2209], kerb: 17.69, across: 27.29, eave: 19.1, wall: "#e7e7e4",
       yardFront: [11.2, 11.5, 11.9, 12.1, 12.5, 12.8, 13.2, 13.5, 13.6, 13.6, 13.5, 13.4, 13.3, 13.2], flags: [-6, 20, ["#e8337a", "#e8337a", "#c8102e"]], band: true,
       shops: [{ n: "MOTORAMA", sub: "PRE-OWNED", w: 10, c: ["#e8337a", "#ffffff"], what: "Used cars", jump: true }] },
+    // ---- Motorama's row on the Magic Mile, the east side of Ipswich Road from the Toyota yard (1032) to Chery (1178): every one of them was a
+    // plain grey box (Ash, 30 November 2026: "Using street view and satellite make improvements to areas of the model which are not yet
+    // recognisable. Look for missing businesses, grey buildings"). From Street View (September 2026) and the satellite view: each showroom's
+    // front in its brand's colours, its glass, its name, its yard of cars with feather flags along the footpath, and the tall signs by the road.
+    // Names are plain lettering in the brand's colours, no logos. Which building is which: Google Maps' place for each (Motorama Toyota,
+    // Mitsubishi and the Car Buying Centre are all 1060, the one long building; Kia 1086; MG 1130; Ford 1166; Chery 1178). Its walls' colours
+    // and flat roofs are in MOO_STYLE.
+    { kind: "sign", addr: "1032 Ipswich Road (Motorama Toyota's used cars)", a: [-862.0, -234.7], b: [-864.4, -219.9], n: [-0.9871, -0.1601], kerb: 32.1, across: 41.7, eave: 19.4, wall: "#f2f2f0", glass: "#2d3a42", band: true,
+      yardFront: [26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8, 26.8], flags: [-10, 24, ["#eb0a1e", "#ffffff"], 27.6],
+      shops: [{ n: "Used Vehicles", sub: "MOTORAMA TOYOTA", w: 14, c: ["#ffffff", "#eb0a1e"], what: "Motorama Toyota's used car yard" }] },
+    { kind: "sign", addr: "1060 Ipswich Road (Motorama Toyota)", a: [-907.2, -186.1], b: [-924.0, -159.8], n: [-0.8427, -0.5383], kerb: 19.7, across: 29.3, eave: 19.2, wall: "#f4f4f2", glass: "#2b3a40", hedge: true,
+      sy: [4.4, 5.6], pole: { n: "TOYOTA", sub: "MOTORAMA", c: ["#ffffff", "#eb0a1e"], x: -3.5, o: 16.6, big: 1.7 },
+      yardFront: [14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9], flags: [0, 31, ["#eb0a1e", "#ffffff"], 18.4],
+      shops: [{ n: "TOYOTA", sub: "MOTORAMA", w: 12, c: ["#ffffff", "#eb0a1e"], what: "Motorama Toyota: new cars, a Toyota dealer", jump: true }] },
+    { kind: "sign", addr: "1060 Ipswich Road (Motorama Car Buying Centre)", a: [-941.8, -133.8], b: [-948.6, -122.5], n: [-0.8568, -0.5156], kerb: 19.4, across: 29.0, eave: 17.0, wall: "#f4f4f2", glass: "#2b3a40", band: true,
+      shops: [{ n: "MOTORAMA", sub: "PRE OWNED", w: 12.8, c: ["#ffffff", "#d7141a"], what: "Motorama Car Buying Centre: they buy your car" }] },
+    { kind: "sign", addr: "1060 Ipswich Road (Motorama Mitsubishi)", a: [-959.5, -114.1], b: [-978.9, -83.7], n: [-0.8430, -0.5380], kerb: 15.2, across: 24.8, eave: 19.2, wall: "#3a3e44", glass: "#2a3a46",
+      sy: [4.6, 5.5], bx: 26, bw: 12,
+      yardFront: [10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4], flags: [0, 36, ["#e60012", "#ffffff"], 13.9],
+      shops: [{ n: "MITSUBISHI MOTORS", w: 12, c: ["#3a3e44", "#ffffff"], what: "Motorama Mitsubishi: new cars, a Mitsubishi dealer", jump: true }] },
+    { kind: "sign", addr: "1086 Ipswich Road (Motorama Kia)", a: [-996.4, -62.2], b: [-1013.5, -37.6], n: [-0.8211, -0.5708], kerb: 12.0, across: 21.6, eave: 18.1, wall: "#d9dcdf", glass: "#26323a", band: true,
+      yardFront: [7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2, 7.2], flags: [-4, 29, ["#3a4652", "#ffffff"], 10.9],
+      shops: [{ n: "KIA", w: 29, c: ["#2a2c30", "#e8e8e6"], what: "Motorama Kia: new cars, a Kia dealer", jump: true }] },
+    { kind: "sign", addr: "1130 Ipswich Road (Motorama MG)", a: [-1100.0, 118.9], b: [-1105.3, 146.6], n: [-0.9822, -0.1879], kerb: 21.4, across: 31.0, eave: 19.2, wall: "#5d6167", glass: "#25303a", band: true,
+      pole: { n: "MG", sub: "MOTORAMA", c: ["#d1202a", "#ffffff"], x: 2.5, o: 19.2, big: 1.6 },
+      yardFront: [16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6, 16.6], flags: [-2, 28, ["#d1202a", "#1f3a66", "#d1202a", "#9aa0a6"], 20.3],
+      shops: [{ n: "MG", sub: "MOTORAMA", w: 27.8, c: ["#d1202a", "#ffffff"], what: "Motorama MG: new cars, an MG dealer", jump: true }] },
+    { kind: "sign", addr: "1166 Ipswich Road (Motorama Ford)", a: [-1112.6, 204.5], b: [-1133.5, 254.4], n: [-0.9224, -0.3863], kerb: 21.2, across: 30.8, eave: 22.9, wall: "#e8eaec", glass: "#22303a", band: true,
+      yardFront: [16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4, 16.4], flags: [0, 54, ["#14325e", "#ffffff", "#14325e", "#d7141a"], 20.1],
+      shops: [{ n: "MOTORAMA FORD", w: 53.6, c: ["#14325e", "#ffffff"], what: "Motorama Ford: new and used cars, a Ford dealer", jump: true }] },
+    { kind: "sign", addr: "1178 Ipswich Road (Motorama Chery)", a: [-1143.7, 319.6], b: [-1146.1, 331.3], n: [-0.9796, -0.2009], kerb: 17.3, across: 26.9, eave: 19.6, wall: "#e4e5e6", glass: "#25303a", band: true,
+      yardFront: [12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5], flags: [-8, 14, ["#454a52", "#dfe2e6"], 16.2],
+      shops: [{ n: "CHERY", sub: "MOTORAMA", w: 11.5, c: ["#1d1d1f", "#ffffff"], what: "Motorama Chery: new cars, a Chery dealer", jump: true }] },
     { kind: "sign", addr: "5 Hamilton Road", a: [-1130.9, 386.5], b: [-1152.8, 383.3], n: [0.1446, -0.9895], kerb: 8.61, across: 19.21, eave: 22.6, wall: "#585c62",
       shops: [{ n: "Connections", sub: "EARLY LEARNING", w: 8, c: ["#e5501f", "#ffffff"], what: "Childcare" }] },
     { kind: "sign", addr: "12/115 Muriel Avenue", a: [-1204.7, 742.9], b: [-1193.4, 744.5], n: [-0.1402, 0.9901], kerb: 19.49, across: 24.69, eave: 19.4, wall: "#e2e2df",
@@ -12824,16 +12875,47 @@ const handle = async (m, post) => {
     { kind: "sign", addr: "124 Evans Road, Salisbury", a: [188.5, 1072.8], b: [200.0, 1074.7], n: [-0.163, 0.9866], kerb: 9.56, across: 15.56, eave: 26.8, wall: "#efe8d8", noBoard: true,
       veranda: { deep: 2.2, col: "#b9bcbd", posts: "#efefe9", sign: [1.5, 10.2, 0.65] },
       shops: [{ n: "Salisbury Snack Bar", w: 8, c: ["#c8102e", "#ffffff"], what: "Takeaway", jump: true }] },
-    // YG Riverside Village, Yeerongpilly (Street View, September 2024): grey precast walls, Woolworths' sign high on the King Arthur
-    // Terrace side, and shops behind glass under a grey fascia along Queens Way (the row covers 50 m of that wall: a canvas the whole
-    // 117 m would be wider than some phones' largest texture)
-    // (Woolworths' front is only the stretch of the King Arthur Terrace wall round its sign, so Jump to looks at the sign)
-    { kind: "sign", addr: "240 King Arthur Terrace, Yeerongpilly", a: [-1330.89, -1224.01], b: [-1344.74, -1226.04], n: [0.1451, -0.9894], kerb: 7.78, across: 12.38, eave: 17.5, wall: "#9a9da0", sy: [5.2, 6.7], bx: 7, bw: 7,
-      shops: [{ n: "Woolworths", w: 12, c: ["#178841", "#ffffff"], what: "Supermarket", jump: true }] },
+    // YG Riverside Village, Yeerongpilly (Street View, September 2024): grey precast walls on King Arthur Terrace, and shops behind glass
+    // under a grey fascia along Queens Way (the row covers 50 m of that wall: a canvas the whole 117 m would be wider than some phones'
+    // largest texture). From the laneway south, round the corner and along the south side: copper-coloured cladding over a ribbon of
+    // dark windows, with Woolworths' sign by the south-west corner (Ash, 30 November 2026: "Using street view and satellite make
+    // improvements". Woolworths had been on the King Arthur Terrace wall, which Street View shows plain grey with no sign; the photos
+    // are kept on Ash's PC, in Downloads\Moorooka Street View, not in the repo). Upper storeys' heights are above each front's own
+    // footpath, so the window ribbon lines up round the corner (it is at about 14.4 m above sea level)
     { kind: "row", addr: "26 Queens Way, Yeerongpilly", a: [-1354.5, -1182.0], b: [-1361.9, -1132.5], n: [-0.9891, -0.147], kerb: 6.34, across: 16.94, eave: 17.5, wall: "#9a9da0", fascia: "#5a5f66",
       shops: [{ w: 8 }, { n: "Figtree Social", w: 8, c: ["#2f4a3a", "#ffffff"], what: "Cafe", jump: true }, { n: "Bureau of Beauty", w: 8, c: ["#1d1d1d", "#ffffff"], what: "Beauty salon" },
         { w: 6 }, { n: "Jessica James", sub: "HAIR", w: 8, c: ["#ffffff", "#1d1d1d"], what: "Hairdresser" }, { w: 2 },
         { n: "Jimmy Rods", sub: "BARBERSHOP", w: 8, c: ["#141414", "#ffffff"], what: "Barber", jump: true }, { w: 2 }] },
+    // the YG badge high on the grey corner north of the laneway
+    { kind: "sign", addr: "YG Riverside Village, Queens Way, Yeerongpilly", a: [-1354.8, -1180.0], b: [-1357.3, -1163.0], n: [-0.9891, -0.147], kerb: 6.34, across: 16.94, eave: 17.5, wall: "#9a9da0",
+      sy: [4.6, 6.4], bw: 3.2, shops: [{ t: "YG.", sub: "RIVERSIDE VILLAGE", w: 17.2, c: ["#7b7f84", "#ffffff"] }] },
+    // the copper upper storey from the laneway to the corner, over the row's shops and Goodlife's, with its ribbon of windows, and the YG sign
+    // out in the square south of the corner (Street View: a grey slab with YG. on it). Who is inside but not on a wall facing a street is
+    // listed on the slab (Google Maps, 2026: the bottle shop and the places to eat), so they can be found
+    { kind: "sign", addr: "YG Riverside Village, Queens Way, Yeerongpilly", a: [-1357.3, -1163.0], b: [-1365.1, -1110.8], n: [-0.9891, -0.147], kerb: 6.34, across: 16.94, eave: 17.5, wall: "#8c5a42", noBoard: true,
+      upper: { h: 7.2, from: 3.4, wall: "#8c5a42", cap: "#6e4535", depth: 0.25 }, posters: [[0.8, 52.0, 4.15, 5.15, "", "", "#2a3036", "#2a3036"]],
+      tenants: { n: "Yeerongpilly Green", lines: ["Woolworths", "BWS", "Siam Sunset @ YG", "Banh Mi 9", "Amoroso Gelateria", "One in a Million Coffee"], c: ["#62666b", "#ffffff"], foot: { n: "YG.", c: ["#4d5156", "#ffffff"] }, x: 68.9, o: -4, w: 1.7, y: 0.1 },
+      shops: [{ w: 52.8 }] },
+    // and the south side: its sign by the corner (Jump to looks at it), the ribbon of windows along the copper
+    { kind: "sign", addr: "Woolworths Yeerongpilly, Queens Way", a: [-1365.1, -1110.8], b: [-1321.6, -1104.3], n: [-0.1475, 0.9887], kerb: 12, across: 18, eave: 17.5, wall: "#8c5a42", glass: "#262d33",
+      upper: { h: 7.1, from: 2.75, wall: "#8c5a42", cap: "#6e4535", depth: 0.25 }, posters: [[9.0, 43.4, 4.05, 5.05, "", "", "#2a3036", "#2a3036"]], sy: [5.3, 6.75], bx: 4.6, bw: 7.0,
+      shops: [{ n: "Woolworths", w: 9.2, c: ["#178841", "#ffffff"], what: "Supermarket, Woolworths Yeerongpilly", jump: true }, { w: 34.8 }] },
+    // Businesses on the big grey boxes along the main roads (Ash, 30 November 2026: "Look for missing businesses, grey buildings"), each
+    // from Street View: ABSOE in the long cream-clad block on Station Road (September 2026), EGR's office behind its stone wall on Evans
+    // Road (September 2026), the 201 Evans Road units (October 2024) and Ampac beside Greg's Office Furniture at 210 (September 2026)
+    { kind: "sign", addr: "170 Station Road, Yeerongpilly", a: [-1066.7, -715.2], b: [-1027.3, -708.4], n: [-0.1691, 0.9856], kerb: 6.0, across: 13.8, eave: 19.3, wall: "#ddc98f",
+      skirt: [3.0, "#3c444a"], windows: [[0.9, 2.4, 3, "#2a3640", 6.5, 16.5], [0.9, 2.4, 3, "#2a3640", 23.5, 33.5]], sy: [3.15, 4.45], bx: 18.5, bw: 8.5,
+      posters: [[23.0, 25.2, 3.15, 4.45, "USED", "& NEW", "#d4383b", "#ffffff"]],
+      shops: [{ n: "ABSOE", sub: "BUSINESS EQUIPMENT", w: 40, c: ["#ffffff", "#1d1d1d"], what: "Office furniture and business equipment, used and new", jump: true }] },
+    { kind: "sign", addr: "86 Evans Road, Salisbury", a: [-36.5, 1036.9], b: [-15.9, 1040.9], n: [-0.1906, 0.9817], kerb: 6.1, across: 12.1, eave: 27.8, wall: "#464a50", noBoard: true,
+      pole: { n: "EGR", sub: "RECEPTION", c: ["#ffffff", "#1d1d1d"], x: 9, back: 2.0 },
+      shops: [{ n: "EGR", w: 21, c: ["#ffffff", "#1d1d1d"], what: "Car accessories maker", jump: true }] },
+    { kind: "row", addr: "201 Evans Road, Salisbury", a: [462.42, 1160.67], b: [440.04, 1156.88], n: [0.1673, -0.9859], kerb: 13.4, across: 19.4, eave: 36.5, wall: "#a8805f", fascia: "#c9ced4",
+      shops: [{ w: 5.0 }, { n: "Wall and Floor", sub: "NATURAL STONE AND PORCELAIN", w: 4.0, c: ["#1f8f8f", "#ffffff"], what: "Stone and porcelain tiles" }, { w: 3.5 },
+        { n: "COMTEL", sub: "TELEPHONE SYSTEMS", w: 3.3, c: ["#ffffff", "#1f3f9a"], what: "Business phone systems" }, { w: 1.0 }, { n: "PHILCOMM", w: 5.9, c: ["#ffffff", "#1f3f9a"] }] },
+    { kind: "sign", addr: "210 Evans Road, Salisbury (Ampac)", a: [607.95, 1137.43], b: [616.82, 1139.04], n: [-0.178, 0.984], kerb: 17.97, across: 23.97, eave: 46.8, wall: "#8f98a0", glass: "#2a3640",
+      upper: { h: 6.5, from: 2.75, wall: "#9aa3ab", depth: 0.2 }, sy: [4.7, 5.9], bw: 4.6,  // (its own light grey cladding, beside the dark offices)
+      shops: [{ n: "Ampac", w: 9, c: ["#ffffff", "#d0202e"], what: "Fire alarm systems" }] },
     // Sundays Cafe on the corner of Brooke Street and Pegg Road, Rocklea (Street View, 2024: a pale blue-grey corner shop under a flat
     // awning, then signed Rocklea Rail Takeaway), and Future Auto in the long white building at the Moorooka Servo (485 Beaudesert Road)
     { kind: "sign", addr: "59 Brooke Street, Rocklea", a: [-1206.80, 1153.17], b: [-1214.90, 1146.57], n: [0.6317, -0.7752], kerb: 0.94, across: 10.49, eave: 11.9, wall: "#b8c7d0", noBoard: true,
@@ -12857,8 +12939,9 @@ const handle = async (m, post) => {
       pole: { n: "MOTEL", sub: "MOOROOKA", c: ["#1f4f9a", "#ffffff"], x: 14.0, back: 1.0, big: 1.2 },
       tenants: { lines: ["MOOROOKA MOTEL"], c: ["#5d6f86", "#ffffff"], x: 4.5, back: 1.4, w: 5.5, lh: 0.42, y: 0.15 },
       shops: [{ n: "Moorooka Motel", w: 12, c: ["#1f4f9a", "#ffffff"], what: "Motel" }] },
-    // Goodlife at the south end of YG Riverside Village's Queens Way side
-    { kind: "sign", addr: "25 Figtree Street, Yeerongpilly", a: [-1362.6, -1127.6], b: [-1365.1, -1110.8], n: [-0.9891, -0.147], kerb: 6.34, across: 16.94, eave: 17.5, wall: "#9a9da0", glass: "#22303a", sy: [3.4, 4.4],
+    // Goodlife at the south end of YG Riverside Village's Queens Way side (its sign high on the copper by the corner, over the windows:
+    // Street View, September 2024)
+    { kind: "sign", addr: "25 Figtree Street, Yeerongpilly", a: [-1362.6, -1127.6], b: [-1365.1, -1110.8], n: [-0.9891, -0.147], kerb: 6.34, across: 16.94, eave: 17.5, wall: "#9a9da0", glass: "#22303a", sy: [5.35, 6.55],
       shops: [{ n: "Goodlife", sub: "HEALTH CLUBS", w: 8, c: ["#1d1d1d", "#ffffff"], what: "Gym" }] },
     // Bandesha Autos (26 Baldock Street): a beige brick workshop with two doors open and its signs over them; Wilson Timbers (13 Davey
     // Street, Salisbury): the timber yard's sheds behind its tall blue and white sign by the fence (Street View)
@@ -12951,7 +13034,7 @@ const handle = async (m, post) => {
     { at: [-995.26, -202.71], kind: 2, wall: [234, 235, 233] },             // Prestige (2 Baldock Street): white iron
     { at: [194.40, -392.70], kind: 2, wall: [152, 80, 62] },                // The Clubhouse Moorooka (76 Koala Road): red-brown brick
     { at: [-372.98, 278.00], wall: [226, 216, 192] },                      // Bugsy's Fish & Chips (293 Beaudesert Road) and the house behind it on Keats Street: cream weatherboard
-    { at: [-1298.44, -1182.92], kind: 2, wall: [150, 154, 158] },           // YG Riverside Village (Yeerongpilly): grey precast concrete
+    { at: [-1298.44, -1182.92], kind: 2, flat: true, wall: [150, 154, 158] },  // YG Riverside Village (Yeerongpilly): grey precast concrete, a flat roof (the satellite view; its low gable stood a grey triangle over the copper)
     { at: [-1210.47, 1156.48], kind: 2, wall: [184, 199, 208], shift: [-1.30, -0.23] },            // Sundays Cafe (59 Brooke Street, Rocklea): pale blue-grey
     { at: [-606.21, 1160.49], kind: 2, wall: [238, 237, 233] },             // the Moorooka Servo's building (485 Beaudesert Road): white
     { at: [-591.45, 1163.25], kind: 1, flat: true, wall: [244, 244, 242], canopy: { band: 1.0, stripe: [31, 79, 160] } },  // the Moorooka Servo's canopy over the pumps: white, a blue stripe (Street View)
@@ -13201,6 +13284,39 @@ const handle = async (m, post) => {
     { at: [-1146.98, -1061.06], gone: true }, { at: [-1159.70, -1083.05], gone: true },
     // MMG Auto's showroom strip and the white office on the Gow Street corner: flat roofs, pale walls (Street View)
     { at: [-539.89, -809.36], flat: true, wall: [228, 230, 232] }, { at: [-489.46, -866.18], flat: true, wall: [242, 242, 240] },
+    // Motorama's row on the Magic Mile (Street View, September 2026; their fronts are in MOO_FRONTS): flat roofs behind parapets and the
+    // showrooms' own colours, where every one was the model's plain grey (Ash, 30 November 2026)
+    { at: [-845.15, -224.35], kind: 2, flat: true, wall: [240, 240, 238] },   // Motorama Toyota's used car office (1032): white
+    { at: [-910.87, -134.62], kind: 2, flat: true, wall: [236, 237, 236] },   // Motorama Toyota and Mitsubishi (1060), the one long building: white
+    { at: [-937.55, -123.60], kind: 2, flat: true, wall: [244, 244, 242] },   // Motorama's car buying office in the 1060 yard: white
+    { at: [-995.40, -42.30], kind: 2, flat: true, wall: [214, 216, 218] },    // Motorama Kia (1086): pale grey
+    { at: [-1072.39, 116.38], kind: 2, flat: true, wall: [93, 97, 103] },     // Motorama MG (1130): charcoal grey
+    { at: [-1113.08, 233.62], kind: 2, flat: true, wall: [226, 229, 232] },   // Motorama Ford (1166): its showroom by the road, white
+    { at: [-1072.60, 228.80], kind: 2, flat: true, wall: [214, 217, 220] }, { at: [-1063.75, 196.52], kind: 2, flat: true, wall: [214, 217, 220] },  // and its workshops behind
+    { at: [-1136.26, 332.76], kind: 2, flat: true, wall: [228, 229, 230] },   // Motorama Chery (1178): a showroom, not the house it was drawn as
+    // Moorooka's biggest grey boxes, in their real colours from Street View (Ash, 30 November 2026: "grey buildings"): each was the model's
+    // plain grey. Flat roofs where Street View shows a parapet or a low skillion
+    { at: [-584.66, -836.14], flat: true, wall: [188, 192, 196] },             // 29 Gow Street: a warehouse in light grey cladding, its office white (September 2026)
+    { at: [-948.27, -438.99], flat: true, wall: [238, 237, 232] },             // 24 Dexter Street: white industrial units under red trim (October 2024)
+    { at: [-659.56, -727.76], wall: [166, 98, 68] },                           // 951 Ipswich Road: orange-brown brick in a garden (August 2026)
+    { at: [-1050.15, -400.20], flat: true, wall: [188, 186, 178] },            // 44 Baldock Street: weathered concrete tilt-up (October 2024)
+    { at: [-1168.66, 735.90], flat: true, wall: [182, 182, 176] },             // Muriel Avenue: grey precast panels (September 2022)
+    { at: [-1169.55, 619.45], flat: true, wall: [226, 222, 208] },             // Muriel Avenue, Rocklea: cream (September 2026)
+    { at: [-980.57, 513.49], flat: true, wall: [232, 231, 226] },              // 32 Anson Street: townhouses, white render and grey cladding (June 2022)
+    { at: [-672.35, 305.10], wall: [172, 104, 72] },                           // St Brendan's school, 9 Hawtree Street: orange-brown brick (May 2024)
+    // Yeerongpilly Green (the satellite view, 2026, and Street View, September 2024 and 2022): the office east of Figtree Street has a flat
+    // roof, pale grey with dark glass bands; the old Animal Research Institute's brick buildings have terracotta roofs, hipped (kind 0: as
+    // a big building, kind 2, an L or a T gets a flat roof whatever it is asked for, and as a small one, kind 1, no windows. Their walls
+    // stay under 4.4 m, so neither is drawn as a highset house)
+    { at: [-1244.30, -1111.88], kind: 2, flat: true, wall: [200, 203, 206] },
+    { at: [-1323.90, -1069.69], kind: 0, hip: true, roof: [158, 78, 60], wall: [180, 104, 78] },
+    { at: [-1398.60, -1132.54], kind: 0, hip: true, roof: [162, 72, 56], wall: [180, 104, 78] },
+    // the biggest grey boxes on the main roads, from Street View (their businesses are in MOO_FRONTS): flat roofs behind parapets
+    { at: [-1036.82, -751.85], kind: 2, flat: true, wall: [222, 204, 140] },   // 170 Station Road (ABSOE's block): cream cladding (September 2026)
+    { at: [-473.74, 1125.07], kind: 2, flat: true, wall: [210, 200, 186] },    // 460 Beaudesert Road: a beige warehouse with loading docks (September 2026)
+    { at: [-86.45, 1120.16], kind: 2, flat: true, wall: [222, 226, 230] },     // 121 Evans Road: white corrugated cladding (August 2024)
+    { at: [-10.50, 1007.54], kind: 2, flat: true, wall: [70, 74, 80] },        // EGR, 86 Evans Road: charcoal (September 2026)
+    { at: [446.27, 1180.72], kind: 2, flat: true, wall: [168, 128, 100] },     // 201 Evans Road's units: brown brick (October 2024)
   ];
   // ---- houses set on their slope (Ash, 22 November 2026: "a lot of the houses are in the ground. If they are I want you to rebuild them in
   // low res ... make the houses like the real thing but in low res"). A house's floor is the ground at its middle, so on a slope its
@@ -14427,6 +14543,11 @@ const handle = async (m, post) => {
   // top with each change worth a look, and take off what Ash has seen (Ash, 19 November 2026: "I want you to have a btn for the player with
   // name ash that jumps to new features so I can quickly review")
   const MOO_NEW = [
+    ["Fences off the roads", "53 front fences that stood on the asphalt or right at its edge are back on their lots behind a strip of verge (Hansen Street here: Street View has a 3 m verge and footpath), 9 cut short at side streets, and 115 trees moved off streets and bush tracks", -583.0, -307.0, 0.32, 0.0],
+    ["Bush along Moolabin Creek", "The Lions park is bush along the creek now, with its playground clearing, and Stimpson Park has its row of big trees along Ipswich Road (the satellite)", -430.0, -860.0, 0.733, -0.1],
+    ["Main roads' big buildings", "ABSOE's cream block on Station Road with its sign; EGR, the 201 Evans Road units (Wall and Floor, COMTEL, PHILCOMM) and Ampac on Evans Road; warehouses in their real colours (Street View)", -1044.6, -696.1, 0.15, 0.05],
+    ["Yeerongpilly Green", "Copper cladding and window ribbon round the south-west corner, Woolworths' sign where it really is, Goodlife's up high, the YG badge and slab, a flat roof; the old Animal Research Institute under hipped terracotta roofs", -1374.3, -1093.9, -0.697, 0.05],
+    ["Motorama and grey boxes", "Motorama's row on the Magic Mile (Toyota, Mitsubishi, Kia, MG, Ford, Chery) and Moorooka's biggest grey boxes in their real colours, from Street View", -1016.0, -58.0, -2.03, 0.05],
     ["Rooka Acai", "Redone from the photos on Google: the white awning and grey fascia with the ROOKA ACAI sign, the shop open to the street (green wall, hanging vines, menu board, counter and coffee machine), neon that glows at night, the blade sign, and tables and chairs out front", -92.9, -204.3, -0.543, 0.06],
     ["Houses out of the dirt, part 2", "The next 100 sunk houses rebuilt on their slope: floors above the uphill ground, lower levels, stumps, stairs and garage doors (this one is on Glendale Grove)", 367.9, -1041.5, -1.727, 0.071],
     ["Houses out of the dirt, part 1", "The 100 most sunk houses rebuilt on their slope: the floor above the uphill ground, a lower level or stumps under it, stairs to the front door, a garage door where the drive meets the house (this one, on Northview Outlook)", 569.2, -874.6, -2.136, 0.183],
@@ -14587,7 +14708,7 @@ const handle = async (m, post) => {
     { N: [-99.03, -21.25], S: [-109.25, -6.15], f: ["s", "#9a4b38", 1.2], from: 4.9, c: [[7.9, 11.1]] },  // 228 Beaudesert Road
     { N: [-109.06, -6.01], S: [-113.89, 1.13], f: ["s", "#9a5040", 1.0], to: 6.0, c: [[0.0, 2.6]] },  // 230 Beaudesert Road
     { N: [-246.5, 85.83], S: [-234.16, 75.33], f: ["s", "#e6e4de", 0.9] },  // 253 Beaudesert Road
-    { N: [-228.42, 106.45], S: [-282.85, 183.62], f: ["t", "#2b2e2b", 1.8], c: [[0.0, 2.5], [13.5, 14.4], [52.9, 57.3]] },  // 274 Beaudesert Road
+    { N: [-228.42, 106.45], S: [-282.85, 183.62], from: 14.06, f: ["t", "#2b2e2b", 1.8], c: [[0.0, 2.5], [13.5, 14.4], [52.9, 57.3]] },  // 274 Beaudesert Road
     { N: [-362.3, 285.86], S: [-361.89, 274.14], p: [[0.0, 7.0, 0, 6, "#b8b4ab"]] },  // 293 Beaudesert Road
     { N: [-348.48, 354.91], S: [-350.67, 342.94], f: ["s", "#cfcac2", 1.0], from: 5.5 },  // 305 Beaudesert Road
     { N: [-346.31, 366.88], S: [-348.5, 354.91], f: ["s", "#b9b4ad", 1.6], c: [[1.3, 8.3], [9.5, 12.2]] },  // 307 Beaudesert Road
@@ -14615,15 +14736,15 @@ const handle = async (m, post) => {
     // the streets round the shops, every address (Ash, 19 November 2026: "Go for all houses in moorooka this way", "Do 1/4 of the houses
     // in the all list"): Queensland address register, Street View; the front fence, its gateway and the driveway, the lot on your left N to S
     // HOUSES_Q1_START
-    { N: [-119.58, -316.95], S: [-123.73, -323.26], f: ["t", "#1c1e21", 1.5], from: 4.1 },  // 5 Wall Street
+    { N: [-120.25, -316.51], S: [-124.4, -322.82], f: ["t", "#1c1e21", 1.5], from: 4.1 },  // 5 Wall Street
     { N: [-121.8, -333.61], S: [-112.94, -317.55], f: ["s", "#56703c", 1.3], c: [[0.9, 3.8], [16.3, 18.3]] },  // 10 Wall Street
-    { N: [-112.94, -317.55], S: [-102.81, -302.18], f: ["s", "#8a5a3e", 1.8] },  // 12 Wall Street
+    { N: [-110.27, -319.31], S: [-100.14, -303.94], f: ["s", "#8a5a3e", 1.8] },  // 12 Wall Street
     { N: [-90.57, -272.8], S: [-94.72, -279.11], f: ["s", "#3d5f8a", 2.2], from: 3.4 },  // 21 Wall Street
     { N: [-86.43, -266.5], S: [-90.57, -272.8], f: ["s", "#3d5f8a", 2.2], from: 2.6 },  // 23 Wall Street
     { N: [-62.74, -250.47], S: [-57.32, -245.89], f: ["s", "#2f5d45", 1.8] },  // 24 Wall Street
-    { N: [-82.28, -260.19], S: [-86.43, -266.5], f: ["s", "#a65a3e", 2.0] },  // 25 Wall Street
-    { N: [-57.32, -245.89], S: [-63.14, -213.88], f: ["s", "#3f5a2e", 1.4] },  // 28 Wall Street
-    { N: [-69.55, -216.89], S: [-73.0, -246.06], f: ["s", "#3c3f44", 1.6], from: 13.2 },  // 31 Wall Street
+    { N: [-83.62, -259.31], S: [-87.77, -265.62], f: ["s", "#a65a3e", 2.0] },  // 25 Wall Street
+    { N: [-55.16, -245.5], S: [-60.98, -213.49], f: ["s", "#3f5a2e", 1.4] },  // 28 Wall Street
+    { N: [-69.55, -216.89], S: [-73.0, -246.06], to: 25.27, f: ["s", "#3c3f44", 1.6], from: 13.2 },  // 31 Wall Street
     { N: [-200.95, -263.44], S: [-202.48, -260.83], f: ["s", "#dcd6c4", 2.0] },  // 2 Luxworth Street
     { N: [-202.48, -260.83], S: [-205.49, -255.69], f: ["s", "#dcd6c4", 2.0], c: [[0.8, 6.0]] },  // 6 Luxworth Street
     { N: [-209.53, -248.79], S: [-218.12, -234.12], f: ["s", "#3f5a2e", 1.5], from: 5.1, to: 11.1 },  // 18 Luxworth Street
@@ -14816,11 +14937,11 @@ const handle = async (m, post) => {
     { N: [-329.66, 90.45], S: [-322.94, 54.31], f: ["s", "#efefec", 1.0], from: 11.0, to: 27.6, c: [[23.2, 26.2]] },  // 13, 15, 17 Sinclair Street
     { N: [-300.24, 42.33], S: [-304.3, 64.19], f: ["s", "#3a5a2c", 1.4], from: 16.6, c: [[17.4, 18.4]] },  // 14, 16 Sinclair Street
     { N: [-760.25, -339.1], S: [-770.13, -341.01], f: ["s", "#b35a45", 0.9, "#efefec", 1.1], from: 1.0, c: [[1.8, 4.6]] },  // 11 Hansen Street
-    { N: [-758.57, -349.03], S: [-739.38, -345.32], f: ["s", "#3a5a2c", 1.6] },  // 14 Hansen Street
+    { N: [-757.89, -352.56], S: [-738.7, -348.85], f: ["s", "#3a5a2c", 1.6] },  // 14 Hansen Street
     { N: [-750.36, -337.19], S: [-760.25, -339.1], f: ["s", "#8a8a80", 1.0], to: 1.5 },  // 15 Hansen Street
     { N: [-740.48, -335.29], S: [-750.36, -337.19], f: ["s", "#efefec", 1.0], from: 0.5, to: 5.0, c: [[0.5, 5.0]] },  // 17 Hansen Street
     { N: [-730.6, -333.38], S: [-740.48, -335.29], f: ["s", "#efefec", 1.0], from: 2.0, to: 7.6, c: [[2.0, 3.3]] },  // 17A Hansen Street
-    { N: [-739.24, -346.01], S: [-724.5, -343.17], f: ["s", "#ecebe6", 0.8], from: 3.0, to: 7.5 },  // 18 Hansen Street
+    { N: [-738.67, -348.96], S: [-723.93, -346.12], f: ["s", "#ecebe6", 0.8], from: 3.0, to: 7.5 },  // 18 Hansen Street
     { N: [-724.63, -342.48], S: [-709.75, -339.61] },  // 20 Hansen Street
     { N: [-705.88, -328.61], S: [-720.71, -331.47], f: ["s", "#3a5a2c", 1.2], from: 4.5, to: 12.1 },  // 21 Hansen Street
     { N: [-709.75, -339.61], S: [-689.99, -335.8] },  // 24 Hansen Street
@@ -14828,26 +14949,26 @@ const handle = async (m, post) => {
     { N: [-681.17, -323.85], S: [-691.06, -325.75], f: ["s", "#efefec", 1.5], from: 1.0, c: [[2.1, 5.0]] },  // 27 Hansen Street
     { N: [-671.29, -321.94], S: [-681.17, -323.85], f: ["s", "#efefec", 1.4], from: 1.0, to: 6.6, c: [[2.6, 5.6]] },  // 29 Hansen Street
     { N: [-661.4, -320.03], S: [-671.29, -321.94], f: ["s", "#3d4a52", 1.6], to: 4.0, c: [[0.5, 4.0]] },  // 31 Hansen Street
-    { N: [-670.24, -331.98], S: [-650.48, -328.17], f: ["s", "#efefec", 1.0], from: 6.0 },  // 32 Hansen Street
+    { N: [-669.6, -335.32], S: [-649.84, -331.51], f: ["s", "#efefec", 1.0], from: 6.0 },  // 32 Hansen Street
     { N: [-651.52, -318.12], S: [-661.4, -320.03], f: ["s", "#4a4f50", 1.8], c: [[0.0, 3.2]] },  // 33 Hansen Street
-    { N: [-650.35, -328.85], S: [-630.6, -325.04], f: ["s", "#ecebe6", 0.9] },  // 36 Hansen Street
+    { N: [-650.08, -330.22], S: [-630.33, -326.41], f: ["s", "#ecebe6", 0.9] },  // 36 Hansen Street
     { N: [-632.43, -310.83], S: [-652.21, -314.64], f: ["s", "#5a4a44", 0.6], to: 7.6 },  // 37 Hansen Street
     { N: [-630.73, -324.36], S: [-610.98, -320.55] },  // 40 Hansen Street
     { N: [-610.98, -320.55], S: [-594.85, -317.44] },  // 42 Hansen Street
     { N: [-592.21, -306.68], S: [-614.93, -311.07], f: ["t", "#1e1e1e", 1.2], from: 3.5, c: [[17.3, 20.3]] },  // 43 Hansen Street
-    { N: [-594.85, -317.44], S: [-578.26, -314.24], f: ["s", "#efefec", 1.1], from: 5.1 },  // 44 Hansen Street
+    { N: [-594.32, -320.19], S: [-577.73, -316.99], f: ["s", "#efefec", 1.1], from: 5.1 },  // 44 Hansen Street
     { N: [-582.32, -304.78], S: [-592.21, -306.68], f: ["s", "#e6e6e2", 1.0], c: [[3.1, 6.2]] },  // 45 Hansen Street
-    { N: [-578.26, -314.24], S: [-561.59, -311.02], f: ["s", "#efefec", 1.0], from: 3.4 },  // 46 Hansen Street
+    { N: [-577.77, -316.79], S: [-561.1, -313.57], f: ["s", "#efefec", 1.0], from: 3.4 },  // 46 Hansen Street
     { N: [-572.44, -302.87], S: [-582.32, -304.78], f: ["s", "#e6e6e2", 1.1], c: [[7.0, 10.1]] },  // 47 Hansen Street
     { N: [-562.56, -300.96], S: [-572.44, -302.87], f: ["s", "#e6e6e2", 1.1], from: 2.5, c: [[2.5, 3.1]] },  // 47A Hansen Street
     { N: [-552.67, -299.06], S: [-562.56, -300.96], f: ["s", "#c8ccc8", 1.4], to: 7.1, c: [[1.1, 4.2]] },  // 49 Hansen Street
     { N: [-561.59, -311.02], S: [-551.71, -309.12] },  // 50 Hansen Street
     { N: [-542.79, -297.15], S: [-552.67, -299.06] },  // 51 Hansen Street
     { N: [-551.71, -309.12], S: [-541.84, -307.21] },  // 52 Hansen Street
-    { N: [-527.41, -304.43], S: [-512.21, -301.5], f: ["s", "#efefec", 1.2], c: [[12.7, 15.4]] },  // 56 Hansen Street
+    { N: [-526.99, -306.59], S: [-511.79, -303.66], f: ["s", "#efefec", 1.2], c: [[12.7, 15.4]] },  // 56 Hansen Street
     { N: [-514.28, -285.44], S: [-543.94, -291.16] },  // 57 Hansen Street
-    { N: [-512.21, -301.5], S: [-502.33, -299.59], f: ["s", "#e6e6e2", 1.3], to: 2.5 },  // 58 Hansen Street
-    { N: [-502.19, -300.28], S: [-486.19, -297.19], f: ["s", "#2a2a2a", 1.6, "#e6e6e2", 0.4], from: 2.4, c: [[10.0, 16.3]] },  // 60 Hansen Street
+    { N: [-511.79, -303.66], S: [-501.91, -301.75], f: ["s", "#e6e6e2", 1.3], to: 2.5 },  // 58 Hansen Street
+    { N: [-501.92, -301.65], S: [-485.92, -298.56], f: ["s", "#2a2a2a", 1.6, "#e6e6e2", 0.4], from: 2.4, c: [[10.0, 16.3]] },  // 60 Hansen Street
     { N: [-503.25, -289.52], S: [-513.13, -291.43] },  // 61 Hansen Street
     { N: [-493.36, -287.61], S: [-503.25, -289.52], f: ["s", "#3a5a2c", 1.8] },  // 63 Hansen Street
     { N: [-478.53, -284.75], S: [-493.36, -287.61], f: ["s", "#c8b5a6", 1.4], to: 10.6, c: [[7.9, 10.6]] },  // 65 Hansen Street
@@ -14855,10 +14976,10 @@ const handle = async (m, post) => {
     { N: [-463.71, -281.89], S: [-478.53, -284.75], f: ["s", "#e6e6e2", 0.6], to: 12.1, c: [[11.1, 12.1]] },  // 67 Hansen Street
     { N: [-455.24, -290.51], S: [-439.5, -287.47] },  // 68 Hansen Street
     { N: [-439.5, -287.47], S: [-423.31, -284.35] },  // 70 Hansen Street
-    { N: [-423.31, -284.35], S: [-408.59, -281.51], f: ["s", "#b58a6a", 0.6], c: [[6.6, 9.7]] },  // 72 Hansen Street
+    { N: [-423.01, -285.92], S: [-408.29, -283.08], f: ["s", "#b58a6a", 0.6], c: [[6.6, 9.7]] },  // 72 Hansen Street
     { N: [-434.05, -276.17], S: [-443.94, -278.08], f: ["s", "#d8d8d2", 1.0], to: 6.6 },  // 75 Hansen Street
     { N: [-408.2, -283.44], S: [-392.73, -280.32], f: ["s", "#efefec", 1.6] },  // 76 Hansen Street
-    { N: [-397.77, -269.17], S: [-424.17, -274.27], f: ["s", "#c9a46a", 0.5], from: 2.7, to: 20.2 },  // 79 Hansen Street
+    { N: [-398, -267.99], S: [-424.4, -273.09], f: ["s", "#c9a46a", 0.5], from: 2.7, to: 20.2 },  // 79 Hansen Street
     { N: [-377.42, -276.12], S: [-368.75, -271.06], f: ["s", "#3a5a2c", 1.0], from: 3.5 },  // 80 Hansen Street
     { N: [-368.75, -271.06], S: [-356.43, -263.86], f: ["s", "#9a4a3a", 0.6], from: 7.9, to: 11.4 },  // 82 Hansen Street
     { N: [-377.89, -255.42], S: [-386.54, -260.47], f: ["s", "#8a8a80", 0.9], from: 2.0, to: 6.0 },  // 83 Hansen Street
@@ -14889,18 +15010,18 @@ const handle = async (m, post) => {
     { N: [-101.16, -92.49], S: [-138.37, -99.01], f: ["s", "#e6e6e2", 1.0], from: 13.2, to: 30.2 },  // 129, 131, 133 Hansen Street
     { N: [-316.85, -428.11], S: [-307.12, -444.81], f: ["s", "#3a5a2c", 1.8], from: 4.8 },  // 1 Vale Street
     { N: [-327.43, -409.95], S: [-316.85, -428.11], f: ["s", "#e6e6e2", 1.2], from: 2.5, to: 14.7 },  // 5 Vale Street
-    { N: [-442.78, -171.91], S: [-453.09, -154.21], f: ["s", "#efefec", 1.4], c: [[1.1, 3.8]] },  // 6 Vale Street
+    { N: [-441.57, -171.21], S: [-451.88, -153.51], f: ["s", "#efefec", 1.4], c: [[1.1, 3.8]] },  // 6 Vale Street
     { N: [-371.26, -315.47], S: [-352.22, -350.02], f: ["s", "#3a5a2c", 1.8], from: 5.9, to: 31.6 },  // 17, 19 Vale Street
     { N: [-341.55, -345.71], S: [-360.56, -313.07], f: ["s", "#b5b0a5", 1.8], c: [[0.9, 4.0], [13.3, 17.2]] },  // 20 Vale Street
     { N: [-391.7, -280.78], S: [-371.26, -315.47], f: ["s", "#efefec", 1.4], to: 34.3, c: [[25.1, 27.8]] },  // 21, 31 Vale Street
-    { N: [-360.56, -313.07], S: [-378.88, -281.63], f: ["s", "#8a8278", 1.8], c: [[0.2, 3.4]] },  // 30 Vale Street
+    { N: [-359.18, -312.26], S: [-377.5, -280.82], f: ["s", "#8a8278", 1.8], c: [[0.2, 3.4]] },  // 30 Vale Street
     { N: [-419.24, -232.32], S: [-397.77, -269.17], f: ["s", "#8a8278", 1.8] },  // 41 Vale Street
-    { N: [-401.61, -242.6], S: [-410.7, -226.98], f: ["s", "#e6e6e2", 0.6], from: 8.1, to: 14.5 },  // 44 Vale Street
-    { N: [-429.15, -215.3], S: [-419.24, -232.32], f: ["s", "#e6e2da", 1.0], to: 6.9, c: [[0.0, 6.9]] },  // 49 Vale Street
-    { N: [-410.7, -226.98], S: [-429.54, -194.65], f: ["s", "#efefec", 1.3], from: 11.2 },  // 50 Vale Street
+    { N: [-400.05, -241.69], S: [-409.14, -226.07], f: ["s", "#e6e6e2", 0.6], from: 8.1, to: 14.5 },  // 44 Vale Street
+    { N: [-430.01, -215.8], S: [-420.1, -232.82], f: ["s", "#e6e2da", 1.0], to: 6.9, c: [[0.0, 6.9]] },  // 49 Vale Street
+    { N: [-409.32, -226.17], S: [-428.16, -193.84], f: ["s", "#efefec", 1.3], from: 11.2 },  // 50 Vale Street
     { N: [-438.56, -199.15], S: [-429.15, -215.3], f: ["s", "#e6e6e2", 1.0], to: 16.8 },  // 51 Vale Street
-    { N: [-472.79, -149.58], S: [-446.93, -186.63], f: ["s", "#efefec", 1.0], from: 15.8, c: [[44.3, 45.2]] },  // 61 Vale Street
-    { N: [-453.09, -154.21], S: [-467.64, -129.23], f: ["s", "#3a5a2c", 2.0], from: 2.9, to: 27.5 },  // 62 Vale Street
+    { N: [-472.79, -149.58], S: [-446.93, -186.63], to: 40.37, f: ["s", "#efefec", 1.0], from: 15.8, c: [[44.3, 45.2]] },  // 61 Vale Street
+    { N: [-451.88, -153.51], S: [-466.43, -128.53], f: ["s", "#3a5a2c", 2.0], from: 2.9, to: 27.5 },  // 62 Vale Street
     { N: [-484.06, -132.25], S: [-473.87, -149.79], f: ["s", "#9a5a44", 0.5], from: 9.1 },  // 71 Vale Street
     { N: [-467.64, -129.23], S: [-480.1, -90.48], f: ["s", "#a8aaa6", 1.6], from: 4.1, to: 38.7, c: [[4.5, 7.5]] },  // 74 Vale Street
     { N: [-495.91, -115.48], S: [-492.49, -133.82], f: ["s", "#3d4a52", 1.0], to: 6.5 },  // 75 Vale Street
@@ -15122,10 +15243,10 @@ const handle = async (m, post) => {
     { N: [-568.05, -219.73], S: [-558.12, -217.86], f: ["s", "#8a8a84", 1.3], from: 6.9 },  // 62A Forest Street
     { N: [-558.12, -217.86], S: [-548.2, -215.99], f: ["s", "#8a8478", 1.4], from: 0.5, to: 5.6, c: [[0.5, 3.2]] },  // 64 Forest Street
     { N: [-548.2, -215.99], S: [-538.28, -214.11] },  // 66 Forest Street
-    { N: [-548.32, -205.8], S: [-559.07, -207.83], f: ["t", "#2a2c2e", 1.2, "#9a5040", 0.3], from: 1.6, to: 9.8 },  // 67 Forest Street
-    { N: [-533.62, -203.02], S: [-548.32, -205.8], f: ["s", "#ecece8", 1.0], to: 6.0 },  // 69 Forest Street
+    { N: [-548.51, -204.82], S: [-559.26, -206.85], f: ["t", "#2a2c2e", 1.2, "#9a5040", 0.3], from: 1.6, to: 9.8 },  // 67 Forest Street
+    { N: [-533.81, -202.04], S: [-548.51, -204.82], f: ["s", "#ecece8", 1.0], to: 6.0 },  // 69 Forest Street
     { N: [-538.28, -214.11], S: [-528.35, -212.24] },  // 70 Forest Street
-    { N: [-518.91, -200.24], S: [-533.62, -203.02], f: ["s", "#d8c8b0", 1.6], to: 11.2, c: [[8.9, 11.2]] },  // 71 Forest Street
+    { N: [-519.13, -199.06], S: [-533.84, -201.84], f: ["s", "#d8c8b0", 1.6], to: 11.2, c: [[8.9, 11.2]] },  // 71 Forest Street
     { N: [-528.35, -212.24], S: [-508.51, -208.49], f: ["s", "#ecece8", 1.2], to: 6.1, c: [[0.0, 6.1]] },  // 72, 74 Forest Street
     { N: [-504.34, -196.77], S: [-519.05, -199.54], f: ["s", "#8a6a50", 1.2], to: 6.0 },  // 73 Forest Street
     { N: [-508.38, -209.14], S: [-490.9, -205.84], f: ["s", "#3a5a2c", 1.4], from: 1.8, to: 5.3, c: [[1.8, 5.3]] },  // 76 Forest Street
@@ -15134,7 +15255,7 @@ const handle = async (m, post) => {
     { N: [-464.93, -189.31], S: [-484.64, -193.04], f: ["s", "#2a2c2e", 1.5], to: 15.1 },  // 79, 81 Forest Street
     { N: [-478.56, -203.82], S: [-468.58, -201.94], f: ["s", "#b8bcbc", 1.2], to: 5.1 },  // 80 Forest Street
     { N: [-468.58, -201.94], S: [-458.71, -200.07], f: ["s", "#3a5a2c", 1.0], from: 0.5, to: 4.0 },  // 82 Forest Street
-    { N: [-446.93, -186.63], S: [-464.8, -190.0], f: ["t", "#ecece8", 1.0], from: 2.7, to: 11.8 },  // 85 Forest Street
+    { N: [-447.23, -185.06], S: [-465.1, -188.43], f: ["t", "#ecece8", 1.0], from: 2.7, to: 11.8 },  // 85 Forest Street
     { N: [-458.89, -199.12], S: [-444.54, -196.41], f: ["t", "#f4f4f0", 1.0], from: 5.8 },  // 86 Forest Street
     { N: [-426.5, -167.21], S: [-436.22, -172.91], f: ["t", "#f0f0ec", 0.9], from: 3.4, to: 9.6 },  // 89 Forest Street
     { N: [-428.09, -189.14], S: [-419.55, -184.13], f: ["s", "#3e6a48", 1.4], to: 4.0 },  // 90 Forest Street
@@ -15406,21 +15527,21 @@ const handle = async (m, post) => {
     { N: [92.5, 289.79], S: [119.93, 254.27], f: ["s", "#3a5a2c", 1.2] },  // 37 Medina Street
     { N: [-288.92, -797.05], S: [-283.28, -796.11], f: ["s", "#ecece8", 1.4], from: 4.0 },  // 2 Wharton Street
     { N: [-283.28, -796.11], S: [-262.38, -792.62], f: ["s", "#ecece8", 1.0], from: 14.8 },  // 4 Wharton Street
-    { N: [-249.36, -780.61], S: [-279.32, -785.6], f: ["s", "#ecece8", 1.2] },  // 5 Wharton Street
+    { N: [-249.52, -779.62], S: [-279.48, -784.61], f: ["s", "#ecece8", 1.2] },  // 5 Wharton Street
     { N: [-262.38, -792.62], S: [-241.49, -789.13], f: ["s", "#3a5a2c", 1.4], c: [[2.3, 5.3], [9.0, 10.2]] },  // 8 Wharton Street
     { N: [-241.49, -789.13], S: [-224.56, -786.3], f: ["s", "#d8d8d0", 1.3], c: [[6.6, 7.8], [15.4, 17.2]] },  // 12 Wharton Street
-    { N: [-227.03, -776.88], S: [-249.36, -780.61], f: ["s", "#ecece8", 1.4], c: [[13.0, 17.3]] },  // 13 Wharton Street
+    { N: [-227.19, -775.89], S: [-249.52, -779.62], f: ["s", "#ecece8", 1.4], c: [[13.0, 17.3]] },  // 13 Wharton Street
     { N: [-195.58, -771.37], S: [-208.46, -773.53], f: ["t", "#f0f0ec", 1.1], to: 11.1 },  // 17 Wharton Street
-    { N: [-206.69, -783.31], S: [-187.83, -780.16], f: ["s", "#f0f0ec", 1.2] },  // 18 Wharton Street
+    { N: [-206.53, -784.3], S: [-187.67, -781.15], f: ["s", "#f0f0ec", 1.2] },  // 18 Wharton Street
     { N: [-178.84, -768.56], S: [-195.58, -771.37], f: ["s", "#f0f0ec", 1.2], from: 7.7, c: [[11.5, 12.7]] },  // 21 Wharton Street
     { N: [-162.1, -765.75], S: [-178.84, -768.56], f: ["s", "#f0f0ec", 1.0], from: 10.5 },  // 25 Wharton Street
-    { N: [-169.42, -777.09], S: [-148.49, -773.59], f: ["s", "#ecece8", 1.3], c: [[6.8, 9.9]] },  // 26 Wharton Street
+    { N: [-169.26, -778.08], S: [-148.33, -774.58], f: ["s", "#ecece8", 1.3], c: [[6.8, 9.9]] },  // 26 Wharton Street
     { N: [-145.35, -762.94], S: [-162.1, -765.75], f: ["s", "#8a8478", 0.6], c: [[7.0, 10.1]] },  // 27 Wharton Street
-    { N: [-148.49, -773.59], S: [-141.5, -772.42], f: ["s", "#ecece8", 1.3], c: [[3.0, 7.1]] },  // 28 Wharton Street
+    { N: [-148.32, -774.58], S: [-141.33, -773.41], f: ["s", "#ecece8", 1.3], c: [[3.0, 7.1]] },  // 28 Wharton Street
     { N: [-141.5, -772.42], S: [-126.75, -769.96], f: ["s", "#ecece8", 1.3], from: 1.8 },  // 30 Wharton Street
     { N: [-128.61, -760.13], S: [-145.35, -762.94] },  // 31 Wharton Street
     { N: [-111.86, -757.32], S: [-128.61, -760.13], f: ["s", "#ecece8", 1.4], from: 2.0, to: 13.6 },  // 33 Wharton Street
-    { N: [-126.75, -769.96], S: [-107.0, -771.24], f: ["s", "#ecece8", 1.4], c: [[13.6, 16.8]] },  // 34 Wharton Street
+    { N: [-126.81, -770.96], S: [-107.06, -772.24], f: ["s", "#ecece8", 1.4], c: [[13.6, 16.8]] },  // 34 Wharton Street
     { N: [-95.12, -754.51], S: [-111.86, -757.32], f: ["s", "#9aa0a8", 0.6], from: 1.7, to: 11.9, c: [[1.7, 2.8]] },  // 37 Wharton Street
     { N: [-107.0, -771.24], S: [-87.16, -773.03], f: ["s", "#9a5040", 0.5], c: [[11.3, 14.9]] },  // 38 Wharton Street
     { N: [-87.16, -773.03], S: [-79.74, -773.7], f: ["s", "#9a5040", 0.5], to: 5.2, c: [[1.0, 5.2]] },  // 40 Wharton Street
@@ -15522,17 +15643,17 @@ const handle = async (m, post) => {
     { N: [-213.15, -770.23], S: [-218.65, -739.73], f: ["s", "#ecece8", 1.0], c: [[1.9, 4.9]] },  // 9 Kiltie Street
     { N: [-224.46, -764.2], S: [-223.1, -771.75], f: ["s", "#b8b0a0", 1.6], to: 6.8 },  // 14 Kiltie Street
     { N: [-219.87, -789.6], S: [-216.14, -810.28], f: ["t", "#f0f0ec", 1.0], from: 5.2 },  // 16 Kiltie Street
-    { N: [-205.08, -814.91], S: [-209.95, -787.94], f: ["t", "#f0f0ec", 1.2], c: [[12.9, 16.0]] },  // 21 Kiltie Street
+    { N: [-203.7, -814.66], S: [-208.57, -787.69], f: ["t", "#f0f0ec", 1.2], c: [[12.9, 16.0]] },  // 21 Kiltie Street
     { N: [-216.14, -810.28], S: [-213.43, -825.26], f: ["s", "#8a8478", 1.6], to: 12.9 },  // 22 Kiltie Street
     { N: [-213.43, -825.26], S: [-212.46, -830.68] },  // 24 Kiltie Street
-    { N: [-202.09, -831.45], S: [-205.08, -814.91], f: ["s", "#ecece8", 1.4], c: [[6.6, 10.5]] },  // 25 Kiltie Street
-    { N: [-197.69, -855.8], S: [-202.09, -831.45], f: ["t", "#f0f0ec", 1.0], to: 21.0 },  // 27 Kiltie Street
+    { N: [-200.52, -831.17], S: [-203.51, -814.63], f: ["s", "#ecece8", 1.4], c: [[6.6, 10.5]] },  // 25 Kiltie Street
+    { N: [-195.72, -855.44], S: [-200.12, -831.09], f: ["t", "#f0f0ec", 1.0], to: 21.0 },  // 27 Kiltie Street
     { N: [-212.01, -833.14], S: [-209.05, -849.57], f: ["t", "#f0f0ec", 1.2], to: 8.0 },  // 28 Kiltie Street
     { N: [-209.05, -849.57], S: [-206.22, -865.24] },  // 30 Kiltie Street
-    { N: [-194.6, -872.95], S: [-197.69, -855.8], f: ["t", "#f0f0ec", 1.3] },  // 31 Kiltie Street
+    { N: [-192.43, -872.56], S: [-195.52, -855.41], f: ["t", "#f0f0ec", 1.3] },  // 31 Kiltie Street
     { N: [-206.22, -865.24], S: [-203.3, -881.36], f: ["s", "#8a7058", 1.6], c: [[2.1, 5.4]] },  // 32 Kiltie Street
     { N: [-192.64, -883.78], S: [-193.47, -879.18] },  // 33B Kiltie Street
-    { N: [-189.17, -903.02], S: [-192.64, -883.78], f: ["s", "#8a8478", 1.8], from: 1.6 },  // 35 Kiltie Street
+    { N: [-186.41, -902.52], S: [-189.88, -883.28], f: ["s", "#8a8478", 1.8], from: 1.6 },  // 35 Kiltie Street
     { N: [-203.3, -881.36], S: [-199.11, -904.6], f: ["s", "#5a6a5a", 1.8], c: [[8.6, 15.0]] },  // 38 Kiltie Street
     { N: [-288.2, 122.39], S: [-323.8, 116.03], f: ["s", "#3a5a2c", 1.6], to: 34.4 },  // 4 Gainsborough Street
     { N: [-306.62, 98.65], S: [-268.36, 105.49], f: ["t", "#6a6c6e", 1.0, "#ecece8", 0.4], to: 37.0 },  // 5 Gainsborough Street
@@ -15669,7 +15790,7 @@ const handle = async (m, post) => {
     { N: [-30.64, -840.7], S: [-33.24, -857.35] },  // 12 Purcell Street
     { N: [-10.03, -874.19], S: [-9.73, -853.31], f: ["s", "#ecece8", 1.4], c: [[14.3, 17.5]] },  // 13 Purcell Street
     { N: [-33.24, -857.35], S: [-24.83, -876.61], f: ["t", "#f0f0ec", 1.0], from: 10.5, to: 15.8 },  // 14 Purcell Street
-    { N: [-429.23, 273.78], S: [-431.69, 233.73], f: ["s", "#ecece8", 0.6], c: [[36.3, 40.1]] },  // 8 Caskey Street
+    { N: [-429.23, 273.78], S: [-431.69, 233.73], to: 34.72, f: ["s", "#ecece8", 0.6], c: [[36.3, 40.1]] },  // 8 Caskey Street
     { N: [-416.86, -841.16], S: [-430.89, -843.53], f: ["t", "#2a2c2e", 1.0], from: 2.1, to: 11.4 },  // 3 Colebrook Avenue
     { N: [-351.28, -850.85], S: [-329.31, -847.93], f: ["s", "#5a6a5a", 1.8], from: 5.5, to: 21.1 },  // 20 Colebrook Avenue
     { N: [241.48, 113.31], S: [242.67, 102.23], f: ["s", "#3a5a2c", 1.0, "#9a5040", 0.4], from: 2.2, to: 7.8 },  // 1 Vasey Street
@@ -15771,9 +15892,9 @@ const handle = async (m, post) => {
     { N: [294.37, -636.31], S: [299.27, -666.91], f: ["s", "#8a8478", 1.6] },  // 7 Nicholls Street
     { N: [313.44, -664.61], S: [308.55, -634.02], f: ["s", "#8a8478", 1.4], from: 7.8 },  // 8 Nicholls Street
     { N: [-681.98, 55.12], S: [-692.31, 105.67] },  // 10 Carson Street
-    { N: [-692.31, 105.67], S: [-694.99, 124.31], f: ["s", "#a8a49c", 1.6], to: 17.9, c: [[8.9, 13.5]] },  // 12 Carson Street
+    { N: [-690.92, 105.87], S: [-693.6, 124.51], f: ["s", "#a8a49c", 1.6], to: 17.9, c: [[8.9, 13.5]] },  // 12 Carson Street
     { N: [-711.43, 183.97], S: [-704.68, 146.06], f: ["s", "#e0e0d8", 1.4], from: 19.2, to: 36.6, c: [[26.0, 31.4]] },  // 15 Carson Street
-    { N: [-718.27, 222.4], S: [-711.43, 183.97], f: ["t", "#4a5a4a", 1.0], to: 31.2 },  // 23 Carson Street
+    { N: [-721.81, 221.77], S: [-714.97, 183.34], f: ["t", "#4a5a4a", 1.0], to: 31.2 },  // 23 Carson Street
     { N: [-694.44, 150.96], S: [-701.52, 185.73], f: ["s", "#ecece8", 1.0], to: 19.5 },  // 16, 22 Carson Street
     { N: [-701.52, 185.73], S: [-707.05, 221.35], f: ["s", "#3a5a2c", 2.5], to: 19.8, c: [[16.3, 19.6]] },  // 24, 26, 28 Carson Street
     { N: [-1042.41, 65.08], S: [-1025.02, 68.19], f: ["s", "#2a3a5a", 1.6], from: 5.3 },  // 8 Chaucer Street
@@ -15811,7 +15932,7 @@ const handle = async (m, post) => {
     { N: [-730.73, 141.39], S: [-746.28, 138.61] },  // 63 Chaucer Street
     { N: [-747.85, 117.88], S: [-727.05, 121.61], f: ["t", "#f0f0ec", 1.0], from: 1.7, to: 12.7 },  // 64 Chaucer Street
     { N: [-715.08, 144.2], S: [-730.73, 141.39], f: ["s", "#d8ccb0", 1.0], from: 0.8, to: 9.5, c: [[5.9, 7.2]] },  // 65 Chaucer Street
-    { N: [-704.68, 146.06], S: [-715.08, 144.2], f: ["s", "#e0dccc", 1.0], from: 2.1, to: 6.6, c: [[4.9, 6.6]] },  // 67 Chaucer Street
+    { N: [-704.68, 146.06], S: [-715.08, 144.2], f: ["s", "#e0dccc", 1.0], from: 3.3, to: 6.6, c: [[4.9, 6.6]] },  // 67 Chaucer Street
     { N: [-727.05, 121.61], S: [-709.06, 124.01], f: ["s", "#2a3a5a", 1.2], from: 11.8, to: 16.3 },  // 68 Chaucer Street
     { N: [-693.24, 126.87], S: [-675.61, 130.81], f: ["s", "#9a9488", 1.2], from: 4.5, to: 14.5 },  // 74 Chaucer Street
     { N: [-653.09, 155.28], S: [-673.93, 151.56], f: ["s", "#c8b890", 0.7], from: 3.8, to: 11.0 },  // 77 Chaucer Street
@@ -15994,7 +16115,7 @@ const handle = async (m, post) => {
     { N: [477.58, -347.85], S: [462.37, -326.49], f: ["t", "#f0f0ec", 1.0], from: 9.2 },  // 24 Kine Street
     { N: [443.59, -331.83], S: [454.94, -344.01], f: ["t", "#ecece8", 1.0], from: 2.5, to: 14.1, c: [[12.0, 14.1]] },  // 27 Kine Street
     { N: [-801.29, -595.15], S: [-810.21, -600.04] },  // 18 Lucy Street
-    { N: [-817.34, -620.62], S: [-805.05, -613.89], f: ["s", "#4a4c4e", 1.0], to: 8.4, c: [[2.1, 5.1]] },  // 29 Lucy Street
+    { N: [-816.57, -622.02], S: [-804.28, -615.29], f: ["s", "#4a4c4e", 1.0], to: 8.4, c: [[2.1, 5.1]] },  // 29 Lucy Street
     { N: [479.51, -62.25], S: [483.58, -89.83], f: ["t", "#6a5040", 1.0], c: [[16.3, 21.4]] },  // 1 Hermes Street
     { N: [500.17, -86.95], S: [494.61, -60.51], f: ["s", "#4a4038", 1.6], to: 14.9 },  // 2 Hermes Street
     { N: [476.32, -44.34], S: [479.51, -62.25], f: ["s", "#3a5a2c", 0.8], from: 10.6, to: 15.5 },  // 3 Hermes Street
@@ -16017,7 +16138,7 @@ const handle = async (m, post) => {
     { N: [311.36, -184.71], S: [316.11, -219.63], f: ["s", "#3a5a2c", 1.4, "#9a5040", 0.6], from: 15.8 },  // 10 Homestead Street
     { N: [333.78, -216.52], S: [326.32, -181.75], f: ["s", "#6a5040", 1.6], from: 21.4 },  // 13 Homestead Street
     { N: [320.97, -247.38], S: [328.32, -281.53], f: ["s", "#ecece8", 1.4], from: 3.5 },  // 22 Homestead Street
-    { N: [343.31, -278.72], S: [338.63, -244.22], f: ["s", "#8a8a88", 1.4] },  // 23 Homestead Street
+    { N: [343.31, -278.72], S: [338.63, -244.22], to: 33.47, f: ["s", "#8a8a88", 1.4] },  // 23 Homestead Street
     { N: [346.25, -295.51], S: [343.31, -278.72], f: ["s", "#3a5a2c", 1.0], from: 7.7, c: [[8.9, 10.1]] },  // 31 Homestead Street
     { N: [350.69, -313.04], S: [346.25, -295.51], f: ["t", "#f0f0ec", 1.0], to: 12.7 },  // 35 Homestead Street
     { N: [354.5, -375.34], S: [377.78, -401.8], f: ["s", "#3a3c3e", 1.6, "#ecece8", 0.6], c: [[17.7, 23.8]] },  // 48 Homestead Street
@@ -16058,12 +16179,12 @@ const handle = async (m, post) => {
     { N: [752.88, -453.19], S: [728.27, -458.96], f: ["s", "#ecece8", 1.2], from: 1.3, to: 24.0, c: [[1.3, 4.6], [10.6, 11.7]] },  // 153 Homestead Street
     { N: [735.12, -475.38], S: [756.79, -479.38], f: ["s", "#8a98a8", 1.2], from: 3.3 },  // 156 Homestead Street
     { N: [-822.44, -500.74], S: [-814.44, -494.64], f: ["t", "#8a8a88", 1.8], from: 2.0, to: 5.6, c: [[2.0, 3.2]] },  // 9 Ellen Street
-    { N: [-816.14, -483.15], S: [-827.44, -491.84], f: ["t", "#6a6c6a", 1.0], from: 5.0, to: 13.6 },  // 12 Ellen Street
+    { N: [-818.09, -480.61], S: [-829.39, -489.3], f: ["t", "#6a6c6a", 1.0], from: 5.0, to: 13.6 },  // 12 Ellen Street
     { N: [-838.46, -512.92], S: [-830.45, -506.83], f: ["s", "#3a5a2c", 1.4], from: 4.0, to: 7.6 },  // 13 Ellen Street
     { N: [-827.44, -491.84], S: [-838.73, -500.53] },  // 14 Ellen Street
     { N: [-846.47, -519.02], S: [-838.46, -512.92], f: ["s", "#3a3c3e", 1.8], from: 4.0 },  // 15 Ellen Street
     { N: [-854.48, -525.11], S: [-846.47, -519.02], f: ["t", "#8a8a88", 1.8] },  // 17 Ellen Street
-    { N: [-861.33, -517.91], S: [-872.63, -526.6], f: ["s", "#8a8478", 1.6], from: 5.0, to: 12.9 },  // 20 Ellen Street
+    { N: [-862.91, -515.85], S: [-874.21, -524.54], f: ["s", "#8a8478", 1.6], from: 5.0, to: 12.9 },  // 20 Ellen Street
     { N: [-900.84, -560.4], S: [-893.36, -554.71], f: ["s", "#8a8a84", 1.4], from: 1.9 },  // 29 Ellen Street
     { N: [-1041.74, 183.84], S: [-1077.46, 177.42], f: ["s", "#ecece8", 1.2] },  // 11 Keats Street
     { N: [-1028.52, 166.0], S: [-1018.03, 167.91], f: ["s", "#c8c8c4", 1.4], from: 5.3 },  // 22 Keats Street
@@ -16170,7 +16291,7 @@ const handle = async (m, post) => {
     { N: [329.72, -840.65], S: [308.15, -854.12], f: ["t", "#2a2c2e", 1.0], from: 6.3, to: 15.7 },  // 123 Delville Avenue
     { N: [342.83, -856.66], S: [358.41, -847.04], f: ["t", "#f0f0ec", 1.0], from: 4.6, to: 14.3 },  // 124 Delville Avenue
     { N: [348.34, -828.03], S: [329.72, -840.65], f: ["s", "#3a5a2c", 0.8], to: 13.5, c: [[0.0, 2.1], [11.0, 12.1]] },  // 125 Delville Avenue
-    { N: [375.66, -836.39], S: [401.49, -817.79], f: ["s", "#3a5a2c", 0.9], from: 11.1, to: 30.2 },  // 132 Delville Avenue
+    { N: [375.66, -836.39], S: [401.49, -817.79], f: ["s", "#3a5a2c", 0.9], from: 11.1, to: 17.59 },  // 132 Delville Avenue
     { N: [396.57, -795.22], S: [381.87, -806.46] },  // 137 Delville Avenue
     { N: [405.05, -787.54], S: [396.57, -795.22], f: ["s", "#3a5a2c", 0.9], from: 2.3, to: 8.6, c: [[3.5, 6.6]] },  // 139 Delville Avenue
     { N: [-640.55, 287.32], S: [-635.14, 257.62], f: ["s", "#6e7072", 1.8], from: 7.5 },  // 1 Hawtree Street
@@ -16482,7 +16603,7 @@ const handle = async (m, post) => {
     { N: [417.97, 401.86], S: [426.25, 383.26], f: ["s", "#b8a688", 0.5], from: 13.3, to: 19.4 },  // 11 Scherger Street
     { N: [442.0, 383.15], S: [435.18, 398.75] },  // 12 Scherger Street
     { N: [435.18, 398.75], S: [428.14, 414.84] },  // 14 Scherger Street
-    { N: [403.49, 424.28], S: [417.97, 401.86], f: ["s", "#f0f0ec", 1.4], from: 6.7 },  // 15 Scherger Street
+    { N: [402.31, 423.52], S: [416.79, 401.1], f: ["s", "#f0f0ec", 1.4], from: 6.7 },  // 15 Scherger Street
     { N: [428.14, 414.84], S: [417.79, 430.0] },  // 16 Scherger Street
     { N: [417.79, 430.0], S: [407.71, 444.76], f: ["s", "#2f4a2a", 1.6], from: 10.4, to: 15.2 },  // 18 Scherger Street
     { N: [407.71, 444.76], S: [394.01, 458.95] },  // 20 Scherger Street
@@ -16638,8 +16759,8 @@ const handle = async (m, post) => {
     { N: [-593.98, -651.49], S: [-614.06, -623.23], f: ["s", "#55595c", 1.7], to: 19.1 },  // 964 Ipswich Road
     { N: [-633.7, -598.97], S: [-666.97, -556.95], f: ["s", "#3f6a2c", 0.8], c: [[22.5, 29.5]] },  // 976 Ipswich Road
     { N: [-666.97, -556.95], S: [-678.22, -541.04], f: ["t", "#3a4a58", 1.0], from: 2.0, to: 16.6 },  // 980 Ipswich Road
-    { N: [-764.2, -430.79], S: [-791.76, -396.39], f: ["s", "#3f6a2c", 0.5] },  // 1006 Ipswich Road
-    { N: [-822.67, -346.67], S: [-864.12, -286.69], f: ["s", "#5a8a34", 0.5], from: 7.3, c: [[27.6, 31.6]] },  // 1020 Ipswich Road
+    { N: [-758.74, -426.41], S: [-786.3, -392.01], f: ["s", "#3f6a2c", 0.5] },  // 1006 Ipswich Road
+    { N: [-819.87, -344.74], S: [-861.32, -284.76], f: ["s", "#5a8a34", 0.5], from: 7.3, c: [[27.6, 31.6]] },  // 1020 Ipswich Road
     { N: [-835.76, -384.42], S: [-813.48, -416.97], f: ["s", "#3f6a2c", 0.6] },  // 1023 Ipswich Road
     { N: [-949.88, -209.99], S: [-934.91, -230.57], f: ["t", "#2a2d31", 1.8], to: 7.6 },  // 1057 Ipswich Road
     { N: [-1013.59, -109.32], S: [-1002.65, -126.17], f: ["s", "#3f6a2c", 0.6], to: 16.1, c: [[8.3, 9.2], [14.3, 16.1]] },  // 1081 Ipswich Road
@@ -16993,7 +17114,7 @@ const handle = async (m, post) => {
     { N: [-12.77, -1198.81], S: [-18.9, -1162.64], f: ["s", "#3f6a2c", 1.0], to: 27.5, c: [[17.2, 18.4]] },  // 18 Fleurs Street
     { N: [-38.27, -1166.47], S: [-33.04, -1202.16], f: ["s", "#7a8a94", 1.4] },  // 19 Fleurs Street
     { N: [-1136.84, -141.68], S: [-1131.62, -130.84], f: ["t", "#9a9a96", 1.8], to: 7.2 },  // 27 Unwin Street
-    { N: [308.57, -1159.88], S: [286.98, -1207.2], f: ["s", "#ecebe6", 1.4], from: 2.6 },  // 1, 7 Glendale Grove
+    { N: [308.57, -1159.88], S: [286.98, -1207.2], to: 46.79, f: ["s", "#ecebe6", 1.4], from: 2.6 },  // 1, 7 Glendale Grove
     { N: [310.5, -1214.92], S: [318.4, -1192.53] },  // 2 Glendale Grove
     { N: [318.4, -1192.53], S: [329.84, -1170.93], f: ["s", "#3f6a2c", 1.4], from: 11.0, to: 23.2 },  // 14 Glendale Grove
     { N: [316.59, -1137.13], S: [308.57, -1159.88], f: ["s", "#e8e8e4", 1.2], from: 3.6, to: 20.5 },  // 15 Glendale Grove
@@ -17587,7 +17708,7 @@ const handle = async (m, post) => {
     { N: [-907.13, 485.17], S: [-910.46, 503.21] },  // 14 Anson Street
     { N: [-910.46, 503.21], S: [-914.05, 522.65], f: ["s", "#8a8680", 1.5], from: 6.9 },  // 16 Anson Street
     { N: [-919.41, 526.35], S: [-938.27, 539.41], f: ["s", "#efefea", 1.0], from: 4.6, to: 12.6 },  // 24 Anson Street
-    { N: [-938.27, 539.41], S: [-955.0, 550.98], f: ["s", "#ecebe6", 1.1], from: 4.1, to: 19.3 },  // 28 Anson Street
+    { N: [-937.36, 540.73], S: [-954.09, 552.3], f: ["s", "#ecebe6", 1.1], from: 4.1, to: 19.3 },  // 28 Anson Street
     { N: [-955.0, 550.98], S: [-964.12, 562.87] },  // 32 Anson Street
     { N: [-995.09, 580.26], S: [-992.54, 565.44], f: ["s", "#ecebe6", 1.0], from: 3.0, to: 7.0 },  // 35 Anson Street
     { N: [-964.12, 562.87], S: [-971.99, 575.56], f: ["s", "#efefea", 1.0], to: 8.6, c: [[5.2, 6.1]] },  // 36 Anson Street
@@ -17611,7 +17732,7 @@ const handle = async (m, post) => {
     { N: [-1029.12, 834.91], S: [-1031.86, 849.89], f: ["s", "#ddd6c2", 1.2], from: 3.0, to: 12.9, c: [[9.0, 12.0]] },  // 84 Anson Street
     { N: [-1031.86, 849.89], S: [-1034.6, 864.86], f: ["s", "#8a7a6a", 1.5], from: 6.8, to: 14.4, c: [[8.3, 11.6]] },  // 86 Anson Street
     { N: [-1055.47, 867.12], S: [-1052.39, 850.28] },  // 87 Anson Street
-    { N: [-1034.6, 864.86], S: [-1037.36, 879.98], f: ["s", "#4f5458", 1.5, "#c4c6c8", 0.3], from: 3.1, to: 12.3, c: [[4.5, 5.8]] },  // 88 Anson Street
+    { N: [-1033.62, 865.04], S: [-1036.38, 880.16], f: ["s", "#4f5458", 1.5, "#c4c6c8", 0.3], from: 3.1, to: 12.3, c: [[4.5, 5.8]] },  // 88 Anson Street
     { N: [-1061.15, 890.73], S: [-1055.47, 867.12], f: ["s", "#e8e6e0", 0.9], from: 2.4, to: 17.0 },  // 89 Anson Street
     { N: [-1037.36, 879.98], S: [-1040.12, 895.1] },  // 90 Anson Street
     { N: [-1040.12, 895.1], S: [-1041.26, 905.23], f: ["s", "#7a7268", 1.5], from: 5.1, to: 8.7 },  // 92 Anson Street
@@ -17690,7 +17811,7 @@ const handle = async (m, post) => {
     { N: [-874.57, 987.84], S: [-915.89, 980.76], f: ["t", "#9c9c98", 1.0], to: 39.8, c: [[18.8, 21.9]] },  // 64 Muriel Avenue
     { N: [-901.8, 962.78], S: [-891.88, 964.46], f: ["t", "#3a3a3a", 1.0], from: 1.0, to: 9.6 },  // 65 Muriel Avenue
     { N: [-912.58, 960.96], S: [-901.8, 962.78], f: ["t", "#9a9a96", 0.9], from: 6.5, to: 10.4 },  // 67 Muriel Avenue
-    { N: [-912.58, 960.96], S: [-916.18, 980.71], f: ["t", "#9a9a96", 1.0], from: 13.7 },  // 67A Muriel Avenue
+    { N: [-912.58, 960.96], S: [-916.18, 980.71], f: ["t", "#9a9a96", 1.0], from: 16.86 },  // 67A Muriel Avenue
     { N: [-921.83, 989.83], S: [-936.75, 987.27], f: ["s", "#8f9496", 1.8], from: 1.5, to: 7.5, c: [[2.9, 6.0]] },  // 72 Muriel Avenue
     { N: [-936.75, 987.27], S: [-951.62, 984.72], f: ["t", "#f0f0ec", 1.2], from: 8.3, c: [[11.3, 14.6]] },  // 74 Muriel Avenue
     { N: [-951.62, 984.72], S: [-966.5, 982.17], f: ["t", "#f0f0ec", 1.2], c: [[4.2, 5.2], [11.7, 14.8]] },  // 76 Muriel Avenue
@@ -24323,6 +24444,10 @@ const handle = async (m, post) => {
       refill: `Your car: boost refills in ${to(r.boostBack, r.boostBack / PERK_X.refill, " s")}`,
       grip: `Your car: turning ${to(r.carTurn, r.carTurn * PERK_X.grip, "%")}, turning circle ${to(circle(r.carTurn), circle(r.carTurn * PERK_X.grip), " m")}, at 60 km/h ${to(atSpeed(r.carTurn, 1.2), atSpeed(r.carTurn * PERK_X.grip, PERK_X.gripFade), "\u00b0")} a second, handbrake spin ${to(r.slideTurn, r.slideTurn * PERK_X.gripSlide, "\u00b0")} a second` }[id] || ""; };
   // each upgrade in a few words, shown beside its name on the chip while you drive, run or fly (Ash, 21 November 2026)
+  // on a phone or tablet the badge says only this, in a couple of words, with no line under it (Ash, 1 December 2026: "Instead of launch
+  // control make it shorter on mobile just fast acceleration, sharp turning etc. no subline")
+  const UP_MOB = { turbo: "Strong boost", launch: "Fast acceleration", nitro: "Long boost", refill: "Fast boost refill", grip: "Sharp turning",
+    speedy: "Fast running", springy: "High jumps", climber: "Fast climbing", glider: "Slow falling", wings: "Fast flying", flap: "Fast climbing", glide: "Long glides", dive: "Fast diving" };
   const UP_SHORT = { turbo: "much stronger boost", launch: "fast acceleration", nitro: "boost lasts 3x as long", refill: "boost refills 5x faster", grip: "much sharper turns",
     speedy: "runs faster", springy: "jumps twice as high", climber: "climbs 3x as fast", glider: "floats down slowly",
     wings: "flies faster", flap: "climbs twice as fast", glide: "glides much further", dive: "dives much faster" };
@@ -25420,19 +25545,17 @@ const handle = async (m, post) => {
       rex: "music/deckbuilder-boss-escalation-1.mp3",
       mumma: "music/deckbuilder-boss-escalation-2.mp3",
       moo: "music/loose-in-moorooka.mp3",
+      logan: "music/loose-in-logan.mp3",  // (the Moorooka song with Logan in it: Ash, 1 December 2026, "Logan needs a song for the Dino")
     };
-    let current = null;
+    let current = null, ready = null;  // (ready: { cue, buffer }: a song fetched and decoded ahead, in the boss fight's countdown)
+    // Fetch and decode a cue's song (decoded at the files' native rate: the longer stereo cue takes 33 MiB even on a 48 kHz device)
+    const load = async (cue, signal) => { const response = await fetch(TOWN3D + tracks[cue], { signal }); if (!response.ok) throw new Error("HTTP " + response.status);
+      const bytes = await response.arrayBuffer(); if (signal?.aborted) return null; return new OfflineAudioContext(1, 1, 24000).decodeAudioData(bytes); };
 
     async function play(track, audio, master) {
       const { signal } = track.request;
-      const response = await fetch(TOWN3D + tracks[track.cue], { signal });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const bytes = await response.arrayBuffer();
-      if (signal.aborted) return;
-      // Decode at the files' native rate. The longer stereo cue takes 33 MiB even on a 48 kHz device.
-      const decoder = new OfflineAudioContext(1, 1, 24000);
-      const buffer = await decoder.decodeAudioData(bytes);
-      if (signal.aborted) return;
+      const buffer = ready?.cue === track.cue && ready.buffer ? ready.buffer : await (ready?.cue === track.cue && ready.p ? ready.p : load(track.cue, signal));
+      if (signal.aborted || !buffer) return;
       const source = audio.createBufferSource(), gain = audio.createGain();
       source.buffer = buffer;
       source.loop = true;
@@ -25446,9 +25569,13 @@ const handle = async (m, post) => {
       track.gain = gain;
     }
 
-    return function setCue(cue, audio, master) {
+    // (the boss fight's countdown gets its song ready, so it isn't downloaded and decoded as the T-rex comes up: the stutter at the start.
+    // CLAUDE.md: "Music that decodes in the middle of a fight (#446) is still a suspect for lag; decode it before the fight starts")
+    const preload = cue => { if (!tracks[cue] || ready?.cue === cue) return; const r = { cue, buffer: null, p: null }; ready = r;
+      r.p = load(cue).then(b => { if (ready === r) r.buffer = b; return b; }).catch(e => { if (ready === r) ready = null; console.warn("The T-rex music couldn't load ahead", cue, e); return null; }); };
+    const setCue = function setCue(cue, audio, master) {
       if (cue === (current?.cue ?? null)) return;
-      if (current) {
+      if (current) { ready = null;  // (a song that's stopped lets its decoded copy go)
         const { request, source, gain } = current;
         request.abort();
         if (source) {
@@ -25466,6 +25593,8 @@ const handle = async (m, post) => {
         if (!track.request.signal.aborted) console.warn("The T-rex music could not play", cue, error);
       });
     };
+    setCue.preload = preload;
+    return setCue;
   }
   function townSound(inverloch) {
     let ac = null, master = null, hiss = null, eng = null, vol = 1, vsrc = null, hush = false, kick = false; const vbuf = {}, vdec = {};
@@ -25520,6 +25649,7 @@ const handle = async (m, post) => {
         to(eng.sg.gain, skid * 0.1, 0.03); },
       level(v) { vol = v; if (master) master.gain.value = 0.9 * v; },
       music(cue) { setMusic?.(cue, vol > 0 && !hush ? ac : null, master); },
+      musicAhead(cue) { if (vol > 0) setMusic?.preload?.(cue); },
       // Preload the compressed lines for this fight and decode one at a time for playback.
       voiceLoad(set, keys) { for (const k of keys) { const id = set + "/" + k; if (vbuf[id]) continue; vbuf[id] = fetch(TOWN3D + "voice/" + id + ".mp3").then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); } },
       voice(set, key) { if (!vol) return; const a = ctx(), id = set + "/" + key; if (!a) return; this.voiceLoad(set, [key]);
@@ -25782,12 +25912,16 @@ const handle = async (m, post) => {
       // Arlo: a few steps across the lawn, a sniff, then off again (only moved while he moves); his tail goes when you're near
       const ME = F.home || { x: F.pos.x, z: F.pos.z, yaw: F.yaw };  // (in Explore mode Arlo stays with your player)
       let d = Math.hypot(ME.x - dog.x, ME.z - dog.z);
-      if (dog.follow && d > 50) { const fx = -Math.sin(ME.yaw), fz = -Math.cos(ME.yaw); dog.x = ME.x - fx * 4; dog.z = ME.z - fz * 4; dog.h = ME.yaw + Math.PI; d = 4; T.snd?.woof?.(); }  // always catches up
+      if (dog.follow && d > 50) { const fx = -Math.sin(ME.yaw), fz = -Math.cos(ME.yaw); dog.x = ME.x + fx * 8; dog.z = ME.z + fz * 8; dog.h = ME.yaw + Math.PI; d = 8; T.snd?.woof?.(); }  // always catches up
       { const show = dog.follow || (d < 12 && !!T.walk && !T.car?.in);  /* (only by his lawn again: Ash, 16 November 2026, "Arlo only available from my house plz") */ if (arloBtn.hidden === show) arloBtn.hidden = !show; const tx = dog.follow ? "Arlo, home" : "Arlo, come!"; if (arloBtn.textContent !== tx) arloBtn.textContent = tx; }
       if (d > 260 || up > 220) { if (dogShown) { for (let i = 0; i < 2; i++) ap.setMatrix(i, FAR.slice()); dogShown = false; } return; }
       let pet = !dogShown; dogShown = true;
       if (dog.follow) { const fx = -Math.sin(ME.yaw), fz = -Math.cos(ME.yaw), rx = Math.cos(ME.yaw), rz = -Math.sin(ME.yaw);
-        if ((dog.offT -= dt) <= 0) { dog.offT = 2.5 + Math.random() * 4; const r = Math.random(); dog.off = [r < 0.45 ? 3 + Math.random() * 5 : r < 0.85 ? -(2 + Math.random() * 4) : 1, (Math.random() - 0.5) * 3]; }
+        // (a little way off, out where you can see him: mostly 7 to 11 m ahead, sometimes 5 to 7 m ahead and off to one side, never behind you
+        // or at your feet, where he's under the bottom of the view. Ash, 1 December 2026, "Arlo comes too close, I want him to stay a tiny bit
+        // back so i can see him")
+        if ((dog.offT -= dt) <= 0) { dog.offT = 2.5 + Math.random() * 4; const r = Math.random(), side = Math.random() < 0.5 ? -1 : 1;
+          dog.off = r < 0.65 ? [7 + Math.random() * 4, (Math.random() - 0.5) * 3] : [5 + Math.random() * 2.5, side * (2 + Math.random() * 1.5)]; }
         const tx = ME.x + fx * dog.off[0] + rx * dog.off[1], tz = ME.z + fz * dog.off[0] + rz * dog.off[1], ex = tx - dog.x, ez = tz - dog.z, L = Math.hypot(ex, ez);
         if (L > 0.35) { const sp = Math.min(L * 2, L > 10 ? 16 : 9), st = Math.min(L, sp * dt), hw = wrap(Math.atan2(ex, ez) - dog.h);
           dog.h += hw * Math.min(1, dt * 10); dog.x += ex / L * st; dog.z += ez / L * st; dog.bob = 0.05 * Math.abs(Math.sin(t * 17)); }
@@ -27584,9 +27718,11 @@ const handle = async (m, post) => {
     // Sprint on a phone (Pandy's cordial): held, like Boost
     const sprint = document.createElement("button"); sprint.type = "button"; sprint.className = "bs-fly-x bs-sprint"; sprint.textContent = "Sprint"; sprint.hidden = true; ($("bsFly") || box).append(sprint);
     const hold = on => e => { BS.fly.sprint = on; sprint.classList.toggle("on", on); e.preventDefault(); };
-    sprint.addEventListener("pointerdown", hold(true)); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) sprint.addEventListener(ev, hold(false));
+    // (every game button's pointer listeners are passive on a phone, like the sticks': one that could cancel makes an iPhone wait for the page
+    // whenever a thumb lands on it, and under lag it cancels the other thumb on the Move stick. Ash, 1 December 2026, "Joystick bug back")
+    sprint.addEventListener("pointerdown", hold(true), { passive: BS_PASSIVE }); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) sprint.addEventListener(ev, hold(false), { passive: BS_PASSIVE });
     const jumpB = document.createElement("button"); jumpB.type = "button"; jumpB.className = "bs-fly-x bs-sprint bs-jumpb"; jumpB.textContent = "Jump"; jumpB.hidden = true; ($("bsFly") || box).append(jumpB);
-    const jhold = on => e => { BS.fly.jumpBtn = on; e.preventDefault(); }; jumpB.addEventListener("pointerdown", jhold(true)); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) jumpB.addEventListener(ev, jhold(false));
+    const jhold = on => e => { BS.fly.jumpBtn = on; e.preventDefault(); }; jumpB.addEventListener("pointerdown", jhold(true), { passive: BS_PASSIVE }); for (const ev of ["pointerup", "pointercancel", "pointerleave"]) jumpB.addEventListener(ev, jhold(false), { passive: BS_PASSIVE });
     // while drunk: a pointer to the doctor at the Moorooka Medical Hub, with how far (Ash, 16 November 2026: "If I get drunk show a pointer to the dr")
     const ptr = document.createElement("div"); ptr.className = "bs-ptr"; ptr.hidden = true; ptr.innerHTML = '<span class="bs-ptr-a" aria-hidden="true">\u27a4</span> <span class="bs-ptr-t"></span>'; box.appendChild(ptr);
     const DOC = MOO_LOCALS.find(q => q.id === "doc");
@@ -28778,14 +28914,15 @@ const handle = async (m, post) => {
     const upChip = Object.assign(document.createElement("div"), { className: "bs-upchip", hidden: true }); chip?.after(upChip); let upLook = 0;
     const upShow = kind => { const p = kind ? townPerks() : {}, L = kind === "car" ? CAR_UPS : kind === "possum" ? POSSUM_UPS : kind === "pigeon" ? PIGEON_UPS : null, u = L && L.find(x => x[0] === p[kind]);
       const k = u ? `${kind}:${u[0]}` : ""; if (upChip.dataset.k !== k) { upChip.dataset.k = k; upChip.replaceChildren();
-        if (u) { const b = document.createElement("b");
-          b.textContent = `${kind === "car" ? "\u2699\ufe0f" : kind === "possum" ? "\ud83d\udc3e" : "\ud83c\udf3e"} ${u[1]}`;
+        if (u) { const b = document.createElement("b"), ic = kind === "car" ? "\u2699\ufe0f" : kind === "possum" ? "\ud83d\udc3e" : "\ud83c\udf3e"; b.className = "bs-upfull";
+          b.textContent = `${ic} ${u[1]}`;
           // a few words of what it does, always on beside its name (Ash, 21 November 2026: "With sports tyres put an always showing very
           // short desc of what it does. Same for other upgrades"), and nothing more: no longer story on a tap (Ash, 25 November 2026:
           // "remove the more detailed view. Just big flaps: climbs twice as fast. No more detail on click. Do for all upgrades")
           // (the name, a colon, then the few words on a line of their own: Ash, 24 November 2026, "Add a line break after control:")
           const sh = document.createElement("span"), sw = UP_SHORT[u[0]] || ""; sh.className = "bs-upshort"; sh.textContent = sw ? sw[0].toUpperCase() + sw.slice(1) : ""; if (sw) b.append(":");
-          upChip.append(b, sh); } }
+          const mb = document.createElement("b"); mb.className = "bs-upmob"; mb.textContent = `${ic} ${UP_MOB[u[0]] || u[1]}`;
+          upChip.append(b, sh, mb); } }
       if (upChip.hidden === !!u) upChip.hidden = !u; };
     const R = townPerkRide(rideSettings()), GOLD = 1 + R.gold / 100, VREV = 6.05, LIFT = R.planeLift / 3.6, CRUISE = Math.max(R.planeTop, R.planeLift * 1.4) / 3.6, JET = Math.max(R.planeBoostTop, R.planeTop) / 3.6, canBoost = P => !P.heli && (P.gold || !!R.planeBoost), touch = matchMedia("(pointer: coarse)").matches, snd = townSound(T.cfg?.place === "inv"); T.snd = snd;
     snd.level(R.volume / 100);
@@ -29370,7 +29507,7 @@ const handle = async (m, post) => {
     const rexSend = (d, to) => T.peers?.rexSend?.(d, to), rexName = id => String(T.peers?.nameOf?.(id) || "A player").replace(/[<>]/g, "").slice(0, 16);
     const spudBtn = document.createElement("button"); spudBtn.type = "button"; spudBtn.className = "bs-fly-x bs-flip bs-spud"; spudBtn.textContent = "Spuds"; spudBtn.dataset.key = "Z"; spudBtn.hidden = true; spudBtn.setAttribute("aria-label", "Fire the spud gun (Z or L)");
     const spudPress = on => e => { spudHeld = on; e.preventDefault(); }, spudOn = { pointerdown: spudPress(true), pointerup: spudPress(false), pointercancel: spudPress(false), pointerleave: spudPress(false), contextmenu: e => e.preventDefault() };
-    Object.entries(spudOn).forEach(([k, f]) => spudBtn.addEventListener(k, f)); $("bsFly")?.append(spudBtn);
+    Object.entries(spudOn).forEach(([k, f]) => spudBtn.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) })); $("bsFly")?.append(spudBtn);
     // Fire the nuke (by the bunker, Mumma at no health), and the white flash and the ghost's pale edges: made when first needed
     let nukeBtn = null, nukeFlash = null, ghostVeil = null, gloomEl = null, deadEl = null;
     // the gloom before Mumma: the edges of the view going dark red, slowly
@@ -29481,14 +29618,18 @@ const handle = async (m, post) => {
     const rexFwd = (R = rex) => [Math.sin(R.h), Math.cos(R.h)];
     // (sizes: the T-rex 10% smaller, Mumma 20% smaller (1.6 times the T-rex's old size, from 2): Ash, 27 November 2026, "Make mumma 20%
     // smaller", "Make the first Dino 10% smaller". Its reach and its moves' distances go with its size)
-    const rexNew = (x, z, h, host, mum = false) => { const s = mum ? REX_S * MUM_K : REX_S * REX_K, base = mum ? REX_HP * MUM_HP : REX_HP;
-      return { x, z, h, tx: x, tz: z, th: h, nv: 0, host, mum, s, k: s / REX_S, base, hp: base, maxHp: base, me: 100, st: "rise", t: 0, live: true, phase: mum ? 3 : 1, cd: mum ? { bite: 1.2, stomp: 2.5, charge: 3, tail: 1.5, breath: 2, leap: 2.5, sky: 2, knock: 1, any: 2.5, lunge: 6, catch: 2, fly: 0, dash: 4, fireball: 8 } : { bite: 1.5, stomp: 3, charge: 4, tail: 2, breath: 99, leap: 6, sky: 99, knock: 99, any: 2, lunge: 8, catch: 99, fly: 99, dash: 5, fireball: 99 },
+    let rexBorn = 0;  // (when this fight's T-rex came up)
+    const rexNew = (x, z, h, host, mum = false) => { if (!mum) rexBorn = rexMs(); const s = mum ? REX_S * MUM_K : REX_S * REX_K, base = mum ? REX_HP * MUM_HP : REX_HP;
+      return { x, z, h, tx: x, tz: z, th: h, nv: 0, host, mum, s, k: s / REX_S, base, hp: base, maxHp: base, me: 100, st: "rise", t: 0, live: true, phase: mum ? 3 : 1, cd: mum ? { bite: 1.2, stomp: 2.5, charge: 3, tail: 1.5, breath: 2, leap: 2.5, sky: 2, knock: 1, any: 2.5, lunge: 6, catch: 2, fly: 0, dash: 4, fireball: 8, swipe: 1.5, smash: 9 } : { bite: 1.5, stomp: 3, charge: 4, tail: 2, breath: 99, leap: 6, sky: 99, knock: 99, any: 2, lunge: 8, catch: 99, fly: 99, dash: 5, fireball: 99, swipe: 1.5, smash: 99 },
         wings: 0, rageTil: 0, leapT: 0, walk: 0, v: 0, far: 0, meCd: 0, ramCd: 0, n: 1, nuke: "", nukeT: 0, bunker: null, lost: false,
         pose: { pitch: 0, roll: 0, neck: 0, yaw: 0, jaw: 0, tail: 0, tailP: 0, legL: 0, legR: 0, liftL: 0, liftR: 0, rise: -9, sink: 0, jump: 0 }, ring: null, glow: 0 }; };
     // a new state: what it was doing is forgotten (the host changes it, and tells everyone; a friend changes it when told)
     // (after each move, a pause before the next: about a third as many moves as before. Ash, 27 November 2026: "The Dino cycles way to fast
     // between dizzy charging etc… about 1/3 of that speed". Shorter while it's angry)
-    const PACED = new Set(["bite", "stomp", "charge", "tail", "breath", "dizzy", "lunge", "fly", "fireball"]), chargeW = R => R.mum ? 1.8 : 2.2;
+    const PACED = new Set(["bite", "stomp", "charge", "tail", "breath", "dizzy", "lunge", "fly", "fireball", "swipe", "smash"]), chargeW = R => R.mum ? 1.8 : 2.2;
+    // a tester in your fight doesn't make the boss tougher: a test bot (Claude's), or you on a second phone under your own name (Ash, 1 December
+    // 2026: "If you are testing, don't make that player increase the boss hp")
+    const rexTester = nm => /claude|test|bot\b|playtest/i.test(nm) || (!!nm && nm === String(playerName() || "").slice(0, 16));
     const rexEnter = (st, t = 0) => { const R = rex; if (st === "walk" && R.host && PACED.has(R.st)) R.cd.any = (R.mum ? MUM_GAP : GAP) * (raging() ? 0.6 : 1); R.st = st; R.t = t; R.hitMe = false; R.hitTg = false; R.slam = false; R.roared = false; R.down = false; if (R.host) rexSync(true); };
     // where it comes up: about 60 m off the way you're looking (past the car, so you see it come up). Best with nothing in the way; else
     // still straight ahead if it isn't in a building (at 13 m it's taller than the roofs, and walks through them); else beside or behind.
@@ -29523,7 +29664,7 @@ const handle = async (m, post) => {
     const r2 = v => Math.round(v * 100) / 100;
     const rexSync = force => { if (rexRole !== "host" || !rex) return; const now = rexMs(); if (!force && now - rexNetAt < REX_NET) return; rexNetAt = now; const R = rex, B = R.bunker || [0, 0, 0];
       rexSend(["s", rexFid, String(playerName() || "").slice(0, 16), r2(R.x), r2(R.z), r2(R.h), R.st, r2(R.t), Math.round(R.hp), Math.round(R.maxHp), R.phase, r2(R.v), r2(R.lock || 0), R.spin || 0, rexCount(),
-        R.mum ? 1 : 0, r2(B[0]), r2(B[1]), r2(B[2]), R.nuke === "away" || R.nuke === "boom" ? r2(R.nukeT) : -1, R.live ? 1 : 0, R.lost ? 1 : 0, 1 + rexGuests.size, r2(R.jumpH || 0), r2(raging() ? (R.rageTil - rexMs()) / 1000 : 0), R.wings || 0, r2(R.leapT || 0), (R.st === "leap" || R.st === "lunge") && R.land ? r2(R.land[0]) : 0, (R.st === "leap" || R.st === "lunge") && R.land ? r2(R.land[1]) : 0, R.hitsAll || 0, R.choppa ? 1 : 0, choppaGoal()]); };
+        R.mum ? 1 : 0, r2(B[0]), r2(B[1]), r2(B[2]), R.nuke === "away" || R.nuke === "boom" ? r2(R.nukeT) : -1, R.live ? 1 : 0, R.lost ? 1 : 0, 1 + rexGuests.size, r2(R.jumpH || 0), r2(raging() ? (R.rageTil - rexMs()) / 1000 : 0), R.wings || 0, r2(R.leapT || 0), (R.st === "leap" || R.st === "lunge" || R.st === "smash") && R.land ? r2(R.land[0]) : 0, (R.st === "leap" || R.st === "lunge" || R.st === "smash") && R.land ? r2(R.land[1]) : 0, R.hitsAll || 0, R.choppa ? 1 : 0, choppaGoal()]); };
     const rexStart = () => { if (!rexMake()) return; rexMine(); const [x, z] = rexSpot();
       rexRole = "host"; rexFid = lobFid || Math.random().toString(36).slice(2, 10); lobFid = ""; lobIn.clear(); lobHide(); rexGuests.clear(); rexOut = false; rex = rexNew(x, z, Math.atan2(car.x - x, car.z - z), true);
       rexHudMake(); hudK = ""; rexSay("BOSS FIGHT!", 2200); snd.thud(2); rexCam.shake = 1.2; rexSync(true);
@@ -29577,14 +29718,16 @@ const handle = async (m, post) => {
         gPop(x + (Math.random() - 0.5) * (near ? 40 : 20), m.groundAt(x, z) + (near ? 40 : 14) + Math.random() * 8, z + (Math.random() - 0.5) * (near ? 40 : 20)); snd.whoosh(); }, 2400 + i * 350); };
     // a hit on you: knocked about, the car hopping (and spinning, for a big one). Mumma's hit twice as hard. Wrecked, you're out: a ghost
     // till it's over, unless no one's left, when the T-rex wins
-    const meHit = (dmg, big, why) => { if (rollSafe() || veh === "ride") return; /* (a passenger isn't hurt: the driver is) */ if (!rex || !rex.live || rex.meCd > 0 || !fighting()) return; // (a tenth less from every dinosaur, and Mumma's a quarter harder than the T-rex's, not twice: smaller hits, more often. Ash, 27 November
+    const meHit = (dmg, big, why, flat = false) => { if (rollSafe() || veh === "ride") return; /* (a passenger isn't hurt: the driver is) */ if (!rex || !rex.live || rex.meCd > 0 || !fighting()) return; // (a tenth less from every dinosaur, and Mumma's a quarter harder than the T-rex's, not twice: smaller hits, more often. Ash, 27 November
       // 2026: "Mummya damage is a bit too all or nothing. Less damaging more frequent attacks", "Reduce overall Dino dmg by 10%")
       // (angry: 30% harder. Never more than 30 at once, and 1.3 s at least between hits: "It should feel hard but possible to win. Avoiding
       // instant deaths", Ash, 27 November 2026)
       // (Mumma half as hard, and half that again while you're flying: Ash, 27 November 2026, "Decrease her damage by 50%. When flying
       // reduce damage by a further 50%")
       // (the T-rex about 40% harder than it was: Ash, 27 November 2026, "The first Dino was ... not doing enough dmg")
-      dmg *= (rex.mum ? MUM_DMG : TREX_DMG) * (raging() ? RAGE_DMG : 1); if (chasing()) dmg *= RACE_HIT; if (veh === "plane" && meNow()?.air) dmg *= AIR_DMG; dmg = Math.min(HIT_MAX, dmg); rex.hitAt = rexMs(); rex.me = Math.max(0, rex.me - dmg); rex.meCd = 1.3; rexCam.shake = Math.max(rexCam.shake, big ? 1.1 : 0.7);
+      if (!flat) { dmg *= (rex.mum ? MUM_DMG : TREX_DMG) * (raging() ? RAGE_DMG : 1); if (chasing()) dmg *= RACE_HIT; if (veh === "plane" && meNow()?.air) dmg *= AIR_DMG;
+        // (her wings out early, because you flew too high: 30% softer until she's down to 30%, when she'd have grown them anyway. Ash, 1 December 2026)
+        if (rex.mum && rex.wings === 1 && rex.hp > rex.maxHp * 0.3) dmg *= 0.7; dmg = Math.min(HIT_MAX, dmg); } rex.hitAt = rexMs(); rex.me = Math.max(0, rex.me - dmg); rex.meCd = 1.3; rexCam.shake = Math.max(rexCam.shake, big ? 1.1 : 0.7);
       snd.thud(1.6); snd.crunch?.(); const q = meNow(); if (q) fxBurst(q, false);
       // (racing for the choppa: knocked about, but not sent backwards, so you can still get there)
       if (veh === "car" && chasing()) { car.v *= 0.6; if (!car.trick && !car.flip) car.trick = { t: 0, len: 0.5, high: big ? 1.6 : 1, spin: false, hit: true }; }
@@ -29628,7 +29771,7 @@ const handle = async (m, post) => {
     // Mumma: up out of the ground near the T-rex's body (away from whoever's nearest), twice its size, health and bite. Everyone still in is
     // mended. A friend's copy does the same when the host says she's up
     const mumUp = (x, z, h, host) => { if (!mumMake()) return false; const B = rex; rexCorpse = { x: B.x, z: B.z, h: B.h, s: B.s, pose: { ...B.pose }, t: 0, glow: 0, st: "dead", corpse: true };
-      const n = rexRole === "host" ? rexGuests.size : 0, keep = { n: B.n, hostName: B.hostName };
+      const n = rexRole === "host" ? [...rexGuests.values()].filter(g => !g.test).length : 0, keep = { n: B.n, hostName: B.hostName };
       Object.assign(B, rexNew(x, z, h, host, true), keep); B.maxHp = B.hp = B.base * (1 + n); /* (her full health times how many are in the fight: Ash, 27 November 2026, "Increase both Dino's hps by a factor of the number of players in the lobby") */ B.me = rexOut ? 0 : 100; enrage();
       gloom(false); snd.voiceLoad?.(rexVoiceSet, ["choppa", "back", "roll", "nuke"]); rexSay("MUMMA T-REX!", 2800, true); snd.roar?.(1); rexCam.shake = Math.max(rexCam.shake, 1.4); hudK = "";
        return true; };
@@ -29670,6 +29813,10 @@ const handle = async (m, post) => {
     const packWay = () => !!rex && rex.live && !rexOut && !rexGhost && rex.me < 55 && packs.length > 0;
     const packNear = () => { const q = meNow() || F.pos; let b = null, bd = Infinity; for (const k of packs) { const d = Math.hypot(k.x - q.x, k.z - q.z); if (d < bd) { bd = d; b = k; } } return b; };
     const packDrop = () => { const q = meNow() || F.pos; for (let i = 0; i < 40; i++) { const a = Math.random() * Math.PI * 2, r = 220 + Math.random() * 260, x = q.x + Math.sin(a) * r, z = q.z + Math.cos(a) * r;
+        // (in the chopper: it floats up in the sky, at about your height, for you to fly through. Ash, 1 December 2026, "Add the occasional
+        // floating hp pack when in chopper for full hp. Just like the ground ones")
+        const sky = veh === "plane" ? q.y - m.groundAt(q.x, q.z) : 0;
+        if (sky > 20) { if (!inside(x, z) || packs.some(k => Math.hypot(k.x - x, k.z - z) < 150)) continue; const g = m.groundAt(x, z); packs.push({ x, z, y: g + Math.max(30, Math.min(260, sky + (Math.random() - 0.5) * 30)), air: true }); return true; }
         if (!inside(x, z) || wetAt(x, z) || !fits(CAR, x, z, a) || packs.some(k => Math.hypot(k.x - x, k.z - z) < 150)) continue; packs.push({ x, z, y: m.groundAt(x, z) }); return true; } return false; };
     const packClear = () => { packs.length = 0; packAt = rexMs(); hideAllOf(packP, PACK_MAX * 2); };
     const packTick = () => { const on = !!rex && rex.live && stillIn() && !rexOut && !rexGhost && veh !== "ride"; if (!on) { if (packs.length) packClear(); return; }
@@ -29678,18 +29825,18 @@ const handle = async (m, post) => {
       const q = meNow() || F.pos, air = veh === "plane" ? q.y - m.groundAt(q.x, q.z) : 0, t = now / 1000;
       for (let i = packs.length - 1; i >= 0; i--) { const k = packs[i], d = Math.hypot(k.x - q.x, k.z - q.z);
         if (d > 1200) { packs.splice(i, 1); continue; }  // (left far behind: another's dropped nearer)
-        if (d < (veh ? 5 : 2.5) && air < 6) { packs.splice(i, 1); packAt = now; rex.me = 100; hudK = ""; rexSay("💚 FULL HEALTH!", 1500); snd.whoosh();
+        if (k.air ? Math.hypot(d, q.y - k.y) < 9 : d < (veh ? 5 : 2.5) && air < 6) { packs.splice(i, 1); packAt = now; rex.me = 100; hudK = ""; rexSay("💚 FULL HEALTH!", 1500); snd.whoosh();
           for (let n = 0; n < 24; n++) gAdd(k.x + (Math.random() - 0.5) * 3, k.y + Math.random() * 2.5, k.z + (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 4, 2 + Math.random() * 3, (Math.random() - 0.5) * 4, 0.9); } }
       if (packP) for (let i = 0; i < PACK_MAX; i++) { const k = packs[i];
         if (!k) { packP.setMatrix(i * 2, NONE.slice()); packP.setMatrix(i * 2 + 1, NONE.slice()); continue; }
         packP.setMatrix(i * 2, RT.makeTranslation(k.x, k.y + 0.6 + 0.25 * Math.sin(t * 2 + i), k.z).multiply(RQ.makeRotationY(t * 1.8 + i)).multiply(RS.makeScale(1.6, 1.6, 1.6)).elements.slice());
-        packP.setMatrix(i * 2 + 1, RT.makeTranslation(k.x, k.y, k.z).elements.slice()); } };
+        packP.setMatrix(i * 2 + 1, k.air ? NONE.slice() : RT.makeTranslation(k.x, k.y, k.z).elements.slice()); } };
     // (Claude's playtest, 27 November 2026, Ash: "Do a playtest, decide what's missing and add it to the boss fight". Three things:)
     // 1. where it's about to land: a red ring on the ground there, pulsing, for a leap or a pounce, so you can get out of the way
     const warnDraw = () => { const R = rex; if (!warnP) return; let on = false;
-      if (R && R.live && R.land && !R.corpse) { if (R.st === "leap") on = R.t < 0.35 + (R.leapT || 1.3); else if (R.st === "lunge") on = R.t < 2.7 && (R.jumpH || 0) < 2.6 * R.s; }  // (a pounce on a car, not one at a helicopter)
+      if (R && R.live && R.land && !R.corpse) { if (R.st === "leap") on = R.t < 0.35 + (R.leapT || 1.3); else if (R.st === "smash") on = R.t < 2.4; else if (R.st === "lunge") on = R.t < 2.7 && (R.jumpH || 0) < 2.6 * R.s; }  // (a pounce on a car, not one at a helicopter)
       if (!on) { if (warnP.on) { warnP.on = false; hideAllOf(warnP, 2); } return; }
-      const [x, z] = R.land, y = m.groundAt(x, z) + 0.3, r = 4.5 * R.k * (1 + 0.08 * Math.sin(rexMs() / 90)); warnP.on = true;
+      const [x, z] = R.land, y = m.groundAt(x, z) + 0.3, r = (R.st === "smash" ? 7 : R.mum && R.st === "leap" ? 10 : 4.5) * R.k * (1 + 0.08 * Math.sin(rexMs() / 90)); warnP.on = true;
       for (let i = 0; i < 2; i++) warnP.setMatrix(i, RT.makeTranslation(x, y + i * 0.05, z).multiply(RS.makeScale(r, 1, r)).elements.slice()); };
     // 2. below 30%: the edges of the screen pulse red, with a heartbeat (and the way row points to a health pack)
     let lowEl = null, lowBeat = 0; const lowOn = on => { if (!on && !lowEl) return; if (!lowEl) { lowEl = document.createElement("div"); lowEl.className = "bs-low"; lowEl.setAttribute("aria-hidden", "true"); $("bsFly")?.prepend(lowEl); } lowEl.hidden = !on; };
@@ -29812,7 +29959,7 @@ const handle = async (m, post) => {
     // second at most (Ash, 27 November 2026: "For testing purposes above the standard potato add a laser which deals 50x a potato's dmg,
     // move this small bottom left. Of screen. It's not a normal thing it's testing")
     let laserP = null, laserAt = 0, laserBeam = 0; const laserBtn = document.createElement("button"); laserBtn.type = "button"; laserBtn.className = "bs-fly-x bs-laser"; laserBtn.textContent = "Laser (test)"; laserBtn.hidden = true; laserBtn.setAttribute("aria-label", "Test laser: 50 spuds of damage");
-    laserBtn.addEventListener("pointerdown", e => { e.preventDefault(); laserFire(); }); $("bsFly")?.append(laserBtn);
+    laserBtn.addEventListener("pointerdown", e => { e.preventDefault(); laserFire(); }, { passive: BS_PASSIVE }); $("bsFly")?.append(laserBtn);
     const laserFire = () => { const R = rex, q = meNow() || F.pos; if (!R || !R.live || R.nuke || rexMs() - laserAt < 500) return; laserAt = rexMs(); laserBeam = rexMs() + 160;
       const fx = Math.sin(R.h), fz = Math.cos(R.h); rexHurt(150, R.x + fx * 1.6 * R.s, m.groundAt(R.x, R.z) + 3.4 * R.s + (R.pose?.jump || 0), R.z + fz * 1.6 * R.s, 1); snd.tone?.(1800, 300, 0.25, 0.08, "sawtooth"); };
     const laserTick = () => { const on = !!(isAsh() && rex && rex.live && !rex.nuke && stillIn() && !rexOut); if (laserBtn.hidden === on) laserBtn.hidden = !on;
@@ -29825,12 +29972,12 @@ const handle = async (m, post) => {
     // twice as fast for 3 s, every 8 s. (Ash, 27 November 2026: "When in the helicopter against mumma I want buttons for barrel roll. 10
     // sec cd and boost. Barrel roll should make me invul for 2 sec after a .1s delay and quickly move me to the left or right based on my
     // joystick")
-    const ROLL_CD = 10000, BOOST_CD = 8000, BOOST_MS = 3000; const ROD_FLIP_CD = 5000;  // (the hotrod's 180)
+    const ROLL_CD = 10000, BOOST_CD = 8000, BOOST_MS = 3000; const ROD_FLIP_CD = 3000;  // (the hotrod's 180: 2 s sooner, Ash, 1 December 2026)
     let rollAt = -1e9, boostAt = -1e9, keyQ = false, keyB = false;
     const rollSafe = () => { const u = rexMs() - rollAt; return (u >= 100 && u < 2100) || (!!rex && (rex.nuke === "away" || rex.nuke === "boom")); };  // (and while the nuke's coming in)
     const heliFight = () => !!(rex && rex.live && rex.mum && fighting() && inChoppa() && meNow()?.air);
     const heliBtn = (cls, label, key, aria, go) => { const b = document.createElement("button"); b.type = "button"; b.className = "bs-fly-x bs-flip bs-hpow " + cls; b.textContent = label; b.dataset.key = key; b.hidden = true; b.setAttribute("aria-label", aria);
-      const on = { pointerdown: e => { e.preventDefault(); go(); }, contextmenu: e => e.preventDefault() }; Object.entries(on).forEach(([k, f]) => b.addEventListener(k, f)); $("bsFly")?.append(b); return b; };
+      const on = { pointerdown: e => { e.preventDefault(); go(); }, contextmenu: e => e.preventDefault() }; Object.entries(on).forEach(([k, f]) => b.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) })); $("bsFly")?.append(b); return b; };
     const doRoll = side => { const P = meNow(); if (!heliFight() || !P || rexMs() - rollAt < ROLL_CD) return; rollAt = rexMs();
       const sx = side || F.stick?.x || ((F.keys.has("KeyD") || F.keys.has("ArrowRight") ? 1 : 0) - (F.keys.has("KeyA") || F.keys.has("ArrowLeft") ? 1 : 0));
       const away = rex ? (rexWrap(Math.atan2(rex.x - P.x, rex.z - P.z) - P.h) > 0 ? 1 : -1) : 1;  // (her to the left: off to the right)
@@ -30015,7 +30162,7 @@ const handle = async (m, post) => {
     // (Mumma further again, 48 m plus 3 s, and her landing follows where you're going while she's in the air, so she comes down way out in
     // front of where you are by then and turns to chase you. Ash, 27 November 2026: "She needs to jump further forward predicting where
     // I'll be and go way infront then chase me")
-    const leapSpot = (tg, far = 1) => { const dir = tg.dir ?? tg.h, ahead = (rex?.mum ? 48 + Math.max(12, tg.v || 22) * 3 : 40 + Math.max(12, tg.v || 22) * 2.6) * far;
+    const leapSpot = (tg, far = 1) => { const dir = tg.dir ?? tg.h, ahead = (rex?.mum ? 42 + Math.max(12, tg.v || 22) * 2.6 : 40 + Math.max(12, tg.v || 22) * 2.6) * far;  // (Mumma's dialled back a little: Ash, 1 December 2026, "She jumps a little bit too far infront now")
       for (const k of [1, 0.75, 1.3, 0.5]) { const x = tg.x + Math.sin(dir) * ahead * k, z = tg.z + Math.cos(dir) * ahead * k; if (inside(x, z) && ground(x, z) - ground.bed(x, z) < 0.5) return [x, z]; } return null; };
     // a leap to a spot, taking secs in the air (a long one, from far off, higher)
     const leapTo = (L, secs, far = 0) => { const R = rex; R.from = [R.x, R.z]; R.land = L; R.leapT = secs; R.leapFar = far; rexEnter("leap"); };
@@ -30086,18 +30233,18 @@ const handle = async (m, post) => {
     // and it hits harder than a swipe (Ash, 28 November 2026: "Make her occasionally shoot a fireball at me that I need to use barrel roll
     // to dodge. Give the player lots of grace"; 29 November 2026: "The fireball should travel faster and always hit unless I barrel roll",
     // "Make the do a barrel roll voice line at the same time as roll now. Check that timing is correct for sped up fireball")
-    const FB_T = 1.5, FB_MIN = 45, FB_GRACE = 3500;
+    const FB_T = 2.2, FB_MIN = 26, FB_GRACE = 3500;  // (slower, so a close one can be rolled: Ash, 1 December 2026, "The fireball slow down a bit, if I'm close I have no chance to dodge")
     const fbWhy = why => { try { (BS.fireLog ||= []).push([Math.round(rexMs()), why]); if (BS.fireLog.length > 30) BS.fireLog.shift(); } catch {} };  // (why one didn't go: BS.fireLog, for checking)
     const fbGo = R => { const P = heliFight() ? meNow() : null; if (!P) return fbWhy("not in the choppa, in the air"); if (rexGhost || rexOut) return fbWhy("out");
       const mo = R.mouth || [R.x + Math.sin(R.h) * 2 * R.s, m.groundAt(R.x, R.z) + 4.4 * R.s + (R.pose?.jump || 0), R.z + Math.cos(R.h) * 2 * R.s];  // (her mouth, or near enough)
-      const [mx, my, mz] = mo, [gd, gv] = goingWay(P), dist = Math.hypot(P.x - mx, P.y - my, P.z - mz), v0 = Math.max(FB_MIN, dist / FB_T, Math.abs(gv || 0) + 30), ft = dist / v0;
+      const [mx, my, mz] = mo, [gd, gv] = goingWay(P), dist = Math.hypot(P.x - mx, P.y - my, P.z - mz), v0 = Math.max(FB_MIN, dist / FB_T, Math.abs(gv || 0) + 18), ft = dist / v0;
       const ux = P.x + Math.sin(gd) * gv * ft - mx, uy = P.y - my, uz = P.z + Math.cos(gd) * gv * ft - mz, l = Math.hypot(ux, uy, uz) || 1;  // (at where you'll be)
       fb = { x: mx, y: my, z: mz, vx: ux / l * v0, vy: uy / l * v0, vz: uz / l * v0, v0, t: 0, r: 3 * R.k }; snd.whoosh(); snd.tone?.(220, 90, 0.6, 0.12, "sawtooth");
       if (!fbP) try { fbP = parts([townFireballPart()]); } catch (e) { console.warn("The fireball couldn't be made", e); fbWhy("no fireball model"); }
       if (!rollSafe()) { rexSay("ROLL NOW!", 1400, true); snd.voice?.(rexVoiceSet, "roll"); } };
     const fbTick = dt => { if (!fb) { if (fbP) fbP.setMatrix(0, NONE.slice()); return; } const P = heliFight() ? meNow() : null; fb.t += dt;
       // (homing right in: straight at you every frame, so it can't circle round you, and once it's a frame away it's there)
-      if (P) { const [, gv] = goingWay(P), V = Math.max(fb.v0, Math.abs(gv || 0) + 30), ux = P.x - fb.x, uy = P.y - fb.y, uz = P.z - fb.z, l = Math.hypot(ux, uy, uz) || 1;
+      if (P) { const [, gv] = goingWay(P), V = Math.max(fb.v0, Math.abs(gv || 0) + 18), ux = P.x - fb.x, uy = P.y - fb.y, uz = P.z - fb.z, l = Math.hypot(ux, uy, uz) || 1;
         fb.vx = ux / l * V; fb.vy = uy / l * V; fb.vz = uz / l * V;
         if (l <= V * dt) { fb.x = P.x; fb.y = P.y; fb.z = P.z; } else { fb.x += fb.vx * dt; fb.y += fb.vy * dt; fb.z += fb.vz * dt; } }
       else { fb.x += fb.vx * dt; fb.y += fb.vy * dt; fb.z += fb.vz * dt; }
@@ -30149,6 +30296,9 @@ const handle = async (m, post) => {
           // (and flying to the bunker, at the beach: she knocks you out of the sky, from wherever she is. Ash, 27 November 2026: "While I'm
           // flying towards the bunker if I make it near the beach I want mumma to knock me out of the sky")
           // her wings out: up she flies after it
+          // (too high for her leaps for 3 s: her wings come out early and she chases you down. Ash, 1 December 2026, "if I go too high in the
+          // chopper get wings early and chase me down")
+          if (R.mum && !R.nuke && !R.wings) { if (up > 130) { R.highAt ||= rexMs(); if (rexMs() - R.highAt > 3000) { wingsOut(); break; } } else R.highAt = 0; }
           if (R.mum && !R.nuke && R.wings === 1 && up > 8 && R.cd.fly <= 0) { go("fly"); break; }
           // now and then a fireball at it (only when its Roll is ready, if it's yours: Ash, 28 November 2026, "Give the player lots of grace")
           if (R.mum && !R.nuke && up > 8 && R.cd.fireball <= 0 && R.cd.any <= 0 && d > 25 * K && d < 180 * K && (tg.id || rexMs() - rollAt >= ROLL_CD)) { go("fireball"); break; }
@@ -30165,7 +30315,7 @@ const handle = async (m, post) => {
           // too far behind you: she leaps to catch you up, often landing in front (Ash, 27 November 2026: "Make mumma always able to jump catch
           // up to me or infront")
           if (R.mum && up < 4 && R.cd.catch <= 0 && d > 70 * K) { const bx = tg.x - dx / d * 14 * K, bz = tg.z - dz / d * 14 * K, far = Math.random() < 0.5 ? 1 : 0.35, LS = leapSpot(tg, far), L = LS || (inside(bx, bz) && !wetAt(bx, bz) ? [bx, bz] : null);
-            if (L) { leapTo(L, Math.max(1.3, Math.min(3.2, Math.hypot(L[0] - R.x, L[1] - R.z) / 95)), LS ? far : 0); R.cd.catch = 2.5; break; } R.cd.catch = 1; }
+            if (L) { leapTo(L, Math.max(1.3, Math.min(3.2, Math.hypot(L[0] - R.x, L[1] - R.z) / 95)), LS ? far : 0); R.cd.catch = 4.5; break; } R.cd.catch = 1; }
           // racing for the choppa (or on the move, with her after you): over you and down in front with a stomp, now and then way out in front
           // (Ash, 27 November 2026: "When I'm driving for the chopper jump mummy occasionally way infront of me")
           // (the T-rex too, once it's furious)
@@ -30181,7 +30331,9 @@ const handle = async (m, post) => {
           // a pounce instead, when it's angry enough)
           if (calm && R.cd.charge <= 0 && up < 4 && d > 22 * K && d < 100 * K && a < 0.75) { if ((R.mum || R.phase === 3) && R.cd.lunge <= 0 && Math.random() < 0.35) { lungeAt(tg, up); break; }
             R.lock = Math.atan2(tg.x + Math.sin(tg.dir ?? tg.h) * tg.v * 0.8 - R.x, tg.z + Math.cos(tg.dir ?? tg.h) * tg.v * 0.8 - R.z); go("charge"); }
+          else if (R.mum && R.cd.smash <= 0 && up < 4 && d > 6 * K && d < 26 * K && a < 0.8) go("smash");
           else if (R.phase === 3 && R.cd.tail <= 0 && up < 6 && d < 20 * K && a > 2.1) { R.spin = Math.sign(ang) || 1; go("tail"); }
+          else if (R.cd.swipe <= 0 && up < 6 && d < 13 * K && a < 1.1 && Math.random() < 0.6) { R.spin = Math.random() < 0.5 ? -1 : 1; go("swipe"); }
           else if (R.cd.stomp <= 0 && up < 6 && d < 15 * K) go("stomp");
           else if (R.cd.bite <= 0 && up < 6 && d < 17 * K && d > 3 * K && a < 0.6) go("bite");
           break; }
@@ -30194,6 +30346,26 @@ const handle = async (m, post) => {
             if (!R.hitMe && R.t > 0.86) { R.hitMe = true; const bx = R.x + fx * 5.2 * s, bz = R.z + fz * 5.2 * s; if (dm < 80 * K) snd.crunch?.(); if (me && Math.hypot(me.x - bx, me.z - bz) < 4.6 * K && upOff(me) < 6 * s) meHit(R.phase === 3 ? 22 : 18, false, "Chomp!"); } }
           else to({ pitch: 0.04, neck: 0.12, jaw: 0.2 }, 4);
           if (R.t > 1.6) { R.cd.bite = (R.mum ? 0.75 : R.phase === 3 ? 1.6 : 2.4) * (R.mum ? PACE : TREX_PACE); go("walk"); } break; }
+        // a swipe: a quick swing of the head across in front, a standard hit (Ash, 1 December 2026: "Add some standard swipe attacks in the
+        // place of other attacks")
+        case "swipe": { const W = 0.55, sp = R.spin || 1; stand();
+          if (R.t < W) { if (host && tg) turn(Math.atan2(dx, dz), 3); to({ pitch: -0.05, neck: -0.2, yaw: -0.7 * sp, jaw: 0.5, tailP: 0.1 }, 8); if (!R.roared) { R.roared = true; snd.roar?.(0.35); } }
+          else if (R.t < W + 0.3) { to({ yaw: 0.8 * sp, neck: 0.2, jaw: 0.9, pitch: 0.15 }, 18);
+            if (!R.hitMe && R.t > W + 0.12) { R.hitMe = true; snd.whoosh(); const bx = R.x + fx * 3.6 * s, bz = R.z + fz * 3.6 * s; if (me && Math.hypot(me.x - bx, me.z - bz) < 6 * K && upOff(me) < 5 * s) meHit(R.mum ? 14 : 12, false, "Swiped!"); } }
+          else to({ yaw: 0, neck: 0.12, jaw: 0.2, pitch: 0.04 }, 5);
+          if (R.t > W + 0.9) { R.cd.swipe = (R.mum ? 2.2 : 3) * (R.mum ? PACE : TREX_PACE); go("walk"); } break; }
+        // Mumma's big one: she rears right up for 2.4 s, glowing and roaring, a red ring on the ground where it'll land (fixed 1.1 s before),
+        // then slams down on it: half your health if you're in the ring, nothing if you're not (Ash, 1 December 2026: "Give mumma a big wind up
+        // attack that hits me for half my hp but make it easy to dodge")
+        case "smash": { const W = 2.4; stand();
+          if (R.t < W) { if (host && tg && R.t < W - 1.1) { turn(Math.atan2(dx, dz), 2); const reach = Math.min(Math.hypot(dx, dz), 6 * s); R.land = [R.x + Math.sin(R.h) * reach, R.z + Math.cos(R.h) * reach]; }
+            const f = R.t / W; to({ pitch: -0.55 * f, neck: -0.8 * f, jaw: 0.3 + 0.8 * f, legL: 0.3 * f, legR: 0.3 * f, tailP: -0.3 * f }, 5); p.jump = 2.2 * s * Math.sin(f * Math.PI / 2); R.glow = Math.max(R.glow, 0.4 + 0.6 * f * (0.5 + 0.5 * Math.sin(R.t * 16)));
+            if (!R.roared) { R.roared = true; snd.roar?.(1.3); if (rexRole && !rexGhost) rexSay("BIG ONE! GET CLEAR!", 1800, true); } }
+          else { p.jump = 0; to({ pitch: 0.35, neck: 0.5, jaw: 1.0 }, 14);
+            if (!R.slam && R.land) { R.slam = true; const [lx, lz] = R.land; snd.thud(3); snd.crunch?.(); rexCam.shake = Math.max(rexCam.shake, Math.max(0.5, 1.8 - dm / 60)); R.ring = { x: lx, z: lz, r: 1, hit: true };
+              for (let k = 0; k < 26; k++) { const a2 = Math.random() * Math.PI * 2; fxAdd(lx + Math.sin(a2) * 3 * K, m.groundAt(lx, lz) + 0.4, lz + Math.cos(a2) * 3 * K, Math.sin(a2) * 14, 5 + Math.random() * 5, Math.cos(a2) * 14, 1.2); }
+              if (me && Math.hypot(me.x - lx, me.z - lz) < 7 * K && upOff(me) < 4 * s) meHit(50, true, "SMASHED!", true); } }
+          if (R.t > W + 1.1) { R.cd.smash = 12 + Math.random() * 6; R.land = null; go("walk"); } break; }
         case "stomp": { stand(); look(); if (R.t < 0.9) { to({ pitch: -0.28, neck: -0.3, jaw: 0.6, legR: -0.7, liftR: 0.6 }, 5); if (R.t < 0.05 && !R.roared) { R.roared = true; snd.roar?.(0.4); } }
           else if (!R.slam) { R.slam = true; p.pitch = 0.12; p.legR = 0; p.liftR = 0; R.ring = { x: R.x + fx * 1.2 * s, z: R.z + fz * 1.2 * s, r: 1, hit: false }; snd.thud(2.4); rexCam.shake = Math.max(rexCam.shake, me ? Math.max(0.3, 1.2 * K - dm / 60) : 0); }
           else to({ pitch: 0.04, neck: 0.12, jaw: 0.2 }, 4);
@@ -30209,7 +30381,8 @@ const handle = async (m, post) => {
             if (host && (R.t > W + 2.2 || !inside(R.x + fx * 20 * K, R.z + fz * 20 * K))) { R.cd.charge = (R.mum ? 2 : R.phase === 3 ? 3.6 : R.phase === 2 ? 5 : 6.5) * (R.mum ? PACE : TREX_PACE);
               // (not Mumma while you're racing her to the choppa or the bunker: Ash, 27 November 2026, "Mumma shouldn't get dizzy if I'm running
               // for the chopper or the bunker")
-              const dizzy = !R.hitTg && !(R.mum && (tg?.race || R.nuke)); go(dizzy ? "dizzy" : "walk"); if (dizzy) rexSay("DIZZY!", 1300); } } break; }
+              // (never in the fight's first minute: Ash, 1 December 2026, "Don't get dizzy at least for the first 60 secs")
+              const dizzy = !R.hitTg && !(R.mum && (tg?.race || R.nuke)) && rexMs() - rexBorn > 60000; go(dizzy ? "dizzy" : "walk"); if (dizzy) rexSay("DIZZY!", 1300); } } break; }
         // dizzy: longer (5 s, 4.5 for Mumma), swaying and staggering about with its head lolling, stars going round it (Ash, 27 November 2026:
         // "When dizzy stay dizzy a bit longer and look dizzy")
         // knocked out of the sky at no health, her wings torn off: she tumbles down trailing smoke, hits the ground with a crash, lies on her
@@ -30253,10 +30426,12 @@ const handle = async (m, post) => {
             if (host && R.from && R.land) { R.x = R.from[0] + (R.land[0] - R.from[0]) * f; R.z = R.from[1] + (R.land[1] - R.from[1]) * f; R.h = Math.atan2(R.land[0] - R.from[0], R.land[1] - R.from[1]); R.v = Math.hypot(R.land[0] - R.from[0], R.land[1] - R.from[1]) / (T1 - T0); } }
           else { p.jump = 0; if (!R.slam) { R.slam = true; const lx = host ? R.x : R.tx, lz = host ? R.z : R.tz; R.ring = { x: lx, z: lz, r: 1, hit: false }; snd.thud(2.8); snd.roar?.(0.6);
               rexCam.shake = Math.max(rexCam.shake, Math.max(0.4, 1.6 - dm / 80)); for (let k = 0; k < 22; k++) { const a2 = Math.random() * Math.PI * 2; fxAdd(lx + Math.sin(a2) * 4 * K, m.groundAt(lx, lz) + 0.4, lz + Math.cos(a2) * 4 * K, Math.sin(a2) * 12, 4 + Math.random() * 5, Math.cos(a2) * 12, 1.1); }
-              if (me && Math.hypot(me.x - lx, me.z - lz) < 4.5 * K && upOff(me) < 3 * s) meHit(24, true, "Squashed!");
+              // (Mumma: out to 10 m a size, hardest under her and less further out. Ash, 1 December 2026, "Increase her aoe for dmg when she jumps, closer to
+              // centre more dmg")
+              { const dl = me ? Math.hypot(me.x - lx, me.z - lz) : 1e9, rr = (R.mum ? 10 : 4.5) * K; if (me && dl < rr && upOff(me) < 3 * s) meHit(R.mum ? 10 + 26 * (1 - dl / rr) : 24, true, dl < rr * 0.4 ? "Squashed!" : "Shockwave!"); }
               if (host) { R.v = 0; if (tg) R.h = Math.atan2(tg.x - R.x, tg.z - R.z); } }
             stand(); to({ pitch: 0.04, neck: -0.5, jaw: 0.9, legL: 0, legR: 0, liftL: 0, liftR: 0 }, 5); }
-          if (R.t > T1 + 0.9) { R.cd.leap = tg?.race ? 3.2 : R.mum ? 7 : 11; go("walk"); } break; }
+          if (R.t > T1 + 0.9) { R.cd.leap = tg?.race ? 4.2 : R.mum ? 9.5 : 15; go("walk"); } break; }  // (less often: Ash, 1 December 2026, "The Dino jumps a bit too much")
         // up after a helicopter: a crouch, straight up as high as it is (drifting under it), a snap and a swing of the head at the top,
         // then down with a stomp
         case "skyleap": { const T0 = 0.32, T1 = 1.12, T2 = 1.55, T3 = 2.2, H = R.jumpH || 6 * s;
@@ -30312,9 +30487,9 @@ const handle = async (m, post) => {
           if (R.t > W + 0.9) { R.cd.fireball = 10 + Math.random() * 5; go("walk"); } break; }
         // flying (her wings out): up to a helicopter's height and after it, snapping and swiping when she's near; down again when it lands
         case "fly": { const up = tg ? up0(tg) : 0, near = d < 22 * K;
-          if (host) { R.jumpH = tg && up > 6 ? Math.max(3 * s, Math.min(170, up - 4.2 * s + 2)) : 0; if (tg) turn(Math.atan2(dx, dz), 2.4); R.v = ease(R.v, d > 12 * K ? Math.min(70, 16 + d * 0.7) : 4, dt * 2);
+          if (host) { R.jumpH = tg && up > 6 ? Math.max(3 * s, Math.min(420, up - 4.2 * s + 2)) : 0;  /* (as high as you go: Ash, 1 December 2026, "the trex needs to fly higher") */ if (tg) turn(Math.atan2(dx, dz), 2.4); R.v = ease(R.v, d > 12 * K ? Math.min(70, 16 + d * 0.7) : 4, dt * 2);
             const nx = R.x + Math.sin(R.h) * R.v * dt, nz = R.z + Math.cos(R.h) * R.v * dt; if (inside(nx, nz)) { R.x = nx; R.z = nz; } } else R.v = R.nv;
-          { const dj = (R.jumpH || 0) - (p.jump || 0); p.jump = (p.jump || 0) + Math.sign(dj) * Math.min(Math.abs(dj), 24 * dt); }
+          { const dj = (R.jumpH || 0) - (p.jump || 0); p.jump = (p.jump || 0) + Math.sign(dj) * Math.min(Math.abs(dj), 40 * dt); }
           to({ pitch: 0.18, neck: near ? 0.2 + 0.4 * Math.sin(R.t * 6) : 0.1, yaw: near ? 0.5 * Math.sin(R.t * 9) : 0, jaw: near ? 0.6 + 0.5 * Math.sin(R.t * 12) : 0.4, legL: -0.7, legR: -0.6, liftL: 0.3, liftR: 0.3 }, 6);
           if (Math.sin(R.t * 7) > 0.97 && Math.random() < 0.5) snd.whoosh();
           R.swipeCd = Math.max(0, (R.swipeCd || 0) - dt);
@@ -30439,7 +30614,12 @@ const handle = async (m, post) => {
     // in it see the same card (whose lobby, who's in, waiting for the host or the countdown) with Invite friends and Leave. The lobby's id
     // is the fight's, so they're in it the moment it starts, and anyone who joins with under 6 s to go gets 6 s to settle
     let lobFid = "", lobEl = null, lobAt = 0, lobK = "", lobGo = 0, lobMine = null; const lobIn = new Map(), lobSeen = new Set();
-    const lobHide = () => { if (lobEl) lobEl.hidden = true; lobK = ""; };
+    let cntEl = null, cntN = -1;
+    const countShow = (left, sub) => { if (!cntEl) { cntEl = document.createElement("div"); cntEl.className = "bs-boss-count"; cntEl.setAttribute("role", "status"); cntEl.setAttribute("aria-live", "polite");
+        cntEl.append(document.createElement("p"), document.createElement("b"), document.createElement("small")); $("bsFly")?.append(cntEl); }
+      const [p, b, sm] = cntEl.children; p.textContent = "🦖 Get ready"; sm.textContent = sub; if (cntN !== left) { cntN = left; b.textContent = left; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } cntEl.hidden = false; };
+    const countHide = () => { if (cntEl) cntEl.hidden = true; cntN = -1; };
+    const lobHide = () => { if (lobEl) lobEl.hidden = true; lobK = ""; countHide(); };
     const lobEnd = () => { if (lobFid) rexSend(["lobx", lobFid]); lobFid = ""; lobGo = 0; lobIn.clear(); if (!lobMine) lobHide(); };
     const lobNames = list => list.map(v => String(v || "").replace(/[<>]/g, "").slice(0, 16)).filter(Boolean);
     const lobCard = () => { if (lobEl) return lobEl; lobEl = document.createElement("div"); lobEl.className = "bs-boss-offer bs-boss-lobby"; lobEl.setAttribute("role", "dialog"); lobEl.setAttribute("aria-label", "Boss fight lobby"); $("bsFly")?.append(lobEl); return lobEl; };
@@ -30457,10 +30637,11 @@ const handle = async (m, post) => {
       const ids = T.peers?.ids?.() || []; for (const id of [...lobIn.keys()]) if (!ids.includes(id)) lobIn.delete(id);  // (gone from the town; one riding with you isn't on the list of bodies, but is here)
       const town = lobNames(ids.filter(id => !lobIn.has(id)).map(id => T.peers?.nameOf?.(id) || "A player"));
       const k = left + "|" + inN.join(",") + "|" + town.join(","); if (k === lobK) return; lobK = k; const n = 1 + lobIn.size;
-      lobDraw(lobGo ? `🦖 The T-rex comes in ${left} s!` : "🦖 Boss fight lobby", lobGo ? "Get ready. Anyone who joins now still makes it." : "You're the host. Invite friends, then start the fight when everyone's in.",
+      if (lobGo) { if (lobEl) lobEl.hidden = true; countShow(left, n > 1 ? `${n} of you. Friends who join now still make it.` : "Friends who join now still make it."); return; }
+      lobDraw("🦖 Boss fight", "Start now, or invite friends first.",
         [["You", "host"], ...inN.map(v => [v, "in"])], town.length ? `Also in ${REX_TOWN.name} (they've been asked): ${town.slice(0, 6).join(", ")}${town.length > 6 ? ` and ${town.length - 6} more` : ""}` : "",
-        [["Invite friends", () => rexInvite(), true], ...(lobGo ? [] : [[`Start the fight · ${n === 1 ? "just you" : n + " players"}`, lobStart, true], ["Close the lobby", lobClose, "x"]])]); };
-    const lobStart = () => { if (!rexArmed || rex || lobGo) return; lobGo = rexMs(); rexArmed = rexMs(); rexStep = 0; lobK = ""; lobAt = 0; snd.roar?.(0.4); rexSay("HERE IT COMES…", 1500, true); };
+        [[`Start the fight · ${n === 1 ? "just you" : n + " players"}`, lobStart, true], ["Invite friends", () => rexInvite()], ["Close the lobby", lobClose, "x"]]); };
+    const lobStart = () => { if (!rexArmed || rex || lobGo) return; lobGo = rexMs(); rexArmed = rexMs(); rexStep = 0; lobK = ""; lobAt = 0; snd.roar?.(0.4); lobK = ""; };
     const lobClose = () => { rexArmed = 0; lobEnd(); lobHide(); toast("Lobby closed. Get out and back into the hotrod to open it again.", 3200); };
     // someone else's lobby: asked once (Jump in their car, Join in my own car, Not right now). Opened from their invite link: straight in,
     // in a car beside them
@@ -30480,7 +30661,8 @@ const handle = async (m, post) => {
     let lobMineT = 0; const lobGuest = () => { const L = lobMine; if (!L) return; if (rexRole) { lobMine = null; lobHide(); return; }
       clearTimeout(lobMineT); lobMineT = setTimeout(() => { if (lobMine === L && !rexRole && rexMs() - L.at > 11500) { lobMine = null; lobHide(); } }, 12000);  // (they've gone quiet: the card goes)
       const me0 = String(playerName() || "").slice(0, 16), names = L.names.length ? L.names : [L.host], k = "g|" + L.left + "|" + names.join(","); if (k === lobK && lobEl && !lobEl.hidden) return; lobK = k;
-      lobDraw(L.left > 0 ? `🦖 The T-rex comes in ${L.left} s!` : `🦖 ${L.host}'s boss fight lobby`, L.left > 0 ? "Get ready!" : `You're in. Waiting for ${L.host} to start the fight.`,
+      if (L.left > 0) { if (lobEl) lobEl.hidden = true; countShow(L.left, `${L.host}'s fight. ${names.length} of you.`); return; } countHide();
+      lobDraw(`🦖 ${L.host}'s boss fight`, `You're in. Waiting for ${L.host} to start the fight.`,
         names.map((v, i) => [i === 0 ? v : v === me0 ? "You" : v, i === 0 ? "host" : "in"]), "",
         [["Invite friends", () => rexInvite(), true], ["Leave", lobLeave]]); };
     const lobLeave = () => { const L = lobMine; if (!L) return; rexSend(["lobout", L.fid], L.id); lobMine = null; lobHide(); toast("You've left the lobby.", 2000); };
@@ -30521,8 +30703,8 @@ const handle = async (m, post) => {
       // (a friend in it: the fight's numbers, the starter's. Its size too, for one already up)
       if (k === "cfg") { if (rexRole === "guest" && fid === rexFid && raw[2] && typeof raw[2] === "object") { rexCfg = rexClean(raw[2]); rexApply(rexCfg); if (rex) { rex.s = rex.mum ? REX_S * MUM_K : REX_S * REX_K; rex.k = rex.s / REX_S; } hudK = ""; } return; }
       if (rexRole !== "host" || fid !== rexFid || !rex) return;
-      if (k === "join") { if (!rexGuests.has(id)) { const nm = String(raw[2] || "").replace(/[<>]/g, "").slice(0, 16) || rexName(id); rexGuests.set(id, { name: nm, out: false });
-          if (rex.live && !rex.nuke) { rex.maxHp += rex.base; rex.hp += rex.base; } /* (one more player: another full health's worth) */  rexSync(true); } else rexGuests.get(id).out = false;
+      if (k === "join") { if (!rexGuests.has(id)) { const nm = String(raw[2] || "").replace(/[<>]/g, "").slice(0, 16) || rexName(id); const test = rexTester(nm); rexGuests.set(id, { name: nm, out: false, test });
+          if (rex.live && !rex.nuke && !test) { rex.maxHp += rex.base; rex.hp += rex.base; } /* (one more player: another full health's worth) */  rexSync(true); } else rexGuests.get(id).out = false;
         rexSend(["cfg", rexFid, rexCfg], id); }  // (the fight's numbers: the starter's)
       else if (k === "hit") { if (rexGuests.has(id) && rex.live) { if (+raw[3] === 1 && rex.mum) { if (rex.choppa) return; choppaCount(); } const f = rexFwd(); rexHurt(Math.max(0, Math.min(40, +raw[2] || 0)), rex.x + f[0] * rex.s, m.groundAt(rex.x, rex.z) + 3 * rex.s, rex.z + f[1] * rex.s, 0.5); } }
       else if (k === "nuke") { if (rexGuests.has(id) && !rexGuests.get(id).out) {  nukeFire(); } }
@@ -30537,7 +30719,7 @@ const handle = async (m, post) => {
     const rexLoop = () => { if (rexRaf) return; rexLast = rexMs(); const f = () => { rexRaf = 0; if (BS.town !== T || T.dead || !T.on) { rexEnd(); return; }
         const now = rexMs(), dt = Math.min(0.05, (now - rexLast) / 1000); rexLast = now;
         if (rexArmed && !rex) { if (!inHotrod() || T.race?.active?.() || rexRole) { rexArmed = 0; lobEnd(); }
-          else { if (!lobGo) rexArmed = now; /* (in the lobby: nothing comes till Start) */ const t = now - rexArmed; lobTick(t); if (lobGo && t > REX_WAIT - 8000 + rexStep * 1700 && rexStep < 4) { rexStep++; snd.thud(0.5 + rexStep * 0.35); rexCam.shake = Math.max(rexCam.shake, 0.15 + rexStep * 0.12); if (rexStep === 1) {  } }
+          else { if (!lobGo) rexArmed = now; /* (in the lobby: nothing comes till Start) */ const t = now - rexArmed; lobTick(t); if (lobGo && t > REX_WAIT - 8000 + rexStep * 1700 && rexStep < 4) { rexStep++; snd.thud(0.5 + rexStep * 0.35); rexCam.shake = Math.max(rexCam.shake, 0.15 + rexStep * 0.12); if (rexStep === 1) snd.musicAhead?.(place === "moo" || place === "logan" ? place : place === "inv" ? "rex" : null); if (rexStep === 2) rexMake(); }  // (the song, then the T-rex, made ready in the countdown: not all at once as it comes up)
             if (lobGo && t >= REX_WAIT) { rexArmed = 0; rexStart(); if (!rex) lobEnd(); } } }
         if (lobMine && rexRole) { lobMine = null; lobHide(); }  // (in someone's lobby, and now in the fight)
         if (rex) {
@@ -30555,7 +30737,7 @@ const handle = async (m, post) => {
           const playing = rex?.live && rex.st !== "dead" && stillIn();
           snd.music(playing ? (rex.mum ? "mumma" : "rex") : null);
         }
-        if (place === "moo") snd.music(rex?.live && rex.st !== "dead" && stillIn() ? "moo" : null);  // ("Loose in Moorooka", on loop)
+        if (place === "moo" || place === "logan") snd.music(rex?.live && rex.st !== "dead" && stillIn() ? place : null);  // ("Loose in Moorooka", or "Loose in Logan", on loop)
         if (fb || fbP) fbTick(dt);
         const noSpud = !(rex && rex.live && fighting() && !rex.nuke); if (spudBtn.hidden !== noSpud) spudBtn.hidden = noSpud;
         // into the choppa against Mumma: the button's Rockets, the GPS is done with, and how to fight her from up there
@@ -30806,7 +30988,7 @@ const handle = async (m, post) => {
             if (inside(x, z) && fits(SHAPE, x, z, h)) { car.x = x; car.z = z; } car.h = h; car.dir = Fp.d0;
             if (f >= 1) { car.h = wrap(Fp.h0 + Math.PI); car.dir = wrap(Fp.d0 + Math.PI); car.hop = 0; car.flip = null; snd.thud(0.5); }
             continue; }
-          let h = car.h - (slide ? str * sTurn * Math.PI / 180 * Math.sign(car.v) : (car.v / (car.bus ? 6.4 : 2.6)) * Math.tan(car.steer) * (gc ? R.goldTurn : R.carTurn) / 100 * (C.starTil > performance.now() ? 1.4 : 1)) * st;
+          let h = car.h - (slide ? str * sTurn * Math.PI / 180 * Math.sign(car.v) : (car.v / (car.bus ? 6.4 : 2.6)) * Math.tan(car.steer) * (gc ? R.goldTurn : R.carTurn) / 100 * (C.starTil > performance.now() ? 1.4 : 1) * (car.hotrod ? 1.2 : 1)) * st;  // (the potato car 20% sharper: Ash, 1 December 2026)
           const d = car.dir + wrap(h - car.dir) * Math.min(1, st * (slide ? 1.5 : 10));  // the way it travels comes round to the way it points: slowly while it slides
           let x = car.x + Math.sin(d) * car.v * st, z = car.z + Math.cos(d) * car.v * st;
           const t = trafficTravel(x, z, h, trafficFace);
@@ -30874,7 +31056,7 @@ const handle = async (m, post) => {
         snd.set(0.18 + 0.82 * bsClamp((a - G[g]) / (top - G[g]), 0, 1), Math.abs(thr) > 0.05 && !brake ? 0.35 + 0.65 * Math.abs(thr) : 0.08, a, boosting || teamOn, slide ? 1 : Math.min(1, Math.abs(wrap(car.h - car.dir)) * 2.5));
         showRing(boosting || charge < 0.999, boosting);
         if (camBack && a > 2) camBack = Math.max(0, camBack - dt * 2.6);  // (off the line, it glides in to the usual view in a couple of seconds)
-        o = car; D = (car.bus ? 15 : 7.5) + Math.min(5, a / 9) + camBack + rexCam.d;  // (further back while the T-rex is after you, to see it)
+        o = car; D = (car.bus ? 15 : 7.5) + Math.min(5, a / 9) + camBack;  // (the usual view in the boss fight too, not pulled back or swung round to the dinosaur: Ash, 1 December 2026, "Go back to standard 3rd person view logic for cars when in the boss fight")
         // The model faces south at zero yaw. Compass bearings start at north and run clockwise.
         const bearing = place === "inv" ? " \u00b7 " + compass(180 - car.h * 180 / Math.PI) : "";
         text = Math.round(a * 3.6) + " km/h" + bearing + autoText();
@@ -31165,17 +31347,17 @@ const handle = async (m, post) => {
       // (in the T-rex fight, in a car or the helicopter: swung round part of the way towards the dinosaur, so it's usually in the picture,
       // unless it's behind you. Not once you've set the view yourself. Ash, 27 November 2026: "With the camera pan, look for an angle that
       // typically keeps the Dino's in los")
-      const aim = (veh === "car" || veh === "plane") && camSet < 0.15 ? rexAim() : null;
+      const aim = veh === "plane" && camSet < 0.15 ? rexAim() : null;
       { let want = 0; if (aim) { const rel = wrap(Math.atan2(aim[0] - o.x, aim[2] - o.z) - o.h), hd = Math.hypot(aim[0] - o.x, aim[2] - o.z); if (Math.abs(rel) < 2.3 && hd > 6 && hd > (o.y - aim[3]) * 0.5) want = bsClamp(rel * 0.75, -1.25, 1.25); }
         rexCam.yaw = (rexCam.yaw || 0) + (want - (rexCam.yaw || 0)) * Math.min(1, dt * 1.6); }
       camYaw += wrap(o.h + Math.PI + (rexCam.yaw || 0) - camYaw) * Math.min(1, dt * 3.5);
       const critter = veh === "possum" || veh === "pigeon" || (veh === "ride" && ride.k === "possum"), high = critter && o.y - ground(o.x, o.z) > 1.2;  // (the possum: close behind it, looking up a wall it is climbing)
       const yaw = camYaw + off[0], pitch = bsClamp((veh === "possum" && pos.mode === "climb" ? 0.3 : -0.2) + off[1], -1.2, 0.35), cp = Math.cos(pitch), sx = Math.sin(yaw) * cp, sz = Math.cos(yaw) * cp;
-      if (!o.air && !high) while (D > 2.5 && (solid(o.x + sx * D, o.z + sz * D) || solid(o.x + sx * D * 0.55, o.z + sz * D * 0.55) || (rexCam.d > 0.5 && [0.25, 0.4, 0.7, 0.85].some(f => solid(o.x + sx * D * f, o.z + sz * D * f))))) D -= 1.25;  // (further back in the T-rex fight: looked along more of the way, so it isn't put inside a building)
+      if (!o.air && !high) while (D > 2.5 && (solid(o.x + sx * D, o.z + sz * D) || solid(o.x + sx * D * 0.55, o.z + sz * D * 0.55) || (veh !== "car" && rexCam.d > 0.5 && [0.25, 0.4, 0.7, 0.85].some(f => solid(o.x + sx * D * f, o.z + sz * D * f))))) D -= 1.25;  // (further back in the T-rex fight: looked along more of the way, so it isn't put inside a building)
       const room = veh === "drone" && R6()?.floorAt(o.x, o.z, o.y) != null ? R6() : null;  // flying the drone indoors: the view stays in the room with it
       if (room) { D = Math.min(D, room.near(o.x, o.z)); while (D > 0.6 && room.floorAt(o.x + sx * D, o.z + sz * D, o.y) == null) D -= 0.3; }
       else if (veh === "drone" && R6() && o.y < R6().ceil + 1) while (D > 0.6 && R6().inHouse(o.x + sx * D, o.z + sz * D)) D -= 0.3;  // (just out of the door: the view comes out with it, not left behind the wall)
-      const px = o.x + sx * D, pz = o.z + sz * D, py0 = Math.max(o.y + (veh === "ride" ? RIDE_UP[ride.k] : veh === "car" ? (car.bus ? 3.4 : 1.5 + rexCam.d * 0.55) : critter ? 0.9 : veh === "drone" ? (room ? 0.55 : 1.0) : 2.4) - Math.sin(pitch) * D, critter ? surf(px, pz) + 0.5 : ground(px, pz) + 0.7);
+      const px = o.x + sx * D, pz = o.z + sz * D, py0 = Math.max(o.y + (veh === "ride" ? RIDE_UP[ride.k] : veh === "car" ? (car.bus ? 3.4 : 1.5) : critter ? 0.9 : veh === "drone" ? (room ? 0.55 : 1.0) : 2.4) - Math.sin(pitch) * D, critter ? surf(px, pz) + 0.5 : ground(px, pz) + 0.7);
       const py = room && room.ceilAt(px, pz, o.y) != null ? Math.min(py0, room.ceilAt(px, pz, o.y) - 0.2) : py0;
       // the view rides with what you're in and only eases its place round it (Ash, 15 November 2026: "When flying the plane it's a bit
       // laggy/choppy": it used to ease after the plane itself, so at speed it fell back further on a slow frame than a quick one and
@@ -31184,7 +31366,7 @@ const handle = async (m, post) => {
       if (!camOff || Math.hypot(F.pos.x - o.x - camOff[0], F.pos.z - o.z - camOff[2]) > 60) camOff = to; else for (let i = 0; i < 3; i++) camOff[i] += (to[i] - camOff[i]) * e;
       F.pos.x = o.x + camOff[0]; F.pos.y = Math.max(o.y + camOff[1], (critter ? surf(F.pos.x, F.pos.z) + 0.5 : ground(F.pos.x, F.pos.z) + 0.7)); F.pos.z = o.z + camOff[2]; F.yaw = yaw;
       // (and tipped up or down to fit in its head and feet as well as you, where they'll both fit; you come first)
-      { let tilt = veh === "car" ? rexCam.up : 0; if (aim) { const hv = (innerWidth / innerHeight < 0.8 ? 38 : 30) * Math.PI / 180 * 0.8, v0 = pitch + tilt, ang = (x, y, z) => Math.atan2(y - F.pos.y, Math.hypot(x - F.pos.x, z - F.pos.z) || 1);
+      { let tilt = 0; if (aim) { const hv = (innerWidth / innerHeight < 0.8 ? 38 : 30) * Math.PI / 180 * 0.8, v0 = pitch + tilt, ang = (x, y, z) => Math.atan2(y - F.pos.y, Math.hypot(x - F.pos.x, z - F.pos.z) || 1);
           const look = Math.atan2(o.x - F.pos.x, o.z - F.pos.z), seen = Math.abs(wrap(Math.atan2(aim[0] - F.pos.x, aim[2] - F.pos.z) - look)) < 0.9;
           if (seen) { const me0 = ang(o.x, o.y + 0.8, o.z), lo = Math.max(me0 - hv, ang(aim[0], aim[1], aim[2]) - hv), hi = Math.min(me0 + hv, ang(aim[0], aim[3], aim[2]) + hv);
             const v = lo <= hi ? bsClamp(v0, lo, hi) : bsClamp(v0, me0 - hv, me0 + hv); tilt = v - pitch; } }
@@ -31909,10 +32091,10 @@ const handle = async (m, post) => {
     btn.onclick = () => { C.enter(); btn.blur(); };
     const hold = on => e => { F.boost = on && !!veh; boostBtn.classList.toggle("on", F.boost); e.preventDefault(); };
     const press = { pointerdown: hold(true), pointerup: hold(false), pointercancel: hold(false), pointerleave: hold(false), contextmenu: e => e.preventDefault() };
-    Object.entries(press).forEach(([k, f]) => boostBtn.addEventListener(k, f));
+    Object.entries(press).forEach(([k, f]) => boostBtn.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) }));
     const handBtn = $("bsHandBtn"), pull = on => e => { F.hand = on && (veh === "car" || veh === "possum" || veh === "pigeon"); handBtn.classList.toggle("on", !!F.hand); e.preventDefault(); };
     const handPress = { pointerdown: pull(true), pointerup: pull(false), pointercancel: pull(false), pointerleave: pull(false), contextmenu: e => e.preventDefault() };
-    Object.entries(handPress).forEach(([k, f]) => handBtn.addEventListener(k, f));
+    Object.entries(handPress).forEach(([k, f]) => handBtn.addEventListener(k, f, { passive: BS_PASSIVE && /^(pointer|touch)/.test(k) }));
     // the possum plants things (Ash, 15 November 2026: "also plant trees or bushes or flowers"): Plant (or G) opens four choices; what
     // it plants goes in just in front of it, into your own map edits (a construction worker can Send or Save them as usual)
     const plantBtn = document.createElement("button"), plantMenu = document.createElement("div");
@@ -32088,7 +32270,7 @@ const handle = async (m, post) => {
     // on a phone it goes on the finger touching it, not on the click after (Ash, 23 November 2026: "With unstuck some users on phone are
     // struggling to press it"): a phone sends no click while another finger is down, and the other thumb is usually on the stick. Boost
     // and the handbrake work the same way
-    let unDown = 0; unBtn.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; e.preventDefault(); unDown = performance.now(); unBtn.onclick(e); });
+    let unDown = 0; unBtn.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; e.preventDefault(); unDown = performance.now(); unBtn.onclick(e); }, { passive: BS_PASSIVE });
     { const tap = unBtn.onclick; unBtn.onclick = e => { if (e.type === "click" && performance.now() - unDown < 800) return; tap(e); }; }
     C.unstick = () => { if (!C.canUnstickWalk() && (veh !== "car" || unBtn.hidden)) return false; recover(); return true; };
     C.carPoke = f => veh === "car" && car ? f(car) : null;  // (for checking: place the car you're driving)
@@ -32107,8 +32289,8 @@ const handle = async (m, post) => {
     const usePower = () => { const to = powerTo(); if (!to) return false; if (pwSpent) toast("Still charging.", 900); return true; };
     const useTrick = () => { const to = powerTo(); if (!to) return false; if (tkWait > 0) return true; const air = /plane|heli/.test(to.k || ""), boss = !!(rexRole && rex?.live && veh === "ride");
       if (T.peers?.power?.(to.id, 2, to.possum && !air, to.gold)) { tkWait = boss ? 10 : R.trickBack; snd.boing(); if (boss) rexSay("BARREL ROLL!", 1100); else toast(air ? "Spin!" : to.possum ? "Jump and roll!" : "Jump!", 1200); } return true; };
-    pwBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); pwHeld = true; usePower(); });
-    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) pwBtn.addEventListener(ev, () => { pwHeld = false; }); tkBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); useTrick(); });
+    pwBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); pwHeld = true; usePower(); }, { passive: BS_PASSIVE });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) pwBtn.addEventListener(ev, () => { pwHeld = false; }, { passive: BS_PASSIVE }); tkBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); useTrick(); }, { passive: BS_PASSIVE });
     $("bsFly")?.append(pwBtn, tkBtn); C.powerKey = k => (k === "B" ? usePower : useTrick)();
     const powersTick = dt => { const to = powerTo(); tkWait = Math.max(0, tkWait - dt);
       const on = !!to && boostPressed() && pwCharge > 0 && !pwSpent;
@@ -32120,15 +32302,15 @@ const handle = async (m, post) => {
       pwBtn.style.setProperty("--charge", Math.round(pwCharge * 100) + "%"); pwBtn.classList.toggle("ready", !pwSpent);
       const air = /plane|heli/.test(to.k || ""), name = rexRole && rex?.live && veh === "ride" ? "Roll" : air ? "Spin" : to.possum ? "Jump 360" : "Jump", tx = tkWait > 0 ? `${name} ${Math.ceil(tkWait)}` : name; if (tkBtn.textContent !== tx) tkBtn.textContent = tx; tkBtn.classList.toggle("ready", tkWait <= 0); };
     const gripBtn = document.createElement("button"); gripBtn.type = "button"; gripBtn.className = "bs-fly-x bs-grip"; gripBtn.textContent = grippy ? "Grippy: on" : "Grippy: off"; gripBtn.dataset.key = "Q"; gripBtn.hidden = true;
-    gripBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); if (veh === "possum") gripAsk = true; else if (veh === "pigeon" || veh === "drone") nestAsk = true; }); $("bsFly")?.append(gripBtn);
+    gripBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); if (veh === "possum") gripAsk = true; else if (veh === "pigeon" || veh === "drone") nestAsk = true; }, { passive: BS_PASSIVE }); $("bsFly")?.append(gripBtn);
     // the pigeon's Coo (X): everyone near hears it
     const cooBtn = document.createElement("button"); cooBtn.type = "button"; cooBtn.className = "bs-fly-x bs-coo"; cooBtn.textContent = "Coo"; cooBtn.dataset.key = "X"; cooBtn.hidden = true; let cooAt = 0;
     C.coo = () => { if (veh !== "pigeon") return false; const now = performance.now(); if (now - cooAt > 1200) { cooAt = now; T.peers?.coo ? T.peers.coo() : snd.coo(1); } return true; };
-    cooBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); C.coo(); }); $("bsFly")?.append(cooBtn);
+    cooBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); C.coo(); }, { passive: BS_PASSIVE }); $("bsFly")?.append(cooBtn);
     C.grip = () => { if (veh === "pigeon" || veh === "drone") { nestAsk = true; return true; } if (veh !== "possum") return false; gripAsk = true; return true; };
     // what the possum is riding on or gripping: a car of the traffic does not stop for it (it was stopping for the possum on its roof)
     C.carrying = () => veh === "possum" && pos ? pos.grip?.ref || pos.ride?.ref || null : null;
-    const flipBtn = $("bsFlipBtn"), flipPress = e => { e.preventDefault(); if (veh === "car" && (car?.gold || car?.hotrod)) F.flip = true; }; flipBtn.addEventListener("pointerdown", flipPress);
+    const flipBtn = $("bsFlipBtn"), flipPress = e => { e.preventDefault(); if (veh === "car" && (car?.gold || car?.hotrod)) F.flip = true; }; flipBtn.addEventListener("pointerdown", flipPress, { passive: BS_PASSIVE });
     const hidden = () => snd.quiet(document.hidden); document.addEventListener("visibilitychange", hidden);
     C.riding = () => veh === "ride";
     // (the golden possum doubles it all: twice the boost, a mega high jump, and turbo rockets on the back: Ash, 16 November 2026, "The
@@ -33051,6 +33233,9 @@ const handle = async (m, post) => {
   async function checkBuild() {
     const mine = document.querySelector('meta[name="an-build"]')?.content;
     if (!mine || state.mode !== "static") return;
+    // never while Explore is open: coming back to the app (a notification, the control centre) reloaded it to a new version in the
+    // middle of a fight (Ash, 1 December 2026: "The game refreshed in the middle of a fight"). The next check after you leave picks it up
+    if (BS.fly) return;
     try {
       const v = await (await fetch(new URL("version.json", location.href).href + `?t=${Date.now()}`, { cache: "no-store" })).json();
       if (v?.build && v.build !== mine) newBuild = v.build;
@@ -33251,26 +33436,39 @@ const handle = async (m, post) => {
   let tLast = null, tArr = null, tTimer = 0, cands = [], candAt = 0;
   const town = () => window.anTownNow?.(), T3 = () => window.anCam && window.anScene && town()?.on && town()?.cfg?.place === "moo";
   const camInfo = () => { const c = window.anCam, p = c.position, g = town()?.model?.groundAt?.(p.x, p.z) ?? 0; return { x: p.x, y: p.y, z: p.z, alt: Math.max(0, p.y - g) }; };
-  // 1. the ground
-  const terrain = ci => { const A = window.anTerrain; if (!A?.g?.index) return; const hf = A.i, g = A.g, nx = hf.nx, nz = hf.nz, B = 32;
-    const near = 260 + ci.alt * 0.5, fmin = ci.alt > 400 ? 4 : ci.alt > 150 ? 2 : 1;
-    const key = [Math.round(ci.x / 60), Math.round(ci.z / 60), fmin, Math.round(near / 40)].join(",");
-    if (key === tLast) return; tLast = key;
-    const full = (nx - 1) * (nz - 1) * 6; if (!tArr || tArr.length !== full) tArr = new Uint32Array(full);
-    const out = tArr; let n = 0; const V = (c, r) => r * nx + c;
-    const tri = (a, b, c) => { const s = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (s > 0) { const t = b; b = c; c = t; } out[n++] = V(a[0], a[1]); out[n++] = V(b[0], b[1]); out[n++] = V(c[0], c[1]); };
+  // (Moorooka only. Ash, 29 November 2026, after a lag check: "Do these three in beta only", "Only moorooka", then "Beta good, move to live". Three jobs here each
+  // used to run in one go and hold up a frame: the ground rebuilt every 60 m you moved (about 8 ms and a 1 MB upload), the look over the
+  // whole scene every 5 s (about 3 ms), and the shop signs and extras sent to the graphics card 40 at a time the first time they came into
+  // view. Now each is done a little at a time, at most about 2 ms in a frame, by the one runner below)
+  let tJob = null, pJob = null, warm = new WeakSet(), wQ = [];
+  const runner = () => { requestAnimationFrame(runner); if (document.hidden || !T3()) return; const t0 = performance.now();
+    try { if (tJob && tJob()) tJob = null; if (pJob && performance.now() - t0 < 2 && pJob()) pJob = null; if (performance.now() - t0 < 1.5) warmOne(); } catch (e) { tJob = pJob = null; console.warn("Moorooka lag saver", e); }
+    const ms = performance.now() - t0; if (ms > cost.frame) cost.frame = ms; };
+  requestAnimationFrame(runner);
+  // 1. the ground. Each 192 m block's coarseness is worked out first (quick), and nothing is rebuilt unless a block's changed. When one
+  // has, the new ground is built a few blocks a frame and swapped in whole when done
+  const plan = ci => { const A = window.anTerrain; if (!A?.g?.index) return null; const hf = A.i, nx = hf.nx, nz = hf.nz, B = 32;
+    const near = 260 + ci.alt * 0.5, fmin = ci.alt > 400 ? 4 : ci.alt > 150 ? 2 : 1, bl = [];
     for (let r0 = 0; r0 < nz - 1; r0 += B) for (let c0 = 0; c0 < nx - 1; c0 += B) { const r1 = Math.min(nz - 1, r0 + B), c1 = Math.min(nx - 1, c0 + B);
       const mx = hf.xMin + (c0 + c1) / 2 * hf.dx, mz = hf.zMin + (r0 + r1) / 2 * hf.dz, d = Math.max(0, Math.hypot(mx - ci.x, mz - ci.z) - B * hf.dx * 0.7);
-      let f = d < near ? 1 : d < near * 2.6 ? 2 : 4; f = Math.max(f, fmin); if ((r1 - r0) % f || (c1 - c0) % f) f = 1;
-      for (let r = r0; r < r1; r += f) for (let c = c0; c < c1; c += f) {
-        const edge = f > 1 && (r === r0 || c === c0 || r + f === r1 || c + f === c1);
-        if (!edge) { tri([c, r], [c, r + f], [c + f, r]); tri([c + f, r], [c, r + f], [c + f, r + f]); continue; }
-        const m = [c + f / 2, r + f / 2], P = []; for (let k = 0; k < f; k++) P.push([c + k, r]); for (let k = 0; k < f; k++) P.push([c + f, r + k]); for (let k = 0; k < f; k++) P.push([c + f - k, r + f]); for (let k = 0; k < f; k++) P.push([c, r + f - k]);
-        for (let k = 0; k < P.length; k++) tri(m, P[k], P[(k + 1) % P.length]); } }
-    const at = g.index; if (at.count * 1 !== full) return; at.array = out; at.clearUpdateRanges?.(); at.addUpdateRange?.(0, n); at.needsUpdate = true;  /* (only the part in use goes to the graphics card: about a third of the 2.6 MB) */ g.setDrawRange(0, n); window.anTerrainTris = n / 3; };
-  // 2 and 3. what's drawn, by distance and height
-  const pick = () => { const L = []; window.anScene.traverse(o => { if (!(o.isMesh || o.isInstancedMesh)) return; let top = o; while (top.parent && top.parent !== window.anScene) top = top.parent;
-      const nm = top.name || ""; if (!/^(buildings|trees|guest|detail|square)$/.test(nm) || o.userData.anDyn) return;
+      let f = d < near ? 1 : d < near * 2.6 ? 2 : 4; f = Math.max(f, fmin); if ((r1 - r0) % f || (c1 - c0) % f) f = 1; bl.push([r0, r1, c0, c1, f]); }
+    return { A, bl, key: bl.map(q => q[4]).join("") }; };
+  const terrain = ci => { if (tJob) return; const P = plan(ci); if (!P || P.key === tLast) return;
+    const { A, bl, key } = P, hf = A.i, g = A.g, nx = hf.nx, nz = hf.nz, full = (nx - 1) * (nz - 1) * 6; if (g.index.count * 1 !== full) return;
+    const out = tArr && tArr.length === full ? tArr : (tArr = new Uint32Array(full)); let n = 0, i = 0; const V = (c, r) => r * nx + c;  /* (the graphics card has its own copy: this one is only read when it's sent) */
+    const tri = (a, b, c) => { const s = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (s > 0) { const t = b; b = c; c = t; } out[n++] = V(a[0], a[1]); out[n++] = V(b[0], b[1]); out[n++] = V(c[0], c[1]); };
+    tJob = () => { const t0 = performance.now();
+      while (i < bl.length && performance.now() - t0 < 1.5) { const [r0, r1, c0, c1, f] = bl[i++];
+        for (let r = r0; r < r1; r += f) for (let c = c0; c < c1; c += f) {
+          const edge = f > 1 && (r === r0 || c === c0 || r + f === r1 || c + f === c1);
+          if (!edge) { tri([c, r], [c, r + f], [c + f, r]); tri([c + f, r], [c, r + f], [c + f, r + f]); continue; }
+          const m = [c + f / 2, r + f / 2], Q = []; for (let k = 0; k < f; k++) Q.push([c + k, r]); for (let k = 0; k < f; k++) Q.push([c + f, r + k]); for (let k = 0; k < f; k++) Q.push([c + f - k, r + f]); for (let k = 0; k < f; k++) Q.push([c, r + f - k]);
+          for (let k = 0; k < Q.length; k++) tri(m, Q[k], Q[(k + 1) % Q.length]); } }
+      if (i < bl.length) return false;
+      const at = g.index; at.array = out; at.clearUpdateRanges?.(); at.addUpdateRange?.(0, n); at.needsUpdate = true;  /* (only the part in use goes to the graphics card) */ g.setDrawRange(0, n); window.anTerrainTris = n / 3; tLast = key; cost.builds++; return true; }; };
+  // 2 and 3. what's drawn, by distance and height. The look over the scene goes a bit at a time too, and only into the groups it's for
+  // (it used to visit every object in the scene and walk up to its group from each)
+  const pickOne = (o, nm, L) => { if (!(o.isMesh || o.isInstancedMesh) || o.userData.anDyn) return;
       let c = null, r = 0;
       const kept = o.userData.anBound; if (kept && kept.n === (o.isInstancedMesh ? o.userData.anN ?? o.count : -1) && kept.v === (o.isInstancedMesh ? o.instanceMatrix?.version : 0)) { L.push({ o, c: kept.c, r: kept.r, mask: o.userData.anMask ?? o.layers.mask, tree: nm === "trees" && o.isInstancedMesh, v0: kept.v }); return; }  // (worked out once: they don't move)
       try { if (o.isInstancedMesh) { const a = o.instanceMatrix?.array; if (!a) return; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y = 0; for (let i = 0; i < o.count; i++) { const x = a[i * 16 + 12], z = a[i * 16 + 14]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; y = a[i * 16 + 13]; }
@@ -33278,23 +33476,39 @@ const handle = async (m, post) => {
         else { const s = o.geometry?.boundingSphere; if (!s) return; o.updateWorldMatrix?.(true, false); const e = o.matrixWorld.elements, sc = Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10]));
           if (sc < 1e-3) return; c = [e[0] * s.center.x + e[4] * s.center.y + e[8] * s.center.z + e[12], 0, e[2] * s.center.x + e[6] * s.center.y + e[10] * s.center.z + e[14]]; r = s.radius * sc; } } catch { return; }
       if (r > 420) return; if (o.isInstancedMesh) o.userData.anBound = { n: o.userData.anN ?? o.count, v: o.instanceMatrix?.version, c, r };
-      L.push({ o, c, r, mask: o.userData.anMask ?? o.layers.mask, tree: nm === "trees" && o.isInstancedMesh, at: o.isInstancedMesh ? null : o.matrixWorld.elements.slice(12, 15), v0: o.isInstancedMesh ? o.instanceMatrix?.version : undefined }); });
-    return L; };
+          L.push({ o, c, r, mask: o.userData.anMask ?? o.layers.mask, tree: nm === "trees" && o.isInstancedMesh, at: o.isInstancedMesh ? null : o.matrixWorld.elements.slice(12, 15), v0: o.isInstancedMesh ? o.instanceMatrix?.version : undefined }); };
+  const startPick = () => { const st = [], L = [], tx = [];
+    for (const top of window.anScene.children) if (/^(buildings|trees|guest|detail|square)$/.test(top.name || "")) st.push([top, top.name]);
+    pJob = () => { const t0 = performance.now(); let k = 0; try {
+      while (st.length && (++k % 8 || performance.now() - t0 < 1.5)) { const [o, nm] = st.pop(); const n0 = L.length; pickOne(o, nm, L);
+        if (L.length > n0 && !o.isInstancedMesh) for (const m of [].concat(o.material || [])) for (const t of [m?.map, m?.emissiveMap]) if (t && !warm.has(t)) tx.push([t, L[n0].c]);
+        for (const ch of o.children) st.push([ch, nm]); }
+      if (st.length) return false; } finally { cost.pick = Math.max(cost.pick * 0.9, performance.now() - t0); }
+      const inL = new Set(L.map(x => x.o)); for (const q of cands) if (q.o.layers.mask === 0 && !inL.has(q.o)) q.o.layers.mask = q.mask;  /* (no longer one of these: shown as it was) */
+      cands = L; wQ = tx; return true; }; };
+  // 4. a shop sign or extra's picture goes to the graphics card before you turn to it (anything within the draw distance), one a frame, nearest first, rather
+  // than all at once the first time they come into view
+  // (the model doesn't hand over its renderer, so it's caught as it draws the scene: three.js passes it to the scene's onBeforeRender)
+  let rend = null; const catchR = () => { const sc = window.anScene; if (!sc || sc.userData.anCatch) return; sc.userData.anCatch = true; const prev = sc.onBeforeRender; sc.onBeforeRender = function (r, ...a) { rend = r; return prev.call(this, r, ...a); }; };
+  const warmOne = () => { catchR(); const R = rend; if (!R?.initTexture || !wQ.length) return; const ci = camInfo(), D = Math.min(6000, 700 + ci.alt * 8);  /* (only what's within the draw distance: anything further isn't drawn, so would only take memory) */
+    let bi = -1, bd = 1e9; for (let j = 0; j < wQ.length; j++) { const [t, c] = wQ[j]; if (warm.has(t)) { wQ[j--] = wQ[wQ.length - 1]; wQ.pop(); continue; } const d = Math.hypot(c[0] - ci.x, c[2] - ci.z); if (d < bd) { bd = d; bi = j; } }
+    if (bi < 0 || bd > D) return; const [t] = wQ[bi]; const im = t.image || t.source?.data; if (!im || !(im.width > 0) || !(t.version > 0)) return;
+    warm.add(t); R.initTexture(t); cost.warmed++; };
   // (anything that moves isn't the lag saver's: a car, its wheels' hubcaps, a dinosaur. It judged them by where they'd been at the last
   // look, up to 5 seconds before, and hid them while they were right in front of you: the hubcaps flashed on and off (Ash, 28 November
   // 2026: "Wheels appear to flash on and off. Same for red car. Maybe anti lag related"). Seen to move, it's let go for good, shown as it was)
   const moved = q => { if (q.o.isInstancedMesh ? q.v0 !== undefined && q.o.instanceMatrix?.version !== q.v0 : !!q.at && (Math.abs(q.o.matrixWorld.elements[12] - q.at[0]) > 0.05 || Math.abs(q.o.matrixWorld.elements[14] - q.at[2]) > 0.05 || q.o.matrixWorld.elements[0] === 0)) {
       q.o.userData.anDyn = true; if (q.o.layers.mask === 0) q.o.layers.mask = q.mask; return true; } return false; };
-  const cull = ci => { const now = performance.now(); if (now - candAt > 5000) { for (const q of cands) if (q.o.layers.mask === 0) q.o.layers.mask = q.mask; const t = performance.now(); cands = pick(); cost.pick = Math.max(cost.pick * 0.9, performance.now() - t); candAt = now; }
+  const cull = ci => { const now = performance.now(); if (now - candAt > 5000 && !pJob) { startPick(); candAt = now; }
     const D = Math.min(6000, 700 + ci.alt * 8), thin = ci.alt > 200; let off = 0;
     let dyn = false; for (const q of cands) if (q.o.userData.anDyn || moved(q)) dyn = true; if (dyn) cands = cands.filter(q => !q.o.userData.anDyn);
-    for (const q of cands) { const far = Math.hypot(q.c[0] - ci.x, q.c[2] - ci.z) - q.r > D; const want = far ? 0 : q.mask; if (q.o.layers.mask !== want) q.o.layers.mask = want; if (far) off++;
+    for (const q of cands) { const far = Math.hypot(q.c[0] - ci.x, q.c[2] - ci.z) - q.r > D; const want = far ? 0 : q.mask; if (want === 0 && q.o.userData.anMask === undefined) q.o.userData.anMask = q.mask; if (q.o.layers.mask !== want) q.o.layers.mask = want; if (far) off++;
       if (q.tree) { const N = q.o.userData.anN ?? (q.o.userData.anN = q.o.count), w = thin ? Math.ceil(N / 2) : N; if (q.o.count === N || q.o.count === Math.ceil(N / 2)) q.o.count = w; } }
     window.anDrawInfo = { D: Math.round(D), alt: Math.round(ci.alt), off, of: cands.length, ground: window.anTerrainTris }; };
-  let cost = { cull: 0, terrain: 0, pick: 0 };  // (how long each took last time, in ms: anDrawInfo.ms, for checking it never holds up a frame)
+  let cost = { cull: 0, terrain: 0, pick: 0, frame: 0, builds: 0, warmed: 0 };  // (how long each took last time, in ms: anDrawInfo.ms, for checking it never holds up a frame; frame: the most the runner has taken in one frame)
   setInterval(() => { try { if (!T3()) return; const ci = camInfo(); let t = performance.now(); cull(ci); cost.cull = performance.now() - t;
       if (performance.now() - tTimer > 400) { tTimer = performance.now(); t = tTimer; terrain(ci); cost.terrain = Math.max(cost.terrain * 0.9, performance.now() - t); }
-      if (window.anDrawInfo) window.anDrawInfo.ms = { cull: +cost.cull.toFixed(1), terrain: +cost.terrain.toFixed(1), pick: +cost.pick.toFixed(1) }; } catch (e) { console.warn("Moorooka draw distance", e); } }, 250);
+      if (window.anDrawInfo) window.anDrawInfo.ms = { cull: +cost.cull.toFixed(1), terrain: +cost.terrain.toFixed(1), pick: +cost.pick.toFixed(1), frame: +cost.frame.toFixed(1), builds: cost.builds, warmed: cost.warmed, waiting: wQ.length }; } catch (e) { console.warn("Moorooka draw distance", e); } }, 250);
 })();
 
 

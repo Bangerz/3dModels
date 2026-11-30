@@ -123,7 +123,9 @@ has broken three times. Before any change that touches Explore's input, loading 
   could cancel as a reason to wait too (21 November 2026, "Joystick broken" when walking with both sticks; that fix, #130, sat
   unmerged until 27 November 2026). A new pointer or touch listener anywhere in Explore takes `{ passive: BS_PASSIVE }` (or
   `passive: true`), never a bare `addEventListener(k, f)`. `tools/sticks/listeners.js` lists them at phone size: none of the touch
-  or pointer ones may say BLOCKING.
+  or pointer ones may say BLOCKING. That includes every game button (Sprint, Jump, Spuds, Roll, Boost, 180 and the rest): 32 of their
+  listeners could cancel until 1 December 2026 ("Joystick bug back", coming and going: it dropped when the other thumb pressed one under
+  lag), and the checker now looks at every element on the page, not just the sticks.
 - **iPhone game fixes to keep in mind** (Ash, 28 November 2026, "Keep note of these"):
   - *Visibility and context events.* Listen for `visibilitychange` and `webglcontextlost` / `webglcontextrestored`. While
     `document.hidden`, pause asset streaming and the render loop; on return, resume cleanly and re-queue fetches that failed.

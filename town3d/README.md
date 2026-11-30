@@ -3487,3 +3487,70 @@ models to save space". Bangerz's sedan, wagon and ute (ai-forge `src/features/in
 parked car, tinted per car as before) and `logan-model.js` ?v=46 (`Rs`: a sedan, wagon or ute in turn; buses unchanged). The old
 box sedan, the car yard's car and both models' own car shapes are gone. When either model is rebuilt from ai-forge, make the same
 change there.
+
+## Moorooka: grey boxes made recognisable from Street View and the satellite (30 November 2026)
+
+Ash: "Keep working on the moorooka model. Using street view and satellite make improvements to areas of the model which are not
+yet recognisable. Look for missing businesses, grey buildings, house errors, pathing mistakes, roads that aren't right", and "To
+avoid constantly saving images, save street view photos when used".
+
+How the places were found: every surveyed building is decoded from `town.json` (count, eave, ridge, roof colour, kind + 4 x inside
++ 8 x roof shape + 32 x solar, then the outline) and checked against `MOO_STYLE`. 599 of the 711 big buildings (kind 2) had no
+style: the model draws those as plain grey boxes with rows of small windows. The biggest, and the ones on the main roads, were looked
+at first. For each: Google Maps for which business is where (search the name; the place's own `!3d`/`!4d` in the address is its
+point), then Street View from the nearest point on the street's centre line, looking at the building.
+
+- **The Magic Mile's Motorama row** (#661): Toyota (with its used car office and yard at 1032 and a tall pylon), Mitsubishi and the
+  car buying office (1060), Kia (1086), MG (1130), Ford (1166) and Chery (1178).
+- **Big grey boxes**: eight buildings in their real colours (29 Gow Street, 24 Dexter Street, 951 Ipswich Road, 44 Baldock Street, two
+  on Muriel Avenue, the Anson Street townhouses, St Brendan's).
+- **Yeerongpilly Green** (Street View, September 2024): the town centre's copper-coloured upper storey and its ribbon of dark
+  windows, from the Queens Way laneway round the south-west corner; Woolworths' sign moved to that corner (it had been on the King
+  Arthur Terrace wall, which is plain grey); Goodlife's sign raised to where it is, high on the copper; the YG badge on the grey
+  corner north of the laneway; the YG slab in the square, listing who is inside but not on a street wall (the bottle shop and the
+  places to eat, from Google Maps); a flat roof (the satellite), where a low gable had stood a grey triangle over the copper. Also
+  the office east of Figtree Street, and the old Animal Research Institute's brick buildings under hipped terracotta roofs. A big
+  building (kind 2) shaped like an L or a T always gets a flat roof, so those two are kind 0, whose walls under 4.4 m keep them from
+  being drawn as highset houses.
+
+- **The main roads' biggest grey boxes** (1 December 2026): ABSOE's cream-clad block on Station Road with its sign, the beige
+  warehouse at 460 Beaudesert Road, 121 Evans Road's white cladding, EGR's charcoal office and its reception sign, the brick units
+  at 201 Evans Road (Wall and Floor, COMTEL, PHILCOMM) and Ampac's light grey block at 210. 210's dark offices were tried as one
+  dark colour and left grey: a whole building in the offices' charcoal read as a black slab in the shade.
+
+- **Stimpson Park and the Moorooka Lions park** (1 December 2026, the satellite view): the Lions park along Moolabin Creek was a lawn
+  with scattered trees where the satellite shows bush, and Stimpson Park lacked the big trees along its Ipswich Road side.
+  `tools/ground/parks_bush.py town.json parcels.geojson out.json --write` plants 293 gums and broadleaf trees (kinds 0 and 1) in the
+  parks' own lots from the cadastre (Stimpson Park 508SL1195 and 507SL1195; the creek reserves 506SL4101, 900RP842919, 717SL4101):
+  in Stimpson Park a row along Ipswich Road, a dense south-west corner and a few in the open middle, keeping clear of Flick's walk,
+  the pigeon, the shelter, the toilet and the bollards; along the creek, bush with a clearing round the playground's shelters and a
+  grassy strip by Ipswich Road. 6 m apart, and 6 m (Stimpson) or 5 m (creek) from the trees already there. Seeded, so a rerun on the
+  original `town.json` gives the same trees; run it once only, as a second run plants more.
+
+Tools (in the session's scratchpad, not the repo): `walls.py <building> "<street>"` prints a `MOO_STYLE` `at` and each wall's
+`MOO_FRONTS` `a`, `b`, `n`, `kerb`, `across`; `svpt.py "<street>" lat lon` prints where on the street to stand and which way to look.
+`tools/ground/shop_wall.py` does the second for a Google Maps point.
+
+**Street View photos.** Street View in the browser pane: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=<lat>,<lon>&heading=<deg>&fov=90`
+gives the nearest panorama, sharp only after a first screenshot: navigate, wait 5 s, a tiny screenshot, wait 4 s, then the real one.
+Every photo used is kept on Ash's PC in `Downloads\Moorooka Street View`, with `index.json` saying where each was taken, which way it
+looks, its date and what it shows (Google's imagery is not put in this public repo). Look there before taking a new one.
+
+Not done: the back streets' smaller workshops (about 450 big buildings still unstyled, most outside Moorooka itself), the Clapham
+rail yard (grass in the model, a gravel yard with stacked sleepers in the satellite view), Figtree Street (not in the street data:
+the street is drawn but has no name), Ballistic Beer Company on McCarthy Road (its front is not visible from the street).
+
+## Moorooka: fences and trees off the roads (1 December 2026)
+
+Ash: "There are some fences on roads and buildings too close to roads ... Fix broken paths, trees on roads". `tools/ground/off_roads.py`
+(run once, `--write`) checks every fence and tree against the carriageways (town.json roads, class 5 or less, half their width each
+side, which matches the ground plan's asphalt: checked across Hansen Street, where Street View shows a 3 m verge and footpath):
+
+- 53 house front fences (`MOO_LITE`) that stood on the asphalt or within 0.7 m of it, along the street, are moved back onto their
+  lots to 1.5 m behind the asphalt's edge, never into the house behind (7 whose house is at the road too are left). 9 whose end poked
+  into a side street are cut short (`from`/`to`).
+- 4 boundary fences (`town.json` `fences`) trimmed off the carriageway.
+- 115 trees moved: in streets to the nearest open spot within 6 m, on Toohey Forest's tracks just off the track.
+
+Not done: about 30 buildings stand partly in a carriageway, mostly where a street is drawn wider than its reserve (Hansen, Vale and
+Carson Streets) or at a dead end's turning head. The right fix is the streets' widths and the ground plan, not moving the houses.
