@@ -80,3 +80,5 @@ The physical Pixel 7 ran the same 176.4-second recording on the [combined releas
 Both worst frames occurred on the eighth boosted Cuttriss bend. The new one came 0.395 s into the bend, about 85 metres before the previous one at 2.458 s. The phone started 6.2 °C cooler, screen brightness changed from 119 to 128, and peak Android thermal status was 0 on the new run versus 1 on the earlier run. Background activity was unmeasured. The drives establish recurrence in this phase. The cause is open.
 
 [Build hashes, frame and temperature measurements, and forward/reverse wall checks](corrected-host.json)
+
+[Five real-control scenarios at both frame targets, with and without a late frame](controls-matrix/results.md)

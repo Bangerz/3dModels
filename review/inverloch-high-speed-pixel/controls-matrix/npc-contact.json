@@ -1,0 +1,50 @@
+[
+  {
+    "hz": 30,
+    "type": "passing",
+    "controlledStartMps": 32,
+    "npcHeading": 0,
+    "npcSpeedMps": 10,
+    "ticks": 16,
+    "finalPlayerMps": 31.7694429188313,
+    "finalPlayerX": -1.8314542882273566,
+    "finalPlayerZ": 8.890151846574682,
+    "closestCentresM": 2.1799394630594096
+  },
+  {
+    "hz": 30,
+    "type": "oncoming",
+    "controlledStartMps": 32,
+    "npcHeading": 3.141592653589793,
+    "npcSpeedMps": 10,
+    "ticks": 1,
+    "finalPlayerMps": 0,
+    "finalPlayerX": 0,
+    "finalPlayerZ": -4.440010666666667,
+    "closestCentresM": 4.440010666666667
+  },
+  {
+    "hz": 60,
+    "type": "passing",
+    "controlledStartMps": 32,
+    "npcHeading": 0,
+    "npcSpeedMps": 10,
+    "ticks": 31,
+    "finalPlayerMps": 31.804773373976893,
+    "finalPlayerX": -1.8691272092669926,
+    "finalPlayerZ": 8.901378201714074,
+    "closestCentresM": 2.178227764927113
+  },
+  {
+    "hz": 60,
+    "type": "oncoming",
+    "controlledStartMps": 32,
+    "npcHeading": 3.141592653589793,
+    "npcSpeedMps": 10,
+    "ticks": 1,
+    "finalPlayerMps": 0,
+    "finalPlayerX": 0,
+    "finalPlayerZ": -4.440005333333334,
+    "closestCentresM": 4.440005333333334
+  }
+]

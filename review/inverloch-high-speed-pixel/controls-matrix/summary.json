@@ -1,0 +1,498 @@
+{
+  "benchmarkCommit": "26154564ba72ec91533c0c2d94815ef8e838ccb9",
+  "combinedCommit": "550a865459d24fe3f39d563599a70c4cda701000",
+  "platform": "Desktop Chrome mobile viewport emulation",
+  "graphics": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "inputTraceSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+  "mapSHA256": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+  "cases": [
+    "Cuttriss bend",
+    "Cuttriss boosted bend",
+    "A'Beckett fence scrape",
+    "Cuttriss passing traffic",
+    "A'Beckett square impact"
+  ],
+  "durationMs": 12600,
+  "method": "Identical keyboard events with native controller and independent starting poses. One sample per configuration for behavior checks.",
+  "results": [
+    {
+      "build": "corrected",
+      "target": 60,
+      "injectedMs": 0,
+      "file": "release-verification/updated-five-v54.json",
+      "sha256": "be93c49c191956a81a3e235027ef9e0ec752cf75229821655c89072865ee1d26",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "casePasses": 5,
+      "speedOrdinaryBoostKmh": [
+        119.99,
+        166.28
+      ],
+      "boostWorstSceneMs": 18.9,
+      "frameP95P99Ms": [
+        17.9,
+        19.1
+      ],
+      "scrapeAfter250Mps": 30.12,
+      "npcAfter250Mps": 31.92,
+      "headOnAfter250Mps": 0,
+      "terrainRectangleChangesInBends": [
+        {
+          "case": "Cuttriss bend",
+          "localMs": 2444.8,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 120.0,
+          "vehicleXZ": [
+            886.72,
+            -515.73
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 361.2,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 130.7,
+          "vehicleXZ": [
+            883.87,
+            -583.69
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 461.3,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 133.3,
+          "vehicleXZ": [
+            883.42,
+            -580.05
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 2194.6,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 162.4,
+          "vehicleXZ": [
+            888.61,
+            -507.67
+          ]
+        }
+      ],
+      "partialWeightSamplesWhileSteering": 3,
+      "cleanupWarning": null
+    },
+    {
+      "build": "corrected",
+      "target": 30,
+      "injectedMs": 0,
+      "file": "release-verification/control-matrix/candidate-30-0.json",
+      "sha256": "753df62809c1610a467d7c0cac18c75f4fb8a77d49581d64e4b45a9641f6d6fc",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "casePasses": 5,
+      "speedOrdinaryBoostKmh": [
+        119.99,
+        166.28
+      ],
+      "boostWorstSceneMs": 34.9,
+      "frameP95P99Ms": [
+        34.7,
+        37.64
+      ],
+      "scrapeAfter250Mps": 30.12,
+      "npcAfter250Mps": 31.92,
+      "headOnAfter250Mps": 0,
+      "terrainRectangleChangesInBends": [
+        {
+          "case": "Cuttriss bend",
+          "localMs": 2477.8,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 120.0,
+          "vehicleXZ": [
+            887.01,
+            -514.67
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 344.3,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 130.2,
+          "vehicleXZ": [
+            883.95,
+            -584.3
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 511,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 134.6,
+          "vehicleXZ": [
+            883.19,
+            -578.21
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 2110.9,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 165.6,
+          "vehicleXZ": [
+            887.68,
+            -511.34
+          ]
+        }
+      ],
+      "partialWeightSamplesWhileSteering": 3,
+      "cleanupWarning": null
+    },
+    {
+      "build": "corrected",
+      "target": 30,
+      "injectedMs": 90,
+      "file": "release-verification/control-matrix/candidate-30-90.json",
+      "sha256": "8dbdb3c147ff227814794570b6f9f62cc5dfb21fce3054472bcc920bd673fb83",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "casePasses": 5,
+      "speedOrdinaryBoostKmh": [
+        119.99,
+        166.3
+      ],
+      "boostWorstSceneMs": 124.8,
+      "frameP95P99Ms": [
+        34.5,
+        40.55
+      ],
+      "scrapeAfter250Mps": 30.12,
+      "npcAfter250Mps": 31.92,
+      "headOnAfter250Mps": 0,
+      "terrainRectangleChangesInBends": [
+        {
+          "case": "Cuttriss bend",
+          "localMs": 2463.9,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 120.0,
+          "vehicleXZ": [
+            886.74,
+            -515.16
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 363.8,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 130.7,
+          "vehicleXZ": [
+            883.87,
+            -583.68
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 496.9,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 134.2,
+          "vehicleXZ": [
+            883.26,
+            -578.81
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 2147,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 164.3,
+          "vehicleXZ": [
+            888.02,
+            -509.81
+          ]
+        }
+      ],
+      "partialWeightSamplesWhileSteering": 3,
+      "cleanupWarning": null
+    },
+    {
+      "build": "corrected",
+      "target": 60,
+      "injectedMs": 90,
+      "file": "release-verification/control-matrix/candidate-60-90.json",
+      "sha256": "2547ffbc6d42a00fc225e6db2b9bc9b9e8affff260e43ca6552fef2ea9c3e985",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "casePasses": 5,
+      "speedOrdinaryBoostKmh": [
+        119.99,
+        166.3
+      ],
+      "boostWorstSceneMs": 105.7,
+      "frameP95P99Ms": [
+        17.9,
+        20.01
+      ],
+      "scrapeAfter250Mps": 30.12,
+      "npcAfter250Mps": 31.92,
+      "headOnAfter250Mps": 0,
+      "terrainRectangleChangesInBends": [
+        {
+          "case": "Cuttriss bend",
+          "localMs": 2509.8,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 120.0,
+          "vehicleXZ": [
+            887.29,
+            -513.59
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 343.3,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 130.2,
+          "vehicleXZ": [
+            883.94,
+            -584.29
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 526.8,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 135.1,
+          "vehicleXZ": [
+            883.11,
+            -577.56
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 2209.8,
+          "weights": [
+            1,
+            0
+          ],
+          "speedKmh": 161.7,
+          "vehicleXZ": [
+            888.77,
+            -506.9
+          ]
+        }
+      ],
+      "partialWeightSamplesWhileSteering": 7,
+      "cleanupWarning": null
+    },
+    {
+      "build": "baseline",
+      "target": 30,
+      "injectedMs": 0,
+      "file": "release-verification/control-matrix/baseline-30-0.json",
+      "sha256": "f14892f66acbe3757732e859aa2130bd02bd4563680246ad69502f275c604960",
+      "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+      "renderer": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+      "casePasses": 5,
+      "speedOrdinaryBoostKmh": [
+        119.99,
+        166.28
+      ],
+      "boostWorstSceneMs": 35.2,
+      "frameP95P99Ms": [
+        34.7,
+        38.1
+      ],
+      "scrapeAfter250Mps": 29.17,
+      "npcAfter250Mps": 0.17,
+      "headOnAfter250Mps": -3.78,
+      "terrainRectangleChangesInBends": [
+        {
+          "case": "Cuttriss bend",
+          "localMs": 1824,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 120.0,
+          "vehicleXZ": [
+            881.78,
+            -535.68
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 90.8,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 123.1,
+          "vehicleXZ": [
+            885.03,
+            -593.02
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 424,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 132.5,
+          "vehicleXZ": [
+            883.57,
+            -581.26
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 1557.2,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 157.5,
+          "vehicleXZ": [
+            882.3,
+            -535.51
+          ]
+        }
+      ],
+      "partialWeightSamplesWhileSteering": 0,
+      "cleanupWarning": null
+    },
+    {
+      "build": "baseline",
+      "target": 60,
+      "injectedMs": 90,
+      "file": "release-verification/control-matrix/baseline-60-90.json",
+      "sha256": "9895d90e27178db49b350e09f6275386c4b634ea3f95b49d9715f80d569a45aa",
+      "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+      "renderer": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+      "casePasses": 5,
+      "speedOrdinaryBoostKmh": [
+        119.99,
+        166.3
+      ],
+      "boostWorstSceneMs": 105.5,
+      "frameP95P99Ms": [
+        19.1,
+        26.57
+      ],
+      "scrapeAfter250Mps": 29.17,
+      "npcAfter250Mps": 0.08,
+      "headOnAfter250Mps": -3.78,
+      "terrainRectangleChangesInBends": [
+        {
+          "case": "Cuttriss bend",
+          "localMs": 1763.7,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 120.0,
+          "vehicleXZ": [
+            881.39,
+            -537.86
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 130.3,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 124.0,
+          "vehicleXZ": [
+            884.89,
+            -591.9
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 463.5,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 133.3,
+          "vehicleXZ": [
+            883.42,
+            -580.05
+          ]
+        },
+        {
+          "case": "Cuttriss boosted bend",
+          "localMs": 1563.3,
+          "weights": [
+            1,
+            1
+          ],
+          "speedKmh": 157.5,
+          "vehicleXZ": [
+            882.31,
+            -535.51
+          ]
+        }
+      ],
+      "partialWeightSamplesWhileSteering": 0,
+      "cleanupWarning": "Windows held a temporary Chrome crash-report file during cleanup after measurement."
+    }
+  ],
+  "previousPhysicalCoverage": {
+    "60 fps, no stall": [
+      "handling60-A1.json",
+      "handling60-B1.json",
+      "release-warm-v54.json"
+    ],
+    "30 fps, 90 ms stall": [
+      "handling30stall-A1.json",
+      "handling30stall-B1.json"
+    ]
+  }
+}
