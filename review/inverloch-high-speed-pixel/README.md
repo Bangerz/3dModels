@@ -62,3 +62,21 @@ Each row is one run. A is the baseline and B is the candidate in that comparison
 The Reilly crossing uses a separate 1.75-second input. The GPS comparison uses the first two bend cases and a fixed Cuttriss destination. The sustained repeat retains each case’s original controls and duration. Hashes for inputs, original host HTML, renderer and map are in the JSON summaries. A fresh browser context and a fixed clear-weather clock were used per pass. The first three short handling runs have start readings only. Frame intervals include the transitions between cases. The raw frame file includes one initial draw per run without a preceding interval.
 
 [Per-pass metrics and full asset hashes](short-runs.json) · [Sustained and GPS summaries](supplemental-runs.json) · [Native frame intervals](native-frames.csv.gz) · [Thermal samples](temperatures.csv.gz) · [Slow frames by driving case and vehicle position](slow-frames.csv)
+
+## Corrected collision host on 1 December 2026
+
+The physical Pixel 7 ran the same 176.4-second recording on the [combined release candidate](https://github.com/Bangerz/3dModels/commit/550a865459d24fe3f39d563599a70c4cda701000). All 70 real-control cases passed. The renderer and town map matched the earlier candidate byte for byte. The new host includes the [wall-overlap correction](https://github.com/Bangerz/3dModels/commit/1de30fc62f8ebcc9199e7260975fba14584b4f9e). In the separate matched wall test, the old candidate stayed stuck in both directions. The corrected host cleared the 3 cm overlap in 29.7 ms forward and 45.5 ms in reverse.
+
+| Physical Pixel 7 | Earlier candidate | Corrected candidate |
+|---|---:|---:|
+| Native scene renders/s | 59.82 | 59.89 |
+| p95 / p99 interval | 22.7 / 24.2 ms | 22.8 / 24.2 ms |
+| Final 40 s p99 | 26.9 ms | 24.5 ms |
+| Worst interval | 136.2 ms | 146.7 ms |
+| Intervals over 50 ms | 1 | 1 |
+| Virtual skin at start and end | 38.88 → 40.63 °C | 32.68 → 34.85 °C |
+| Battery at start and end | 34.6 → 35.1 °C | 27.4 → 28.4 °C |
+
+Both worst frames occurred on the eighth boosted Cuttriss bend. The new one came 0.395 s into the bend, about 85 metres before the previous one at 2.458 s. The phone started 6.2 °C cooler, screen brightness changed from 119 to 128, and peak Android thermal status was 0 on the new run versus 1 on the earlier run. Background activity was unmeasured. The drives establish recurrence in this phase. The cause is open.
+
+[Build hashes, frame and temperature measurements, and forward/reverse wall checks](corrected-host.json)

@@ -1,0 +1,354 @@
+{
+  "releaseCommit": "550a865459d24fe3f39d563599a70c4cda701000",
+  "inputSHA256": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+  "device": "Pixel 7",
+  "preset": "Medium",
+  "targetFPS": 60,
+  "durationMs": 176400,
+  "previous": {
+    "total": {
+      "count": 10551,
+      "fps": 59.81,
+      "p95": 22.7,
+      "p99": 24.2,
+      "worst": 136.2,
+      "over50ms": 1
+    },
+    "first": {
+      "count": 2397,
+      "fps": 59.92,
+      "p95": 22.8,
+      "p99": 23.9,
+      "worst": 40.3,
+      "over50ms": 0
+    },
+    "last": {
+      "count": 2384,
+      "fps": 59.6,
+      "p95": 22.8,
+      "p99": 26.92,
+      "worst": 31.3,
+      "over50ms": 0
+    },
+    "windowS": 40.0,
+    "therm": [
+      {
+        "timeS": -9.83,
+        "skinC": 38.93,
+        "batteryC": 34.6,
+        "status": 1
+      },
+      {
+        "timeS": 0.08,
+        "skinC": 38.88,
+        "batteryC": 34.6,
+        "status": 1
+      },
+      {
+        "timeS": 15.87,
+        "skinC": 39.24,
+        "batteryC": 34.6,
+        "status": 1
+      },
+      {
+        "timeS": 31.5,
+        "skinC": 39.54,
+        "batteryC": 34.6,
+        "status": 1
+      },
+      {
+        "timeS": 47.14,
+        "skinC": 39.72,
+        "batteryC": 34.8,
+        "status": 1
+      },
+      {
+        "timeS": 62.85,
+        "skinC": 39.88,
+        "batteryC": 34.8,
+        "status": 1
+      },
+      {
+        "timeS": 78.66,
+        "skinC": 39.97,
+        "batteryC": 34.8,
+        "status": 1
+      },
+      {
+        "timeS": 94.35,
+        "skinC": 40.07,
+        "batteryC": 34.8,
+        "status": 1
+      },
+      {
+        "timeS": 110.02,
+        "skinC": 40.18,
+        "batteryC": 34.9,
+        "status": 1
+      },
+      {
+        "timeS": 125.68,
+        "skinC": 40.32,
+        "batteryC": 34.9,
+        "status": 1
+      },
+      {
+        "timeS": 141.54,
+        "skinC": 40.48,
+        "batteryC": 35.1,
+        "status": 1
+      },
+      {
+        "timeS": 157.22,
+        "skinC": 40.54,
+        "batteryC": 35.1,
+        "status": 1
+      },
+      {
+        "timeS": 172.95,
+        "skinC": 40.63,
+        "batteryC": 35.1,
+        "status": 1
+      },
+      {
+        "timeS": 177.42,
+        "skinC": 40.63,
+        "batteryC": 35.1,
+        "status": 1
+      }
+    ],
+    "startTemp": {
+      "timeS": 0.08,
+      "skinC": 38.88,
+      "batteryC": 34.6,
+      "status": 1
+    },
+    "endTemp": {
+      "timeS": 177.42,
+      "skinC": 40.63,
+      "batteryC": 35.1,
+      "status": 1
+    },
+    "peakTemp": 40.63,
+    "maxThermalStatus": 1,
+    "hashes": {
+      "host": "30b0955e67a4501ed1bb4a5be85ade4f70b7d61c60452f0c31b8c0999f65b21a",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "sceneFps": 59.819,
+    "missedInputs": 0,
+    "checks": 70,
+    "sampleErrors": [],
+    "requestErrors": [],
+    "buffers": {
+      "534x985": 10552
+    },
+    "over50msFrames": [
+      {
+        "elapsedMs": 94057.9,
+        "intervalMs": 136.2,
+        "case": "Cuttriss boosted bend (cycle 8)"
+      }
+    ]
+  },
+  "corrected": {
+    "total": {
+      "count": 10564,
+      "fps": 59.89,
+      "p95": 22.8,
+      "p99": 24.2,
+      "worst": 146.7,
+      "over50ms": 1
+    },
+    "first": {
+      "count": 2397,
+      "fps": 59.92,
+      "p95": 22.8,
+      "p99": 24.2,
+      "worst": 47.3,
+      "over50ms": 0
+    },
+    "last": {
+      "count": 2399,
+      "fps": 59.98,
+      "p95": 23.0,
+      "p99": 24.5,
+      "worst": 32.5,
+      "over50ms": 0
+    },
+    "windowS": 40.0,
+    "therm": [
+      {
+        "timeS": -11.84,
+        "skinC": 32.21,
+        "batteryC": 27.4,
+        "status": 0
+      },
+      {
+        "timeS": 0.08,
+        "skinC": 32.68,
+        "batteryC": 27.4,
+        "status": 0
+      },
+      {
+        "timeS": 15.82,
+        "skinC": 33.13,
+        "batteryC": 27.4,
+        "status": 0
+      },
+      {
+        "timeS": 31.42,
+        "skinC": 33.25,
+        "batteryC": 27.7,
+        "status": 0
+      },
+      {
+        "timeS": 47.2,
+        "skinC": 33.45,
+        "batteryC": 27.7,
+        "status": 0
+      },
+      {
+        "timeS": 62.84,
+        "skinC": 33.64,
+        "batteryC": 27.7,
+        "status": 0
+      },
+      {
+        "timeS": 78.67,
+        "skinC": 33.93,
+        "batteryC": 27.7,
+        "status": 0
+      },
+      {
+        "timeS": 94.25,
+        "skinC": 34.16,
+        "batteryC": 28.1,
+        "status": 0
+      },
+      {
+        "timeS": 109.9,
+        "skinC": 34.28,
+        "batteryC": 28.1,
+        "status": 0
+      },
+      {
+        "timeS": 125.57,
+        "skinC": 34.43,
+        "batteryC": 28.1,
+        "status": 0
+      },
+      {
+        "timeS": 141.42,
+        "skinC": 34.54,
+        "batteryC": 28.1,
+        "status": 0
+      },
+      {
+        "timeS": 157.1,
+        "skinC": 34.68,
+        "batteryC": 28.4,
+        "status": 0
+      },
+      {
+        "timeS": 172.76,
+        "skinC": 34.83,
+        "batteryC": 28.4,
+        "status": 0
+      },
+      {
+        "timeS": 177.18,
+        "skinC": 34.85,
+        "batteryC": 28.4,
+        "status": 0
+      }
+    ],
+    "startTemp": {
+      "timeS": 0.08,
+      "skinC": 32.68,
+      "batteryC": 27.4,
+      "status": 0
+    },
+    "endTemp": {
+      "timeS": 177.18,
+      "skinC": 34.85,
+      "batteryC": 28.4,
+      "status": 0
+    },
+    "peakTemp": 34.85,
+    "maxThermalStatus": 0,
+    "hashes": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "sceneFps": 59.892,
+    "missedInputs": 0,
+    "checks": 70,
+    "sampleErrors": [],
+    "requestErrors": [],
+    "buffers": {
+      "534x985": 10565
+    },
+    "over50msFrames": [
+      {
+        "elapsedMs": 91995.5,
+        "intervalMs": 146.7,
+        "case": "Cuttriss boosted bend (cycle 8)"
+      }
+    ]
+  },
+  "overlap": {
+    "overlap-before-connected": {
+      "inputs": "944db023d4fbc7e7c7ee9ce0c7745d4c8c04aaf4706c763106fa3b68a2d4ed8c",
+      "host": "30b0955e67a4501ed1bb4a5be85ade4f70b7d61c60452f0c31b8c0999f65b21a",
+      "cases": [
+        {
+          "name": "3 cm overlap forward",
+          "initialGap": -0.029999999999967164,
+          "outputGap": -0.029999999999967164,
+          "clearMs": null,
+          "movement": 0,
+          "initialVelocity": 10,
+          "finalVelocity": 0
+        },
+        {
+          "name": "3 cm overlap reverse",
+          "initialGap": -0.029999999999967164,
+          "outputGap": -0.029999999999967164,
+          "clearMs": null,
+          "movement": 0,
+          "initialVelocity": -10,
+          "finalVelocity": 0
+        }
+      ]
+    },
+    "overlap-after": {
+      "inputs": "944db023d4fbc7e7c7ee9ce0c7745d4c8c04aaf4706c763106fa3b68a2d4ed8c",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "cases": [
+        {
+          "name": "3 cm overlap forward",
+          "initialGap": -0.029999999999967164,
+          "outputGap": 1.0986929651051867,
+          "clearMs": 29.699999999953434,
+          "movement": 18.338963494123668,
+          "initialVelocity": 10,
+          "finalVelocity": 12.246180325906256
+        },
+        {
+          "name": "3 cm overlap reverse",
+          "initialGap": -0.029999999999967164,
+          "outputGap": 0.008125037795757795,
+          "clearMs": 45.5,
+          "movement": 2.5608700104227067,
+          "initialVelocity": -10,
+          "finalVelocity": -2.02102838614001
+        }
+      ]
+    }
+  }
+}
