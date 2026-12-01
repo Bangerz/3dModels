@@ -429,31 +429,37 @@
     {
       "town": "inverloch",
       "waitMinutes": "0",
+      "host": "combined v54 plus host correction",
       "passed": true
     },
     {
       "town": "inverloch",
       "waitMinutes": "0.5",
+      "host": "combined v54 plus host correction",
       "passed": true
     },
     {
       "town": "moorooka",
       "waitMinutes": "0",
+      "host": "main-based commit d9f6004",
       "passed": true
     },
     {
       "town": "moorooka",
       "waitMinutes": "0.5",
+      "host": "main-based commit d9f6004",
       "passed": true
     },
     {
       "town": "logan",
       "waitMinutes": "0",
+      "host": "main-based commit d9f6004",
       "passed": true
     },
     {
       "town": "logan",
       "waitMinutes": "0.5",
+      "host": "main-based commit d9f6004",
       "passed": true
     }
   ],

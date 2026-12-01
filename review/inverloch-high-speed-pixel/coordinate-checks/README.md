@@ -47,7 +47,7 @@ On the same handset, both player headings and both travel directions cleared the
 
 ## Authored town-centre pavement
 
-Downward rays hit the authored bitumen inside the town-centre block and the town road on its outside. The largest height step over 8 mm of travel fell from 54.47 to 3.49 mm on eastern A’Beckett (432 pairs) and from 49.44 to 0.79 mm at the Reilly exit of the original benchmark (404 pairs). One interior lane on each street measured 46.62 → 0.10 mm and 49.20 → 0.62 mm respectively. The native road vertex data stayed identical. The authored pavement gained 266 triangles in its existing draw and 667 compressed bytes in the beta host.
+Downward rays hit the authored bitumen inside the town-centre block and the town road on its outside. The largest height step over 8 mm of travel fell from 54.47 to 3.49 mm on eastern A’Beckett (432 pairs) and from 49.44 to 0.79 mm at the Reilly exit of the original benchmark (404 pairs). One interior lane on each street measured 46.62 → 0.10 mm and 49.20 → 0.62 mm respectively. The native road vertex data stayed identical. The authored pavement gained 266 triangles in its existing draw and 667 compressed bytes in the beta host. The canonical v52 renderer gave the same maximum steps at the 836 paired positions when loaded from the new host.
 
 ![Measured change in road height across the width of both streets](town-centre-road-steps.png)
 
