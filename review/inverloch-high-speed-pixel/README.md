@@ -77,7 +77,7 @@ The physical Pixel 7 ran the same 176.4-second recording on the [combined releas
 | Virtual skin at start and end | 38.88 → 40.63 °C | 32.68 → 34.85 °C |
 | Battery at start and end | 34.6 → 35.1 °C | 27.4 → 28.4 °C |
 
-Both worst frames occurred on the eighth boosted Cuttriss bend. The new one came 0.395 s into the bend, about 85 metres before the previous one at 2.458 s. The phone started 6.2 °C cooler, screen brightness changed from 119 to 128, and peak Android thermal status was 0 on the new run versus 1 on the earlier run. Background activity was unmeasured. The drives establish recurrence in this phase. The cause is open.
+Both worst frames occurred on the eighth boosted Cuttriss bend. The new one came 0.395 s into the bend, about 85 metres before the previous one at 2.458 s. The phone started 6.2 °C cooler, screen brightness changed from 119 to 128, and peak Android thermal status was 0 on the new run versus 1 on the earlier run. Background activity was unmeasured. A subsequent Pixel profile found 116.6 ms of garbage collection in a 134.7 ms frame. Delaying the start of the drive moved the major collection to the A’Beckett fence scrape. [Hitch investigation](hitch-investigation/README.md).
 
 [Build hashes, frame and temperature measurements, and forward/reverse wall checks](corrected-host.json)
 

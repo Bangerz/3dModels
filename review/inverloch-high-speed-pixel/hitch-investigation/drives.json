@@ -1,0 +1,327 @@
+[
+  {
+    "label": "release-warm-v54",
+    "rawSHA256": "5882ff461ceeb298d4501a6035bf8f09bc892ad4f35aeab1a42c077b3f17c669",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "p50p95p99Ms": [
+      15.95,
+      22.8,
+      24.2
+    ],
+    "sceneFps": 59.892,
+    "skinC": [
+      32.68,
+      34.85
+    ],
+    "batteryC": [
+      27.4,
+      28.4
+    ],
+    "thermalStatus": 0,
+    "over50ms": 1,
+    "worst": [
+      {
+        "intervalMs": 146.7,
+        "elapsedMs": 91995.5,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 883.92,
+        "z": -584.06
+      },
+      {
+        "intervalMs": 47.7,
+        "elapsedMs": 91833.6,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 884.44,
+        "z": -588.31
+      },
+      {
+        "intervalMs": 47.3,
+        "elapsedMs": 992.2,
+        "phase": "Cuttriss bend (cycle 1)",
+        "x": 881.35,
+        "z": -563.4
+      },
+      {
+        "intervalMs": 46.8,
+        "elapsedMs": 1603.2,
+        "phase": "Cuttriss bend (cycle 1)",
+        "x": 880.62,
+        "z": -543.09
+      },
+      {
+        "intervalMs": 42,
+        "elapsedMs": 3440.3,
+        "phase": "Cuttriss boosted bend (cycle 1)",
+        "x": 885.24,
+        "z": -594.73
+      }
+    ]
+  },
+  {
+    "label": "cuttriss-profile-A1",
+    "rawSHA256": "09ebf88ff8ddca00f2ef01f3616e075a1b0c670084a102e29da9a6d3569478f3",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "p50p95p99Ms": [
+      15.8,
+      22.8,
+      24.7
+    ],
+    "sceneFps": 59.586,
+    "skinC": [
+      28.51,
+      33.55
+    ],
+    "batteryC": [
+      27.2,
+      27.9
+    ],
+    "thermalStatus": 0,
+    "over50ms": 2,
+    "worst": [
+      {
+        "intervalMs": 604.9,
+        "elapsedMs": 81463.8,
+        "phase": "Cuttriss boosted bend (cycle 7)",
+        "x": 885.93,
+        "z": -517.21
+      },
+      {
+        "intervalMs": 134.7,
+        "elapsedMs": 92274.8,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 882.59,
+        "z": -573.16
+      },
+      {
+        "intervalMs": 43,
+        "elapsedMs": 65477.1,
+        "phase": "Cuttriss bend (cycle 6)",
+        "x": 886.58,
+        "z": -514.58
+      },
+      {
+        "intervalMs": 40.9,
+        "elapsedMs": 92124.6,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 883.12,
+        "z": -577.67
+      },
+      {
+        "intervalMs": 36.7,
+        "elapsedMs": 92622.3,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 881.77,
+        "z": -559.42
+      }
+    ]
+  },
+  {
+    "label": "cuttriss-alloc-A1",
+    "rawSHA256": "973ea8290fda49877378d12a154311f7f63dd0d53209c3a51a687f207dd96724",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "p50p95p99Ms": [
+      15.9,
+      22.8,
+      24.2
+    ],
+    "sceneFps": 59.909,
+    "skinC": [
+      33.42,
+      35.66
+    ],
+    "batteryC": [
+      27.9,
+      29.4
+    ],
+    "thermalStatus": 0,
+    "over50ms": 0,
+    "worst": [
+      {
+        "intervalMs": 41.1,
+        "elapsedMs": 3436.3,
+        "phase": "Cuttriss boosted bend (cycle 1)",
+        "x": 885.27,
+        "z": -594.98
+      },
+      {
+        "intervalMs": 40.1,
+        "elapsedMs": 59010.8,
+        "phase": "A'Beckett fence scrape (cycle 5)",
+        "x": -188.28,
+        "z": -357.0
+      },
+      {
+        "intervalMs": 35.1,
+        "elapsedMs": 6999.2,
+        "phase": "A'Beckett fence scrape (cycle 1)",
+        "x": -236.8,
+        "z": -361.48
+      },
+      {
+        "intervalMs": 35.1,
+        "elapsedMs": 11113.7,
+        "phase": "A'Beckett square impact (cycle 1)",
+        "x": -235.53,
+        "z": -359.92
+      },
+      {
+        "intervalMs": 33.4,
+        "elapsedMs": 89352,
+        "phase": "Cuttriss bend (cycle 8)",
+        "x": 880.73,
+        "z": -557.83
+      }
+    ]
+  },
+  {
+    "label": "cuttriss-road-B1",
+    "rawSHA256": "a68606cae029f14e3304190e4e1cb098ceee521740448a3ff18f14aabe487a85",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "503ec661121f54a21c55c56eb9900173f69518885d7bfec0633774dc58eb6fe4",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "p50p95p99Ms": [
+      16,
+      22.8,
+      24.2
+    ],
+    "sceneFps": 59.887,
+    "skinC": [
+      36.0,
+      37.72
+    ],
+    "batteryC": [
+      30.6,
+      31.8
+    ],
+    "thermalStatus": 0,
+    "over50ms": 1,
+    "worst": [
+      {
+        "intervalMs": 131,
+        "elapsedMs": 92274.8,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 882.58,
+        "z": -573.12
+      },
+      {
+        "intervalMs": 48.2,
+        "elapsedMs": 90468.7,
+        "phase": "Cuttriss bend (cycle 8)",
+        "x": 884.93,
+        "z": -521.28
+      },
+      {
+        "intervalMs": 44.7,
+        "elapsedMs": 92143.8,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 883.03,
+        "z": -576.93
+      },
+      {
+        "intervalMs": 37.9,
+        "elapsedMs": 3442.9,
+        "phase": "Cuttriss boosted bend (cycle 1)",
+        "x": 885.23,
+        "z": -594.6
+      },
+      {
+        "intervalMs": 37.7,
+        "elapsedMs": 134459.6,
+        "phase": "A'Beckett fence scrape (cycle 11)",
+        "x": -192.84,
+        "z": -357.19
+      }
+    ]
+  },
+  {
+    "label": "cuttriss-ring-B1",
+    "rawSHA256": "2c0f0af3d9a021d28f3f5a24e2f0ed952d679c5bc8b82ab9be9a2cea0dc41273",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "3c7c22e46cc757872d35fcebbefcc79a7bdd3779f522005c0157484757a76593",
+      "model": "024c83f27ea4fce4628cd0793b95aef312ed7e880f7a4a475c0857e21bda0402",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "p50p95p99Ms": [
+      16.65,
+      22.7,
+      23.9
+    ],
+    "sceneFps": 59.926,
+    "skinC": [
+      37.07,
+      39.45
+    ],
+    "batteryC": [
+      33.5,
+      33.9
+    ],
+    "thermalStatus": 1,
+    "over50ms": 2,
+    "worst": [
+      {
+        "intervalMs": 135.3,
+        "elapsedMs": 92746,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 880.97,
+        "z": -554.48
+      },
+      {
+        "intervalMs": 68.6,
+        "elapsedMs": 3460.2,
+        "phase": "Cuttriss boosted bend (cycle 1)",
+        "x": 885.16,
+        "z": -594.09
+      },
+      {
+        "intervalMs": 42.6,
+        "elapsedMs": 6627.7,
+        "phase": "A'Beckett fence scrape (cycle 1)",
+        "x": -247.73,
+        "z": -361.5
+      },
+      {
+        "intervalMs": 37.9,
+        "elapsedMs": 11091.8,
+        "phase": "A'Beckett square impact (cycle 1)",
+        "x": -236.22,
+        "z": -360.01
+      },
+      {
+        "intervalMs": 33,
+        "elapsedMs": 48888.6,
+        "phase": "A'Beckett square impact (cycle 4)",
+        "x": -236.35,
+        "z": -360.02
+      }
+    ]
+  }
+]

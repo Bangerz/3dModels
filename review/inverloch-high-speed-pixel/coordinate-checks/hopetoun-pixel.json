@@ -1,0 +1,32 @@
+{
+  "before": {
+    "device": "Pixel 7",
+    "hashes": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "d8c27db9cfd9ddc0fc551455ed525686a3ee5319420d406f4f5d34f03534010c",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "rawSHA256": "37f9258bd45758d89856e695b809e663f316ad986974344c636edc61dae5ea2b",
+    "traceSHA256": "f72c7363115980f23c72c8b4de49fb81b11b885babafcc5f96615478fb36f2bb",
+    "stepMm": 79.28271272786347,
+    "speedKmh": 56.110665110922106,
+    "pitchRateDegPerSec": 22.105897152331373,
+    "bodyDeviationMm": 84.31807126057755
+  },
+  "after": {
+    "device": "Pixel 7",
+    "hashes": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "91d93c3c32c3187887266c87c3dd55705a7c904b12b7f732aff374bc1d58057a",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "rawSHA256": "1ff366929b45521b43b8bd4fe2414d03050e227bb691bef787a44c7e10c25c19",
+    "traceSHA256": "f72c7363115980f23c72c8b4de49fb81b11b885babafcc5f96615478fb36f2bb",
+    "stepMm": 0.4598689671428957,
+    "speedKmh": 56.11095683944396,
+    "pitchRateDegPerSec": 17.066804720996736,
+    "bodyDeviationMm": 66.17317104782217
+  }
+}

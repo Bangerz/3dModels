@@ -1,0 +1,186 @@
+{
+  "Medium": {
+    "before": {
+      "elapsedMs": [
+        584.0505,
+        509.79290000000003,
+        505.9508999999998,
+        495.2765999999999
+      ],
+      "allocatedBytes": 1523709464,
+      "geometry": {
+        "roads": {
+          "position": {
+            "count": 1393083,
+            "sha256": "0d87a246ae2e87c8ef202bf846063d3ebab7796417ea80b145f14591308f90e3"
+          },
+          "normal": {
+            "count": 1393083,
+            "sha256": "6a3f1fe27980812cf8ee1a1aa01a8945506c3aa366f8448374c84804c31a7793"
+          },
+          "color": {
+            "count": 1393083,
+            "sha256": "23eb1d41390ab6a8e5481c7a3ad0efea54828605e0d387f875c43267ca029ca2"
+          },
+          "aAsphalt": {
+            "count": 464361,
+            "sha256": "1d0c55ab705de05e4f5be3e7b43ed29bb4a35e46389482dadacfe8aa19d0ab60"
+          }
+        },
+        "road-markings": {
+          "position": {
+            "count": 51210,
+            "sha256": "4079661b653832406f178ab2a09f331b9f631c2c18b15844ca2e22dd28ed4961"
+          },
+          "normal": {
+            "count": 51210,
+            "sha256": "426267f02b5af93df8e9fe1eef6a8df067a9470ca9c272f84e84dfa1a465806e"
+          },
+          "color": {
+            "count": 51210,
+            "sha256": "2eccdeb3ed47a77f092bf8382fc41a37adc9e2f0d7125cfe1381e377e6b1ad32"
+          }
+        }
+      },
+      "pavementEnd": 1388925,
+      "routePaths": "829da1e2d63902b06f5fd9dbd23afd007bb2e0ec802c7eb94162fa48a822c6f0"
+    },
+    "after": {
+      "elapsedMs": [
+        506.1226,
+        466.2947999999999,
+        473.42229999999995,
+        471.5939000000001
+      ],
+      "allocatedBytes": 1085380592,
+      "geometry": {
+        "roads": {
+          "position": {
+            "count": 1393083,
+            "sha256": "0d87a246ae2e87c8ef202bf846063d3ebab7796417ea80b145f14591308f90e3"
+          },
+          "normal": {
+            "count": 1393083,
+            "sha256": "6a3f1fe27980812cf8ee1a1aa01a8945506c3aa366f8448374c84804c31a7793"
+          },
+          "color": {
+            "count": 1393083,
+            "sha256": "23eb1d41390ab6a8e5481c7a3ad0efea54828605e0d387f875c43267ca029ca2"
+          },
+          "aAsphalt": {
+            "count": 464361,
+            "sha256": "1d0c55ab705de05e4f5be3e7b43ed29bb4a35e46389482dadacfe8aa19d0ab60"
+          }
+        },
+        "road-markings": {
+          "position": {
+            "count": 51210,
+            "sha256": "4079661b653832406f178ab2a09f331b9f631c2c18b15844ca2e22dd28ed4961"
+          },
+          "normal": {
+            "count": 51210,
+            "sha256": "426267f02b5af93df8e9fe1eef6a8df067a9470ca9c272f84e84dfa1a465806e"
+          },
+          "color": {
+            "count": 51210,
+            "sha256": "2eccdeb3ed47a77f092bf8382fc41a37adc9e2f0d7125cfe1381e377e6b1ad32"
+          }
+        }
+      },
+      "pavementEnd": 1388925,
+      "routePaths": "829da1e2d63902b06f5fd9dbd23afd007bb2e0ec802c7eb94162fa48a822c6f0"
+    }
+  },
+  "High": {
+    "before": {
+      "elapsedMs": [
+        672.2608,
+        499.48839999999996,
+        506.9998999999998,
+        566.0799999999999
+      ],
+      "allocatedBytes": 1516273424,
+      "geometry": {
+        "roads": {
+          "position": {
+            "count": 1441863,
+            "sha256": "9598761b7761ab9280afa14f98ba83db044c362562b2dc2f162202c8b2fecd0d"
+          },
+          "normal": {
+            "count": 1441863,
+            "sha256": "7df67b3649cb622ac59428d30a131c7aaff8d06037cc05c5edf7d718222ea2a6"
+          },
+          "color": {
+            "count": 1441863,
+            "sha256": "20d8dd3ff56ba4000aec4fe4bb54a853a2b334b2af41b1614ed7e3d15195ce84"
+          },
+          "aAsphalt": {
+            "count": 480621,
+            "sha256": "fc4fd12f2b3c7d520abf9d27e544efbcdb1cb85044b4930b52d802cb95f9e636"
+          }
+        },
+        "road-markings": {
+          "position": {
+            "count": 63945,
+            "sha256": "75c672b2818f89805f97011847c9cbf1467d2a97128c1c8bcdff95abc7a341dc"
+          },
+          "normal": {
+            "count": 63945,
+            "sha256": "69f1a7bd3e87060dae79d56c1649a297556fa80a6f9a573aa451bd55afdcb8d3"
+          },
+          "color": {
+            "count": 63945,
+            "sha256": "675d0fb45f95f95a8307b8f809324c89a645c41307d53c1bbae736457e08cfa7"
+          }
+        }
+      },
+      "pavementEnd": 1437705,
+      "routePaths": "b433b70101db70be662db927f56dbf17e4354652da55ef3832e1828265018e57"
+    },
+    "after": {
+      "elapsedMs": [
+        546.7804,
+        429.4108,
+        408.02199999999993,
+        401.4288999999999
+      ],
+      "allocatedBytes": 1086782968,
+      "geometry": {
+        "roads": {
+          "position": {
+            "count": 1441863,
+            "sha256": "9598761b7761ab9280afa14f98ba83db044c362562b2dc2f162202c8b2fecd0d"
+          },
+          "normal": {
+            "count": 1441863,
+            "sha256": "7df67b3649cb622ac59428d30a131c7aaff8d06037cc05c5edf7d718222ea2a6"
+          },
+          "color": {
+            "count": 1441863,
+            "sha256": "20d8dd3ff56ba4000aec4fe4bb54a853a2b334b2af41b1614ed7e3d15195ce84"
+          },
+          "aAsphalt": {
+            "count": 480621,
+            "sha256": "fc4fd12f2b3c7d520abf9d27e544efbcdb1cb85044b4930b52d802cb95f9e636"
+          }
+        },
+        "road-markings": {
+          "position": {
+            "count": 63945,
+            "sha256": "75c672b2818f89805f97011847c9cbf1467d2a97128c1c8bcdff95abc7a341dc"
+          },
+          "normal": {
+            "count": 63945,
+            "sha256": "69f1a7bd3e87060dae79d56c1649a297556fa80a6f9a573aa451bd55afdcb8d3"
+          },
+          "color": {
+            "count": 63945,
+            "sha256": "675d0fb45f95f95a8307b8f809324c89a645c41307d53c1bbae736457e08cfa7"
+          }
+        }
+      },
+      "pavementEnd": 1437705,
+      "routePaths": "b433b70101db70be662db927f56dbf17e4354652da55ef3832e1828265018e57"
+    }
+  }
+}

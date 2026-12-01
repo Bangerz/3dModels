@@ -1,0 +1,330 @@
+{
+  "run": "cuttriss-profile-A1",
+  "inputSHA256": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+  "build": {
+    "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+    "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+  },
+  "device": "Pixel 7",
+  "rawSHA256": "09ebf88ff8ddca00f2ef01f3616e075a1b0c670084a102e29da9a6d3569478f3",
+  "gpu": "ANGLE (ARM, Mali-G710, OpenGL ES 3.2)",
+  "status": "complete",
+  "passed": 70,
+  "sceneFrames": 10511,
+  "renderFPS": 59.586,
+  "skinStartEndC": [
+    28.51,
+    33.55
+  ],
+  "thermalStatus": 0,
+  "sceneP50P95P99Ms": [
+    15.8,
+    22.8,
+    24.7
+  ],
+  "framesOver50Ms": 2,
+  "methods": [
+    "native.drive",
+    "three.render",
+    "terrain.update",
+    "collision.canDrive",
+    "collision.depth",
+    "collision.slide",
+    "collision.obstacle",
+    "gpuUpload.texImage2D",
+    "gpuUpload.texSubImage2D",
+    "gpuUpload.texStorage2D",
+    "gpuUpload.generateMipmap",
+    "gpuUpload.bufferData",
+    "gpuUpload.bufferSubData"
+  ],
+  "boostPerLap": [
+    {
+      "cycle": 1,
+      "worstMs": 32.9,
+      "elapsedMs": 3436.7,
+      "localMs": 36.7
+    },
+    {
+      "cycle": 2,
+      "worstMs": 24.7,
+      "elapsedMs": 16027.3,
+      "localMs": 27.3
+    },
+    {
+      "cycle": 3,
+      "worstMs": 24.2,
+      "elapsedMs": 28611.6,
+      "localMs": 11.6
+    },
+    {
+      "cycle": 4,
+      "worstMs": 24.1,
+      "elapsedMs": 43093.2,
+      "localMs": 1893.2
+    },
+    {
+      "cycle": 5,
+      "worstMs": 24.7,
+      "elapsedMs": 54412,
+      "localMs": 612
+    },
+    {
+      "cycle": 6,
+      "worstMs": 24.7,
+      "elapsedMs": 66425.2,
+      "localMs": 25.2
+    },
+    {
+      "cycle": 7,
+      "worstMs": 604.9,
+      "elapsedMs": 81463.8,
+      "localMs": 2463.8
+    },
+    {
+      "cycle": 8,
+      "worstMs": 134.7,
+      "elapsedMs": 92274.8,
+      "localMs": 674.8
+    },
+    {
+      "cycle": 9,
+      "worstMs": 25.7,
+      "elapsedMs": 104221.2,
+      "localMs": 21.2
+    },
+    {
+      "cycle": 10,
+      "worstMs": 23.9,
+      "elapsedMs": 117698.7,
+      "localMs": 898.7
+    },
+    {
+      "cycle": 11,
+      "worstMs": 24.5,
+      "elapsedMs": 129425.4,
+      "localMs": 25.4
+    },
+    {
+      "cycle": 12,
+      "worstMs": 27.5,
+      "elapsedMs": 142016.5,
+      "localMs": 16.5
+    },
+    {
+      "cycle": 13,
+      "worstMs": 24.4,
+      "elapsedMs": 155261.1,
+      "localMs": 661.1
+    },
+    {
+      "cycle": 14,
+      "worstMs": 24.5,
+      "elapsedMs": 169371.5,
+      "localMs": 2171.5
+    }
+  ],
+  "profileStartEndMs": [
+    80869.83,
+    101415.12
+  ],
+  "profileStartBracketMs": [
+    80859.5,
+    80866.3
+  ],
+  "pageLongFrames": 2,
+  "pageLongTasks": 1,
+  "peaks": [
+    {
+      "endMs": 81463.8,
+      "intervalMs": 604.9,
+      "case": "Cuttriss boosted bend (cycle 7)",
+      "operations": [
+        [
+          "three.render",
+          81449.5,
+          14.3,
+          14.3
+        ]
+      ],
+      "longFrames": [
+        {
+          "start": 80866.1,
+          "duration": 600.5999999996275,
+          "renderStart": 92690.69999999925,
+          "styleStart": 92710.40000000037,
+          "blocking": 0,
+          "scripts": [
+            {
+              "start": 81449.1,
+              "duration": 14.800000000745058,
+              "execution": 81449.1,
+              "method": "",
+              "invoker": "FrameRequestCallback",
+              "kind": "user-callback",
+              "file": "inverloch-model-v54-f16f466a.js?v=54",
+              "char": 790012,
+              "layout": 0
+            }
+          ],
+          "overlapMs": 597.7
+        }
+      ],
+      "longTasks": [],
+      "cpuSampledMs": 20.38,
+      "cpuStacks": [
+        [
+          "townModelFrame < bsLoop < (root)",
+          3.81
+        ],
+        [
+          "p@inverloch-model-v54-f16f466a.js:4182:2271 < Nr@inverloch-model-v54-f16f466a.js:4233:38794 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect < M < M < M < M < N1.render",
+          2.58
+        ],
+        [
+          "get outputColorSpace@inverloch-model-v54-f16f466a.js:4233:57750 < p@inverloch-model-v54-f16f466a.js:4182:2271 < Nr@inverloch-model-v54-f16f466a.js:4233:38794 < yS < Z1.renderBufferDirect < Sf < ea < vf < Z1.render",
+          2.19
+        ],
+        [
+          "Nr@inverloch-model-v54-f16f466a.js:4233:38794 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect@inverloch-model-v54-f16f466a.js:4233:29237 < Sf < ea < vf < Z1.render < obj.<computed> < renderer.render",
+          2.18
+        ],
+        [
+          "runner < (root)",
+          1.57
+        ],
+        [
+          "uniformMatrix4fv < hx@inverloch-model-v54-f16f466a.js:4131:3683 < setValue@inverloch-model-v54-f16f466a.js:4131:9960 < yS < Z1.renderBufferDirect < M < M < M < N1.render",
+          1.12
+        ],
+        [
+          "y1@inverloch-model-v54-f16f466a.js:4182:13255 < h@inverloch-model-v54-f16f466a.js:4182:14479 < Z1.render@inverloch-model-v54-f16f466a.js:4233:32686 < obj.<computed> < renderer.render < (anonymous) < (root)",
+          1.1
+        ],
+        [
+          "s@inverloch-model-v54-f16f466a.js:4233:8898 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect@inverloch-model-v54-f16f466a.js:4233:29237 < Sf < ea < vf < Z1.render < obj.<computed> < renderer.render",
+          1.09
+        ],
+        [
+          "upload@inverloch-model-v54-f16f466a.js:4131:10098 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect@inverloch-model-v54-f16f466a.js:4233:29237 < Sf < ea < vf < Z1.render < obj.<computed> < renderer.render",
+          1.08
+        ],
+        [
+          "h@inverloch-model-v54-f16f466a.js:4085:2617 < o@inverloch-model-v54-f16f466a.js:4085:6214 < Ic@inverloch-model-v54-f16f466a.js:4233:34827 < Ic < Ic < Z1.render < obj.<computed> < renderer.render < (anonymous)",
+          1.08
+        ],
+        [
+          "p@inverloch-model-v54-f16f466a.js:4182:2271 < Nr@inverloch-model-v54-f16f466a.js:4233:38794 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect < Sf < ea < vf < Z1.render < obj.<computed>",
+          1.08
+        ],
+        [
+          "updateMatrixWorld@inverloch-model-v54-f16f466a.js:5:62681 < updateMatrixWorld@inverloch-model-v54-f16f466a.js:5:62681 < updateMatrixWorld@inverloch-model-v54-f16f466a.js:5:62681 < Z1.render < obj.<computed> < renderer.render < (anonymous) < (root)",
+          1.06
+        ]
+      ],
+      "sampleGaps": [
+        [
+          80869.83,
+          573.59
+        ]
+      ]
+    },
+    {
+      "endMs": 92274.8,
+      "intervalMs": 134.7,
+      "case": "Cuttriss boosted bend (cycle 8)",
+      "operations": [
+        [
+          "three.render",
+          92147.9,
+          126.9,
+          126.9
+        ]
+      ],
+      "longFrames": [
+        {
+          "start": 92144.8,
+          "duration": 131.09999999962747,
+          "renderStart": 103391.30000000075,
+          "styleStart": 103521.5,
+          "blocking": 81.2,
+          "scripts": [
+            {
+              "start": 92147.6,
+              "duration": 127.30000000074506,
+              "execution": 92147.6,
+              "method": "",
+              "invoker": "FrameRequestCallback",
+              "kind": "user-callback",
+              "file": "inverloch-model-v54-f16f466a.js?v=54",
+              "char": 790012,
+              "layout": 0
+            }
+          ],
+          "overlapMs": 130.0
+        }
+      ],
+      "longTasks": [
+        [
+          92144.8,
+          131,
+          "self"
+        ]
+      ],
+      "cpuSampledMs": 134.7,
+      "cpuStacks": [
+        [
+          "(garbage collector) < (root)",
+          116.57
+        ],
+        [
+          "(program) < (root)",
+          3.7
+        ],
+        [
+          "bsMix < bsLoop < (root)",
+          1.21
+        ],
+        [
+          "p@inverloch-model-v54-f16f466a.js:4182:2271 < Nr@inverloch-model-v54-f16f466a.js:4233:38794 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect < M < M < M < N1.render < Z1.render",
+          1.13
+        ],
+        [
+          "setTargetAtTime < to < set < tick < obj.<computed> < fly.drive < bsFlyTick < bsLoop < (root)",
+          1.13
+        ],
+        [
+          "updateMatrixWorld@inverloch-model-v54-f16f466a.js:5:62681 < updateMatrixWorld@inverloch-model-v54-f16f466a.js:5:62681 < updateMatrixWorld@inverloch-model-v54-f16f466a.js:5:62681 < Z1.render < obj.<computed> < renderer.render < (anonymous) < (root)",
+          1.12
+        ],
+        [
+          "intersectsObject@inverloch-model-v54-f16f466a.js:5:143756 < M@inverloch-model-v54-f16f466a.js:4209:5985 < M@inverloch-model-v54-f16f466a.js:4209:5985 < M < N1.render < Z1.render < obj.<computed> < renderer.render < (anonymous)",
+          1.12
+        ],
+        [
+          "applyMatrix4@inverloch-model-v54-f16f466a.js:5:96596 < intersectsObject@inverloch-model-v54-f16f466a.js:5:143756 < Ic@inverloch-model-v54-f16f466a.js:4233:34827 < Ic < Ic < Z1.render < obj.<computed> < renderer.render < (anonymous)",
+          1.12
+        ],
+        [
+          "p@inverloch-model-v54-f16f466a.js:4182:2271 < Nr@inverloch-model-v54-f16f466a.js:4233:38794 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect < Sf < ea < vf < Z1.render < obj.<computed>",
+          1.11
+        ],
+        [
+          "Nr@inverloch-model-v54-f16f466a.js:4233:38794 < yS@inverloch-model-v54-f16f466a.js:4233:41932 < Z1.renderBufferDirect@inverloch-model-v54-f16f466a.js:4233:29237 < Sf < ea < vf < Z1.render < obj.<computed> < renderer.render",
+          1.11
+        ],
+        [
+          "M@inverloch-model-v54-f16f466a.js:4209:5985 < M@inverloch-model-v54-f16f466a.js:4209:5985 < M@inverloch-model-v54-f16f466a.js:4209:5985 < N1.render < Z1.render < obj.<computed> < renderer.render < (anonymous) < (root)",
+          1.1
+        ],
+        [
+          "Ls@inverloch-model-v54-f16f466a.js:4131:1931 < Lx@inverloch-model-v54-f16f466a.js:4131:7047 < upload@inverloch-model-v54-f16f466a.js:4131:10098 < yS < Z1.renderBufferDirect < Sf < ea < vf < Z1.render",
+          1.1
+        ]
+      ],
+      "sampleGaps": []
+    }
+  ]
+}

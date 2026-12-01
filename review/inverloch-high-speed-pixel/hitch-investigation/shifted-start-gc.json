@@ -1,0 +1,146 @@
+{
+  "sourceSha256": "500607c8035834ec6f6d6cfc5bdffebff0a2b04b0b509e81f602c937f3383143",
+  "firstDriveDelayAddedS": 9,
+  "scheduledCases": 70,
+  "passed": 69,
+  "failed": [
+    "A'Beckett fence scrape (cycle 7)"
+  ],
+  "traceCategories": [
+    "v8.gc",
+    "disabled-by-default-v8.gc",
+    "disabled-by-default-v8.gc_stats"
+  ],
+  "thresholdWindow": "Largest interval beginning 98\u2013108 seconds after timestamp on version request",
+  "alignedRuns": [
+    {
+      "run": "warm-A",
+      "startOfIntervalSinceVersionRequestS": 102.728,
+      "elapsedS": 94.307,
+      "intervalMs": 162.6,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    },
+    {
+      "run": "warm-B",
+      "startOfIntervalSinceVersionRequestS": 102.568,
+      "elapsedS": 93.922,
+      "intervalMs": 136.2,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    },
+    {
+      "run": "release-warm-v54",
+      "startOfIntervalSinceVersionRequestS": 102.66,
+      "elapsedS": 91.849,
+      "intervalMs": 146.7,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    },
+    {
+      "run": "cuttriss-profile-A1",
+      "startOfIntervalSinceVersionRequestS": 102.892,
+      "elapsedS": 92.14,
+      "intervalMs": 134.7,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    },
+    {
+      "run": "cuttriss-age-trace-A2",
+      "startOfIntervalSinceVersionRequestS": 102.728,
+      "elapsedS": 83.632,
+      "intervalMs": 1740.7,
+      "phaseAtStart": "A'Beckett fence scrape (cycle 7)"
+    },
+    {
+      "run": "cuttriss-road-B1",
+      "startOfIntervalSinceVersionRequestS": 102.731,
+      "elapsedS": 92.144,
+      "intervalMs": 131,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    },
+    {
+      "run": "cuttriss-ring-B1",
+      "startOfIntervalSinceVersionRequestS": 102.766,
+      "elapsedS": 92.611,
+      "intervalMs": 135.3,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    }
+  ],
+  "oldSpaceCollection": {
+    "reduce_memory": true,
+    "pause": 1722.68,
+    "reason": "finalize incremental marking via stack guard",
+    "collector_reason": "GC in old space requested",
+    "start_object_size": 648460944,
+    "end_object_size": 114150024
+  },
+  "selectedNestedEvents": [
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "elapsedMs": 83644.707,
+      "durationMs": 1722.564
+    },
+    {
+      "name": "V8.GC_OBJECT_DUMP_STATISTICS",
+      "elapsedMs": 83646.878,
+      "durationMs": 1594.795
+    },
+    {
+      "name": "V8.GC_MC_FINISH",
+      "elapsedMs": 85253.814,
+      "durationMs": 98.036
+    },
+    {
+      "name": "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+      "elapsedMs": 85352.528,
+      "durationMs": 14.734
+    }
+  ],
+  "unreachableObjectsByBytes": {
+    "FIXED_DOUBLE_ARRAY_TYPE": {
+      "overall": 200575424,
+      "count": 561
+    },
+    "ARRAY_ELEMENTS_TYPE": {
+      "overall": 197458200,
+      "count": 212751
+    },
+    "ORDERED_HASH_SET_TYPE": {
+      "overall": 32354800,
+      "count": 538212
+    },
+    "JS_TYPED_ARRAY_TYPE": {
+      "overall": 25745820,
+      "count": 429097
+    },
+    "JS_ARRAY_BUFFER_TYPE": {
+      "overall": 22313044,
+      "count": 429097
+    },
+    "OBJECT_ELEMENTS_TYPE": {
+      "overall": 13728988,
+      "count": 428936
+    },
+    "FIXED_ARRAY_TYPE": {
+      "overall": 9484704,
+      "count": 84866
+    },
+    "HEAP_NUMBER_TYPE": {
+      "overall": 8889048,
+      "count": 740754
+    },
+    "JS_OBJECT_TYPE": {
+      "overall": 5231604,
+      "count": 162268
+    },
+    "OBJECT_PROPERTY_DICTIONARY_TYPE": {
+      "overall": 4471872,
+      "count": 1542
+    },
+    "JS_ARRAY_TYPE": {
+      "overall": 3450224,
+      "count": 215639
+    },
+    "MAGLEV": {
+      "overall": 2441504,
+      "count": 591
+    }
+  }
+}

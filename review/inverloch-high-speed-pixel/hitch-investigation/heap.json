@@ -1,0 +1,334 @@
+{
+  "profiledWindowHeapUsedBytes": [
+    632718616,
+    122944024
+  ],
+  "sampledDriveHeap": [
+    {
+      "label": "settled",
+      "now": 10589.900000000373,
+      "origin": 1796099823230.7,
+      "usedSize": 601817712,
+      "totalSize": 642805760,
+      "embedderHeapUsedSize": 17355344,
+      "backingStorageSize": 139808812
+    },
+    {
+      "label": "drive",
+      "now": 10939.400000000373,
+      "origin": 1796099823230.7,
+      "usedSize": 113498896,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 13580336,
+      "backingStorageSize": 136588367
+    },
+    {
+      "label": "drive",
+      "now": 16413.599999999627,
+      "origin": 1796099823230.7,
+      "usedSize": 112745756,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 16546064,
+      "backingStorageSize": 136597485
+    },
+    {
+      "label": "drive",
+      "now": 21541.199999999255,
+      "origin": 1796099823230.7,
+      "usedSize": 117225220,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 21451864,
+      "backingStorageSize": 136653721
+    },
+    {
+      "label": "drive",
+      "now": 26848.900000000373,
+      "origin": 1796099823230.7,
+      "usedSize": 119826812,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 24079432,
+      "backingStorageSize": 136654607
+    },
+    {
+      "label": "drive",
+      "now": 32124.800000000745,
+      "origin": 1796099823230.7,
+      "usedSize": 121422212,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 31179112,
+      "backingStorageSize": 136655420
+    },
+    {
+      "label": "drive",
+      "now": 37417.09999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 124313212,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 33987360,
+      "backingStorageSize": 136656140
+    },
+    {
+      "label": "drive",
+      "now": 42522,
+      "origin": 1796099823230.7,
+      "usedSize": 127357532,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 39683904,
+      "backingStorageSize": 136656140
+    },
+    {
+      "label": "drive",
+      "now": 47838.09999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 130019624,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 43533904,
+      "backingStorageSize": 136657580
+    },
+    {
+      "label": "drive",
+      "now": 53176.09999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 128646220,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 46911840,
+      "backingStorageSize": 136657580
+    },
+    {
+      "label": "drive",
+      "now": 58293.59999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 132188164,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 52455960,
+      "backingStorageSize": 136658300
+    },
+    {
+      "label": "drive",
+      "now": 62800.40000000037,
+      "origin": 1796099823230.7,
+      "usedSize": 135327900,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 55271384,
+      "backingStorageSize": 136659020
+    },
+    {
+      "label": "drive",
+      "now": 67919.69999999925,
+      "origin": 1796099823230.7,
+      "usedSize": 140707188,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 60731328,
+      "backingStorageSize": 136659932
+    },
+    {
+      "label": "drive",
+      "now": 73078,
+      "origin": 1796099823230.7,
+      "usedSize": 142976644,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 64578240,
+      "backingStorageSize": 136660472
+    },
+    {
+      "label": "drive",
+      "now": 78490.09999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 142577712,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 67690424,
+      "backingStorageSize": 136660472
+    },
+    {
+      "label": "drive",
+      "now": 83656.5,
+      "origin": 1796099823230.7,
+      "usedSize": 147260344,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 73784784,
+      "backingStorageSize": 136661192
+    },
+    {
+      "label": "drive",
+      "now": 88959.80000000075,
+      "origin": 1796099823230.7,
+      "usedSize": 143213148,
+      "totalSize": 214867968,
+      "embedderHeapUsedSize": 76144120,
+      "backingStorageSize": 136661912
+    },
+    {
+      "label": "drive",
+      "now": 94261.80000000075,
+      "origin": 1796099823230.7,
+      "usedSize": 114947164,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 14842312,
+      "backingStorageSize": 136661619
+    },
+    {
+      "label": "drive",
+      "now": 99360.90000000037,
+      "origin": 1796099823230.7,
+      "usedSize": 117201104,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 17713568,
+      "backingStorageSize": 136662568
+    },
+    {
+      "label": "drive",
+      "now": 104679.30000000075,
+      "origin": 1796099823230.7,
+      "usedSize": 122488236,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 21773224,
+      "backingStorageSize": 136663313
+    },
+    {
+      "label": "drive",
+      "now": 109984.90000000037,
+      "origin": 1796099823230.7,
+      "usedSize": 125241956,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 26850632,
+      "backingStorageSize": 136664945
+    },
+    {
+      "label": "drive",
+      "now": 115264,
+      "origin": 1796099823230.7,
+      "usedSize": 129861220,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 29535136,
+      "backingStorageSize": 136664753
+    },
+    {
+      "label": "drive",
+      "now": 120369.90000000037,
+      "origin": 1796099823230.7,
+      "usedSize": 131214072,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 36100848,
+      "backingStorageSize": 136665473
+    },
+    {
+      "label": "drive",
+      "now": 125848.30000000075,
+      "origin": 1796099823230.7,
+      "usedSize": 131158204,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 38783120,
+      "backingStorageSize": 136666193
+    },
+    {
+      "label": "drive",
+      "now": 130962.69999999925,
+      "origin": 1796099823230.7,
+      "usedSize": 134329684,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 44773208,
+      "backingStorageSize": 136667105
+    },
+    {
+      "label": "drive",
+      "now": 136114.59999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 134548192,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 48444992,
+      "backingStorageSize": 136667633
+    },
+    {
+      "label": "drive",
+      "now": 141580.19999999925,
+      "origin": 1796099823230.7,
+      "usedSize": 137184288,
+      "totalSize": 192847872,
+      "embedderHeapUsedSize": 51948528,
+      "backingStorageSize": 136667633
+    },
+    {
+      "label": "drive",
+      "now": 146696.59999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 123577572,
+      "totalSize": 181051392,
+      "embedderHeapUsedSize": 15193608,
+      "backingStorageSize": 136667465
+    },
+    {
+      "label": "drive",
+      "now": 152038.19999999925,
+      "origin": 1796099823230.7,
+      "usedSize": 119530220,
+      "totalSize": 181051392,
+      "embedderHeapUsedSize": 17737392,
+      "backingStorageSize": 136668315
+    },
+    {
+      "label": "drive",
+      "now": 157345.19999999925,
+      "origin": 1796099823230.7,
+      "usedSize": 123145828,
+      "totalSize": 181051392,
+      "embedderHeapUsedSize": 24543688,
+      "backingStorageSize": 136669793
+    },
+    {
+      "label": "drive",
+      "now": 162460.09999999963,
+      "origin": 1796099823230.7,
+      "usedSize": 124849348,
+      "totalSize": 181051392,
+      "embedderHeapUsedSize": 27707848,
+      "backingStorageSize": 136670525
+    },
+    {
+      "label": "drive",
+      "now": 167744.30000000075,
+      "origin": 1796099823230.7,
+      "usedSize": 126457648,
+      "totalSize": 181051392,
+      "embedderHeapUsedSize": 31638544,
+      "backingStorageSize": 136670525
+    },
+    {
+      "label": "drive",
+      "now": 173037.69999999925,
+      "origin": 1796099823230.7,
+      "usedSize": 130136988,
+      "totalSize": 181051392,
+      "embedderHeapUsedSize": 36625064,
+      "backingStorageSize": 136671965
+    },
+    {
+      "label": "drive",
+      "now": 178421,
+      "origin": 1796099823230.7,
+      "usedSize": 132396952,
+      "totalSize": 181051392,
+      "embedderHeapUsedSize": 39628072,
+      "backingStorageSize": 136671965
+    },
+    {
+      "label": "drive",
+      "now": 183587.69999999925,
+      "origin": 1796099823230.7,
+      "usedSize": 135424348,
+      "totalSize": 181313536,
+      "embedderHeapUsedSize": 46086584,
+      "backingStorageSize": 136672688
+    },
+    {
+      "label": "end",
+      "now": 188113.30000000075,
+      "origin": 1796099823230.7,
+      "usedSize": 141044660,
+      "totalSize": 181575680,
+      "embedderHeapUsedSize": 48860608,
+      "backingStorageSize": 136731577
+    }
+  ],
+  "startupAllocationEstimateMiB": 2483.4,
+  "allAllocationEstimateMiB": 8655.7
+}

@@ -1,0 +1,100 @@
+{
+  "before": {
+    "hashes": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "durationMs": 4250,
+    "distanceM": 162.07621702630814,
+    "errors": [],
+    "frames": 265,
+    "drawCalls": {
+      "native-shadow": 11725,
+      "native": 45810
+    },
+    "lightStates": {
+      "native-shadow:0/1/1/1/0/0/0/0/0/0": 11725,
+      "native:0/1/1/1/0/0/0/0/0/0": 45810
+    },
+    "getParametersByPass": {
+      "native-shadow": 5831,
+      "native": 22203
+    },
+    "materialCacheMisses": {
+      "native": 177
+    },
+    "boostRingLookups": 16838,
+    "getParametersPerFrameByPass": {
+      "native-shadow": 22.0038,
+      "native": 83.7849
+    }
+  },
+  "after": {
+    "hashes": {
+      "host": "3c7c22e46cc757872d35fcebbefcc79a7bdd3779f522005c0157484757a76593",
+      "model": "024c83f27ea4fce4628cd0793b95aef312ed7e880f7a4a475c0857e21bda0402",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "durationMs": 4250,
+    "distanceM": 162.29130665045778,
+    "errors": [],
+    "frames": 264,
+    "drawCalls": {
+      "native-shadow": 11694,
+      "native": 37215
+    },
+    "lightStates": {
+      "native-shadow:0/1/1/1/0/0/0/0/0/0": 11694,
+      "native:0/1/1/1/0/0/0/0/0/0": 37215
+    },
+    "getParametersByPass": {
+      "native-shadow": 5810,
+      "native": 5388
+    },
+    "materialCacheMisses": {
+      "native": 122
+    },
+    "boostRingLookups": 49,
+    "getParametersPerFrameByPass": {
+      "native-shadow": 22.0076,
+      "native": 20.4091
+    }
+  },
+  "imagePairs": {
+    "front": {
+      "size": [
+        1280,
+        720
+      ],
+      "changedPixels": 0,
+      "nonBackgroundPixels": 15204
+    },
+    "back": {
+      "size": [
+        1280,
+        720
+      ],
+      "changedPixels": 0,
+      "nonBackgroundPixels": 15029
+    },
+    "front-grazing": {
+      "size": [
+        1280,
+        720
+      ],
+      "changedPixels": 0,
+      "nonBackgroundPixels": 5621
+    },
+    "back-grazing": {
+      "size": [
+        1280,
+        720
+      ],
+      "changedPixels": 0,
+      "nonBackgroundPixels": 5434
+    }
+  }
+}
