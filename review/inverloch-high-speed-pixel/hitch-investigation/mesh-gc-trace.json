@@ -1,0 +1,60 @@
+{
+  "rawTraceSha256": "7069b205e3643ec0d6e3cff3b8050d0a862c2b29caa2dc6441108b7b92820577",
+  "originalInputs": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+  "cases": 70,
+  "eventCount": 9596,
+  "sampledFromDriveSeconds": [
+    70,
+    122
+  ],
+  "categories": [
+    "v8.gc",
+    "disabled-by-default-v8.gc"
+  ],
+  "largestMajorCollections": [
+    {
+      "elapsedMs": 83677.78,
+      "durationMs": 34.26,
+      "event": "V8.GC_MARK_COMPACTOR",
+      "frameEndMs": 83714.6,
+      "frameIntervalMs": 58
+    },
+    {
+      "elapsedMs": 73820.49,
+      "durationMs": 6.57,
+      "event": "V8.GC_MARK_COMPACTOR",
+      "frameEndMs": 73848.9,
+      "frameIntervalMs": 29.1
+    },
+    {
+      "elapsedMs": 107505.59,
+      "durationMs": 2.27,
+      "event": "V8.GC_MARK_COMPACTOR",
+      "frameEndMs": 107519.5,
+      "frameIntervalMs": 18.9
+    },
+    {
+      "elapsedMs": 111627.7,
+      "durationMs": 2.02,
+      "event": "V8.GC_MARK_COMPACTOR",
+      "frameEndMs": 111640.6,
+      "frameIntervalMs": 18.6
+    },
+    {
+      "elapsedMs": 94954.56,
+      "durationMs": 1.93,
+      "event": "V8.GC_MARK_COMPACTOR",
+      "frameEndMs": 94963.9,
+      "frameIntervalMs": 16.6
+    }
+  ],
+  "largestCollection": {
+    "reduce_memory": false,
+    "pause": 34.341,
+    "reason": "finalize incremental marking via stack guard",
+    "collector_reason": "GC in old space requested",
+    "start_object_size": 209309548,
+    "end_object_size": 114189844
+  },
+  "statsEvents": 0
+}

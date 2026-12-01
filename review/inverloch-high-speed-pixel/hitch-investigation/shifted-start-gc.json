@@ -82,6 +82,13 @@
       "elapsedS": 95.21,
       "intervalMs": 30,
       "phaseAtStart": "A'Beckett fence scrape (cycle 8)"
+    },
+    {
+      "run": "cuttriss-builder-GC2",
+      "startOfIntervalSinceVersionRequestS": 105.46,
+      "elapsedS": 94.797,
+      "intervalMs": 27.9,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
     }
   ],
   "oldSpaceCollection": {

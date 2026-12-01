@@ -1,0 +1,472 @@
+{
+  "rawSha256": "cac6a7747790224609eb7d43c87a6b799f666a04b91dead52f10a897e189795a",
+  "build": {
+    "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+    "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+  },
+  "inputs": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+  "nativeRenders": 10437,
+  "cases": [
+    {
+      "name": "Cuttriss bend (cycle 1)",
+      "distance": 111.36957956563263,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 1)",
+      "distance": 127.78000623391029,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 1)",
+      "distance": 63.422227705681074,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 1)",
+      "distance": 63.56221488967739,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 1)",
+      "distance": 24.604999998199997,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 2)",
+      "distance": 111.32524054437546,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 2)",
+      "distance": 127.28568440193537,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 2)",
+      "distance": 63.17955492605234,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 2)",
+      "distance": 63.71357449094613,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 2)",
+      "distance": 24.604999997887504,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 3)",
+      "distance": 111.34525265999012,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 3)",
+      "distance": 127.18513159382871,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 3)",
+      "distance": 63.10048340655455,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 3)",
+      "distance": 63.91732073880552,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 3)",
+      "distance": 24.604999998848,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 4)",
+      "distance": 111.36461381906537,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 4)",
+      "distance": 127.64237249072987,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 4)",
+      "distance": 63.22225895064241,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 4)",
+      "distance": 63.841748368538596,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 4)",
+      "distance": 24.604999999711996,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 5)",
+      "distance": 111.31146172481989,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 5)",
+      "distance": 127.6643284145336,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 5)",
+      "distance": 63.08806070500901,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 5)",
+      "distance": 63.88650407613481,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 5)",
+      "distance": 24.604999999519507,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 6)",
+      "distance": 111.31825960534661,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 6)",
+      "distance": 127.69899617049471,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 6)",
+      "distance": 63.08045771895133,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 6)",
+      "distance": 63.88026782272966,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 6)",
+      "distance": 24.604999999607987,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 7)",
+      "distance": 111.30538077791634,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 7)",
+      "distance": 127.15843973715033,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 7)",
+      "distance": 61.92290325631353,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 7)",
+      "distance": 64.14887742488726,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 7)",
+      "distance": 24.604999998941985,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 8)",
+      "distance": 108.57716028940189,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 8)",
+      "distance": 127.2270399397383,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 8)",
+      "distance": 63.07142544660203,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 8)",
+      "distance": 63.951123390063465,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 8)",
+      "distance": 24.6049999994555,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 9)",
+      "distance": 111.1507964983655,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 9)",
+      "distance": 127.69009798161964,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 9)",
+      "distance": 62.84233277545993,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 9)",
+      "distance": 63.79043648405574,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 9)",
+      "distance": 24.604999999549978,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 10)",
+      "distance": 111.58270817338072,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 10)",
+      "distance": 127.48160857494388,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 10)",
+      "distance": 62.84852353402435,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 10)",
+      "distance": 64.02802087966273,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 10)",
+      "distance": 24.604999999315492,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 11)",
+      "distance": 111.09178424334532,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 11)",
+      "distance": 127.83050356794993,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 11)",
+      "distance": 63.00086825495102,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 11)",
+      "distance": 63.75959626080016,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 11)",
+      "distance": 24.604999999239507,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 12)",
+      "distance": 111.27217108031788,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 12)",
+      "distance": 127.770225378589,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 12)",
+      "distance": 61.92264574535819,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 12)",
+      "distance": 64.13957867349436,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 12)",
+      "distance": 24.60499999915948,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 13)",
+      "distance": 111.36433937474159,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 13)",
+      "distance": 127.06228813650642,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 13)",
+      "distance": 63.36852229847063,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 13)",
+      "distance": 63.724806055085594,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 13)",
+      "distance": 24.60499999927799,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss bend (cycle 14)",
+      "distance": 111.27255189524324,
+      "applied": 6,
+      "expect": 6
+    },
+    {
+      "name": "Cuttriss boosted bend (cycle 14)",
+      "distance": 127.66078295914023,
+      "applied": 8,
+      "expect": 8
+    },
+    {
+      "name": "A'Beckett fence scrape (cycle 14)",
+      "distance": 61.92274085526652,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "Cuttriss passing traffic (cycle 14)",
+      "distance": 63.598610302916896,
+      "applied": 2,
+      "expect": 2
+    },
+    {
+      "name": "A'Beckett square impact (cycle 14)",
+      "distance": 24.604999998987495,
+      "applied": 2,
+      "expect": 2
+    }
+  ],
+  "worst": [
+    {
+      "intervalMs": 200.9,
+      "elapsedS": 91.198,
+      "startSinceVersionRequestS": 102.945
+    },
+    {
+      "intervalMs": 45.6,
+      "elapsedS": 91.418,
+      "startSinceVersionRequestS": 103.32
+    },
+    {
+      "intervalMs": 41.2,
+      "elapsedS": 120.403,
+      "startSinceVersionRequestS": 132.31
+    },
+    {
+      "intervalMs": 40.7,
+      "elapsedS": 3.438,
+      "startSinceVersionRequestS": 15.344
+    },
+    {
+      "intervalMs": 36.5,
+      "elapsedS": 74.118,
+      "startSinceVersionRequestS": 86.029
+    }
+  ],
+  "temperatureEndpoints": [
+    {
+      "systemStatus": 1,
+      "batteryC": 37.3,
+      "skinC": 41.661003
+    },
+    {
+      "systemStatus": 1,
+      "batteryC": 37.6,
+      "skinC": 41.859303
+    }
+  ]
+}

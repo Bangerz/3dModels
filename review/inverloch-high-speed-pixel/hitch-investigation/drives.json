@@ -831,5 +831,102 @@
         "z": -361.48
       }
     ]
+  },
+  {
+    "label": "cuttriss-builder-GC2",
+    "rawSHA256": "b285137a5b1cb1dda4f4de32956441626c477751b7597e94e86047d817158331",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "eee850dd21be100238579dc340324e3ef466d2458e481ae091708174da38f42b",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 27.4,
+      "peakKmh": 166.32,
+      "travelledM": 129.08
+    },
+    "p50p95p99Ms": [
+      16.8,
+      23,
+      27.1
+    ],
+    "sceneFps": 59.099,
+    "medianDrawCalls": 206,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.52,
+        "p95Ms": 22.9,
+        "p99Ms": 26.66,
+        "maxMs": 58
+      },
+      "last40s": {
+        "rendersPerSecond": 58.3,
+        "p95Ms": 23.3,
+        "p99Ms": 27.67,
+        "maxMs": 31.6
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        17.8,
+        534,
+        985
+      ],
+      [
+        134156,
+        411,
+        758
+      ]
+    ],
+    "skinC": [
+      41.56,
+      41.66
+    ],
+    "batteryC": [
+      37,
+      37.3
+    ],
+    "thermalStatus": 1,
+    "over50ms": 1,
+    "worst": [
+      {
+        "intervalMs": 58,
+        "elapsedMs": 83714.6,
+        "phase": "A'Beckett fence scrape (cycle 7)",
+        "x": -203.1,
+        "z": -358.14
+      },
+      {
+        "intervalMs": 45.7,
+        "elapsedMs": 3439.3,
+        "phase": "Cuttriss boosted bend (cycle 1)",
+        "x": 885.25,
+        "z": -594.79
+      },
+      {
+        "intervalMs": 42.8,
+        "elapsedMs": 83656.6,
+        "phase": "A'Beckett fence scrape (cycle 7)",
+        "x": -204.87,
+        "z": -358.35
+      },
+      {
+        "intervalMs": 40.9,
+        "elapsedMs": 82579.7,
+        "phase": "A'Beckett fence scrape (cycle 7)",
+        "x": -237.16,
+        "z": -361.48
+      },
+      {
+        "intervalMs": 36.9,
+        "elapsedMs": 7014,
+        "phase": "A'Beckett fence scrape (cycle 1)",
+        "x": -236.36,
+        "z": -361.48
+      }
+    ]
   }
 ]
