@@ -1,0 +1,342 @@
+{
+  "inputSHA256": "e76a7f1c9e472910303821140391febd9a3390ea1492bfadbce1a5a62f540814",
+  "device": "Pixel 7",
+  "runs": [
+    {
+      "run": "controls-matrix-baseline-30-0",
+      "rawSha256": "43bab9098d2d7d0f232e4f492a133945d3e2a1d49d60fe9b8db8061246d9c74d",
+      "buildHashes": {
+        "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+        "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        33.4,
+        35.6,
+        42.272
+      ],
+      "renderFps": 30,
+      "temperatureSkinC": [
+        26.671902,
+        27.305302
+      ],
+      "temperatureBatteryC": [
+        25,
+        25
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 36,
+      "injectedStallMs": 0,
+      "passingSpeed250ms": 0.16323332487964104,
+      "squareSpeed250ms": -3.7072795376982492,
+      "peakKmh": [
+        119.99,
+        166.25
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 62.59999999962747
+    },
+    {
+      "run": "controls-matrix-candidate-30-0",
+      "rawSha256": "c210d51798bc7ad8db8707061a43aa36157ff405e29dce469accb74024ea8f8e",
+      "buildHashes": {
+        "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+        "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        33.3,
+        35.85,
+        45.2
+      ],
+      "renderFps": 29.921,
+      "temperatureSkinC": [
+        27.909801,
+        28.166801
+      ],
+      "temperatureBatteryC": [
+        25,
+        25
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 36,
+      "injectedStallMs": 0,
+      "passingSpeed250ms": 31.929672103487235,
+      "squareSpeed250ms": 0,
+      "peakKmh": [
+        119.99,
+        166.24
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 55.80000000074506
+    },
+    {
+      "run": "controls-matrix-candidate-60-90",
+      "rawSha256": "e6b0e10a431de069f74020b49a4246dfba3fcc6290c816c63d16d7d27ef3796e",
+      "buildHashes": {
+        "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+        "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        15.95,
+        22.8,
+        24.712
+      ],
+      "renderFps": 59.444,
+      "temperatureSkinC": [
+        28.541302,
+        28.994701
+      ],
+      "temperatureBatteryC": [
+        25.1,
+        25.1
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 101.79999999888241,
+      "injectedStallMs": 90,
+      "passingSpeed250ms": 31.929602653176882,
+      "squareSpeed250ms": 0,
+      "peakKmh": [
+        119.99,
+        166.2
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 101.79999999888241
+    },
+    {
+      "run": "controls-matrix-baseline-60-90",
+      "rawSha256": "fe0ec84e59209542c385d5b84dcb3f490e5d42cfc90055f91cc12a8e3ac7d0e8",
+      "buildHashes": {
+        "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+        "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        16.75,
+        22.9,
+        25
+      ],
+      "renderFps": 59.444,
+      "temperatureSkinC": [
+        29.435703,
+        29.763102
+      ],
+      "temperatureBatteryC": [
+        25.1,
+        25.1
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 101.69999999925494,
+      "injectedStallMs": 90,
+      "passingSpeed250ms": 0.16223633762299455,
+      "squareSpeed250ms": -3.7519999999925657,
+      "peakKmh": [
+        119.99,
+        166.24
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 101.69999999925494
+    },
+    {
+      "run": "controls-matrix-baseline-30-90",
+      "rawSha256": "8d20bdcd5e5468085ae33283f8941d1d353fd4d2c3578078526cdcfda27c48ee",
+      "buildHashes": {
+        "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+        "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        33.35,
+        35.9,
+        45.851
+      ],
+      "renderFps": 29.762,
+      "temperatureSkinC": [
+        29.591602,
+        29.7673
+      ],
+      "temperatureBatteryC": [
+        25.4,
+        25.4
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 123.5,
+      "injectedStallMs": 90,
+      "passingSpeed250ms": 0.16123942524171536,
+      "squareSpeed250ms": -3.7420000000111697,
+      "peakKmh": [
+        119.99,
+        166.24
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 123.5
+    },
+    {
+      "run": "controls-matrix-candidate-30-90",
+      "rawSha256": "601c951f9e30b619eb6c04ddb3d7027f1ab0dad98497a7356d63506e9cdca26b",
+      "buildHashes": {
+        "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+        "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        33.3,
+        36.16,
+        45.452
+      ],
+      "renderFps": 29.841,
+      "temperatureSkinC": [
+        30.070402,
+        30.152903
+      ],
+      "temperatureBatteryC": [
+        25.4,
+        25.4
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 125.79999999888241,
+      "injectedStallMs": 90,
+      "passingSpeed250ms": 31.929692160147045,
+      "squareSpeed250ms": 0,
+      "peakKmh": [
+        119.99,
+        166.4
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 125.79999999888241
+    },
+    {
+      "run": "controls-matrix-candidate-60-0",
+      "rawSha256": "12cfeee4e4cada206c6d11da9dfc79c2ede9bf2d980ef7a45ef751d54d94337f",
+      "buildHashes": {
+        "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+        "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        16.1,
+        22.84,
+        23.848
+      ],
+      "renderFps": 59.841,
+      "temperatureSkinC": [
+        30.3038,
+        30.673101
+      ],
+      "temperatureBatteryC": [
+        25.8,
+        25.8
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 24.199999999254942,
+      "injectedStallMs": 0,
+      "passingSpeed250ms": 31.929960544400792,
+      "squareSpeed250ms": 0,
+      "peakKmh": [
+        119.99,
+        166.4
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 42.20000000111759
+    },
+    {
+      "run": "controls-matrix-baseline-60-0",
+      "rawSha256": "d1891ab0defa1e9456d6d047ad9fc17485470d060fb30a039ef894e64eaebdda",
+      "buildHashes": {
+        "host": "742f0c725a0a624b7edd7395a526ec6973e6008ec168f4a5b2ebef9a13ad288b",
+        "model": "d48ee2ed3dcd19a5985514611775503336e31976f255982c1b6c3c296ad4a38f",
+        "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+        "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+      },
+      "nativeIntervalMs": [
+        16.9,
+        22.8,
+        23.9
+      ],
+      "renderFps": 59.683,
+      "temperatureSkinC": [
+        30.974,
+        31.285603
+      ],
+      "temperatureBatteryC": [
+        25.8,
+        25.8
+      ],
+      "peakThermalStatus": 0,
+      "casesPassed": 5,
+      "worstBoostedFrameMs": 23.800000000745058,
+      "injectedStallMs": 0,
+      "passingSpeed250ms": 0.16821626941103018,
+      "squareSpeed250ms": -3.7133754439064397,
+      "peakKmh": [
+        119.99,
+        166.39
+      ],
+      "caseNames": [
+        "Cuttriss bend",
+        "Cuttriss boosted bend",
+        "A'Beckett fence scrape",
+        "Cuttriss passing traffic",
+        "A'Beckett square impact"
+      ],
+      "worstFrameMs": 35.5
+    }
+  ]
+}
