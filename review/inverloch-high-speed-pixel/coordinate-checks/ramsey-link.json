@@ -1,0 +1,310 @@
+{
+  "source": "e0d1043662697a57726f116326d41cb36b6273f2",
+  "base": "5a434a7a2d5d3d8b0d9a53a0826be550381594cf",
+  "crossing": {
+    "x": -45.28937845313785,
+    "z": -319.02275605516786,
+    "ux": -0.10595752894726178,
+    "uz": 0.9943706562743041
+  },
+  "fixedInputSha256": "b94e6f16572dc1e0ea7f79a9ca3c4aa1d38e96c3cacd3e3215ae5af4c2b385eb",
+  "hostSha256": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+  "mapSha256": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+  "beforeDrive": {
+    "presented": "complete",
+    "matchedInput": true,
+    "straight": true,
+    "crossingKmh": 54.88,
+    "absolute12mmDeckStepMm": 40.244,
+    "peakBodyDeviationMm": 6.775,
+    "peakPitchRateDegPerSec": 10.131,
+    "modelSha256": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+    "pageErrors": []
+  },
+  "afterDrive": {
+    "presented": "complete",
+    "matchedInput": true,
+    "straight": true,
+    "crossingKmh": 54.88,
+    "absolute12mmDeckStepMm": 0.244,
+    "peakBodyDeviationMm": 2.332,
+    "peakPitchRateDegPerSec": 2.455,
+    "modelSha256": "d8c27db9cfd9ddc0fc551455ed525686a3ee5319420d406f4f5d34f03534010c",
+    "pageErrors": []
+  },
+  "tierEvidence": {
+    "Medium": {
+      "changedPavementRows": [
+        "651"
+      ],
+      "totalRoads": 881,
+      "fourOriginalApproachesMatch": true,
+      "roadIntervalsAbove10mmIn55mRadius": [
+        12,
+        8
+      ],
+      "largestDifferenceInRemainingIntervalsMm": 0.0,
+      "pairs": [
+        {
+          "coordinatesM": [
+            -41.36231822856145,
+            -326.0437235717197,
+            -41.365998617157395,
+            -326.0189959608407
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            40.771,
+            0.771
+          ],
+          "clearanceAfterMm": [
+            300.0,
+            300.0
+          ]
+        },
+        {
+          "coordinatesM": [
+            -43.47090299243585,
+            -308.483048553317,
+            -43.47355193065953,
+            -308.45818928691017
+          ],
+          "sourceRows": [
+            651,
+            651
+          ],
+          "stepMm": [
+            0.674,
+            0.83
+          ],
+          "clearanceAfterMm": [
+            260.16,
+            259.99
+          ]
+        },
+        {
+          "coordinatesM": [
+            -45.28807461388139,
+            -319.0349920851131,
+            -45.29072355210507,
+            -319.01013281870627
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            40.508,
+            0.509
+          ],
+          "clearanceAfterMm": [
+            300.0,
+            300.0
+          ]
+        },
+        {
+          "coordinatesM": [
+            -48.744938995785816,
+            -314.19904971106433,
+            -48.747587934009495,
+            -314.1741904446575
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            42.745,
+            0.522
+          ],
+          "clearanceAfterMm": [
+            300.0,
+            299.99
+          ]
+        },
+        {
+          "coordinatesM": [
+            -49.324999999999996,
+            -303.35,
+            -49.324999999999996,
+            -303.32500000000005
+          ],
+          "sourceRows": [
+            651,
+            651
+          ],
+          "stepMm": [
+            0.887,
+            0.887
+          ],
+          "clearanceAfterMm": [
+            260.0,
+            260.0
+          ]
+        },
+        {
+          "coordinatesM": [
+            -42.66564647228562,
+            -323.73461912676896,
+            -42.661124604934066,
+            -323.71003147304486
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            33.511,
+            0.429
+          ],
+          "clearanceAfterMm": [
+            305.27,
+            305.3
+          ]
+        }
+      ]
+    },
+    "High": {
+      "changedPavementRows": [
+        "651"
+      ],
+      "totalRoads": 881,
+      "fourOriginalApproachesMatch": true,
+      "roadIntervalsAbove10mmIn55mRadius": [
+        21,
+        17
+      ],
+      "largestDifferenceInRemainingIntervalsMm": 0.0,
+      "pairs": [
+        {
+          "coordinatesM": [
+            -41.36231822856145,
+            -326.0437235717197,
+            -41.365998617157395,
+            -326.0189959608407
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            44.286,
+            0.437
+          ],
+          "clearanceAfterMm": [
+            300.0,
+            300.0
+          ]
+        },
+        {
+          "coordinatesM": [
+            -43.47090299243585,
+            -308.483048553317,
+            -43.47355193065953,
+            -308.45818928691017
+          ],
+          "sourceRows": [
+            651,
+            651
+          ],
+          "stepMm": [
+            0.667,
+            0.81
+          ],
+          "clearanceAfterMm": [
+            275.77,
+            275.62
+          ]
+        },
+        {
+          "coordinatesM": [
+            -45.28807461388139,
+            -319.0349920851131,
+            -45.29072355210507,
+            -319.01013281870627
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            44.028,
+            1.076
+          ],
+          "clearanceAfterMm": [
+            303.16,
+            302.95
+          ]
+        },
+        {
+          "coordinatesM": [
+            -48.744938995785816,
+            -314.19904971106433,
+            -48.747587934009495,
+            -314.1741904446575
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            38.623,
+            0.641
+          ],
+          "clearanceAfterMm": [
+            296.2,
+            296.65
+          ]
+        },
+        {
+          "coordinatesM": [
+            -49.324999999999996,
+            -303.35,
+            -49.324999999999996,
+            -303.32500000000005
+          ],
+          "sourceRows": [
+            651,
+            651
+          ],
+          "stepMm": [
+            1.045,
+            1.045
+          ],
+          "clearanceAfterMm": [
+            260.0,
+            260.31
+          ]
+        },
+        {
+          "coordinatesM": [
+            -42.66564647228562,
+            -323.73461912676896,
+            -42.661124604934066,
+            -323.71003147304486
+          ],
+          "sourceRows": [
+            465,
+            651
+          ],
+          "stepMm": [
+            57.837,
+            0.992
+          ],
+          "clearanceAfterMm": [
+            289.61,
+            289.56
+          ]
+        }
+      ]
+    }
+  },
+  "cost": {
+    "addedTriangleCount": 38,
+    "additionalJSBytes": 194,
+    "additionalGzip6Bytes": 66
+  }
+}

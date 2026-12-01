@@ -1,0 +1,206 @@
+{
+  "device": "Pixel 7",
+  "town": "Inverloch",
+  "crossings": {
+    "cuttriss-north": {
+      "before": {
+        "input": "e7ede0000c67e6f7b58bebba49f6ba54e52c673a5d829689d99e8937656e26ed",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "97738eaa84b9b46748e00985dc6694dbc35692a3f27fa2e8913bb2d71d11a562",
+        "crossingKmh": 54.94,
+        "stepMm": 79.857,
+        "maxBodyDeviationMm": 23.17,
+        "maxPitchRateDegS": 20.73,
+        "sceneIntervalMs": [
+          15.1,
+          22.67,
+          23.192
+        ]
+      },
+      "after": {
+        "input": "e7ede0000c67e6f7b58bebba49f6ba54e52c673a5d829689d99e8937656e26ed",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "61c996ffbdea228be06fca6713dd3d5b7a1689de09738441688d7112ab619be2",
+        "crossingKmh": 54.95,
+        "stepMm": -0.127,
+        "maxBodyDeviationMm": 12.27,
+        "maxPitchRateDegS": 2.33,
+        "sceneIntervalMs": [
+          14,
+          22.4,
+          23.192
+        ]
+      }
+    },
+    "cuttriss-south": {
+      "after": {
+        "input": "dd346b1bc44a63e4cbdabaedc81b4e5eec68380c39c0b8ec4624f592715fb877",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "bd5de1ac38e1abedeeede130b673e7c9b2aaf686ede1b039778f0addfa0a7a70",
+        "crossingKmh": 54.95,
+        "stepMm": 0.103,
+        "maxBodyDeviationMm": 4.22,
+        "maxPitchRateDegS": 1.74,
+        "sceneIntervalMs": [
+          16.15,
+          22.2,
+          22.988
+        ]
+      },
+      "before": {
+        "input": "dd346b1bc44a63e4cbdabaedc81b4e5eec68380c39c0b8ec4624f592715fb877",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "11a4096d3de2cda4340b50dc3f19eb81ffd704084b57edf3df12b24a40ce8cc2",
+        "crossingKmh": 54.95,
+        "stepMm": 40.006,
+        "maxBodyDeviationMm": 21.43,
+        "maxPitchRateDegS": 12.03,
+        "sceneIntervalMs": [
+          16.3,
+          22.67,
+          23.397
+        ]
+      }
+    },
+    "abeckett-west-clear": {
+      "before": {
+        "input": "4ea429b929fee2ce674d8daf32657d8c05c9f841ab228fa19f23f5a9b23a0b0a",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "461134644eeaea8709cdba2b3195da977be6bc6aadbeaffb0b2f8a8d116e86d9",
+        "crossingKmh": 54.94,
+        "stepMm": 94.015,
+        "maxBodyDeviationMm": 21.64,
+        "maxPitchRateDegS": 23.0,
+        "sceneIntervalMs": [
+          13.4,
+          23.125,
+          29.519
+        ]
+      },
+      "after": {
+        "input": "4ea429b929fee2ce674d8daf32657d8c05c9f841ab228fa19f23f5a9b23a0b0a",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "a904a9b33b4fa7b8207789a5d7ad7bb4d2148d7d9631bc439a1f9cad768d9c3b",
+        "crossingKmh": 54.95,
+        "stepMm": 1.253,
+        "maxBodyDeviationMm": 18.8,
+        "maxPitchRateDegS": 12.88,
+        "sceneIntervalMs": [
+          14.5,
+          22.08,
+          29.624
+        ]
+      }
+    },
+    "abeckett-east": {
+      "after": {
+        "input": "985396dc5714d236a47e03ff6ee5ea6d16926522ff8b533b3d536ec0edde2914",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "bbb50b9e37f1c0b08d1256ff42e28c51b0ec09d8a9e64d16b4afb900a5b81b0d",
+        "crossingKmh": 54.95,
+        "stepMm": 0.081,
+        "maxBodyDeviationMm": 21.96,
+        "maxPitchRateDegS": 4.33,
+        "sceneIntervalMs": [
+          16.35,
+          22.285,
+          22.5
+        ]
+      },
+      "before": {
+        "input": "985396dc5714d236a47e03ff6ee5ea6d16926522ff8b533b3d536ec0edde2914",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "076f68ab30a7ce1bd5f2e4f4ec5516b40076feaa0787be5e593345ba456638de",
+        "crossingKmh": 54.95,
+        "stepMm": 80.873,
+        "maxBodyDeviationMm": 14.44,
+        "maxPitchRateDegS": 20.41,
+        "sceneIntervalMs": [
+          16.35,
+          21.9,
+          22.497
+        ]
+      }
+    },
+    "ramsey-link": {
+      "before": {
+        "input": "b94e6f16572dc1e0ea7f79a9ca3c4aa1d38e96c3cacd3e3215ae5af4c2b385eb",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "dfd8cefd32c11cfdcd913e80a527af7651999841a7a759cb2ecc9f8d18bf04a1",
+        "crossingKmh": 54.95,
+        "stepMm": -40.244,
+        "maxBodyDeviationMm": 6.45,
+        "maxPitchRateDegS": 9.98,
+        "sceneIntervalMs": [
+          16.25,
+          23.095,
+          26.276
+        ]
+      },
+      "after": {
+        "input": "b94e6f16572dc1e0ea7f79a9ca3c4aa1d38e96c3cacd3e3215ae5af4c2b385eb",
+        "build": {
+          "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+          "model": "d8c27db9cfd9ddc0fc551455ed525686a3ee5319420d406f4f5d34f03534010c",
+          "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+          "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+        },
+        "rawReportSha256": "18c67cc68978f6a0cefbe3917c8258831874d500dfba9f2a2286e6ca194fd8e5",
+        "crossingKmh": 54.95,
+        "stepMm": -0.244,
+        "maxBodyDeviationMm": 2.61,
+        "maxPitchRateDegS": 2.5,
+        "sceneIntervalMs": [
+          15.05,
+          22.89,
+          24.687
+        ]
+      }
+    }
+  }
+}

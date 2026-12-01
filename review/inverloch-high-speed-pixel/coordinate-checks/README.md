@@ -13,7 +13,7 @@ A desktop Chrome run drove the native ute on identical timed controls through ea
 | A’Beckett / Sandy Mount Avenue | -38.633541, 145.725129 | 94.02 → 1.25 mm | 22.7 → 13.1 °/s |
 | A’Beckett / Ramsey Boulevard | -38.633996, 145.729254 | 80.87 → 0.08 mm | 20.4 → 4.3 °/s |
 
-The four joins add 309 pavement triangles per surveyed tier and 805 gzip bytes to the combined renderer. There is no additional per-frame game logic. The largest body-height deviation from the straight 8 m chord increased on the eastern A’Beckett crossing from 14.5 to 22.2 mm, while its peak pitch rate fell. Adjacent Ramsey roundabout arms and the separate eastern town-centre pavement boundary require their own checks.
+The four joins add 309 pavement triangles per surveyed tier and 805 gzip bytes to the combined renderer. There is no additional per-frame game logic. The largest body-height deviation from the straight 8 m chord increased on the eastern A’Beckett crossing from 14.5 to 22.2 mm, while its peak pitch rate fell. The adjoining Ramsey link has separate measurements below.
 
 ![Measured before and after road profiles](junction-profiles.png)
 
@@ -26,3 +26,21 @@ At −38.632434°, 145.728308° the original rectangular blocker clipped the pla
 ![Reilly Street near miss and exact collider outlines](reilly-parked-snag.png)
 
 [Footprints and preset measurements](reilly-parked-snag.json) · [Full-town before and after collision checks](town-scene-check.json)
+
+## Pixel 7 coordinate checks
+
+The physical handset drove through each join in both builds using the native ute controller and identical throttle inputs. All pairs used the same host, map and weather. The first four pairs changed just the four-junction renderer. The final pair added only the [Ramsey slip-road correction](https://github.com/Ashley-Pettit/ai-forge/pull/70). Each recording covers one 1.75-second crossing on Medium at a 60 fps target.
+
+| Crossing | Speed before → after | Pavement step before → after | Peak pitch rate before → after |
+|---|---:|---:|---:|
+| North Cuttriss | 54.94 → 54.95 km/h | 79.86 → 0.13 mm | 20.7 → 2.3 °/s |
+| South Cuttriss | 54.95 → 54.95 km/h | 40.01 → 0.10 mm | 12.0 → 1.7 °/s |
+| West A’Beckett | 54.94 → 54.95 km/h | 94.02 → 1.25 mm | 23.0 → 12.9 °/s |
+| East A’Beckett | 54.95 → 54.95 km/h | 80.87 → 0.08 mm | 20.4 → 4.3 °/s |
+| Ramsey to The Esplanade | 54.95 → 54.95 km/h | 40.24 → 0.24 mm | 10.0 → 2.5 °/s |
+
+One additional cold baseline run at western A’Beckett recorded a 408 ms interval on approach and crossed too late to capture the full 8 m body-motion window. Its result is excluded from the matched table. Both accepted western runs gave scenery six seconds to settle at the starting pose before recording. These short comparisons measure the pavement and body response. The [long drive](../README.md) measures sustained frame pacing.
+
+The Ramsey link adds 38 local triangles and 66 gzip bytes beyond the first four approach fixes. Both graphics tiers retained the first four approach profiles. A wider guard check identified an existing 79–88 mm height change on Hopetoun Street at Williams Street, outside the named routes. [Matched Pixel crossings and artifact hashes](physical-crossings.json) · [Ramsey geometry, costs and desktop runs](ramsey-link.json).
+
+On the same handset, both player headings and both travel directions cleared the repaired corner of the original Reilly parked ute. Driving into its actual side still gave a collision. The two loaded pages used the same renderer and map. Only their hosts differed. The three-town emulated two-finger checks also passed immediately after load and after 30 seconds on the combined four-junction and parked-ute candidate. [Physical grid measurements and loaded build hashes](pixel-parked.json).

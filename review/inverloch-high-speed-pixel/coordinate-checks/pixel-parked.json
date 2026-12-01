@@ -1,0 +1,59 @@
+{
+  "device": "Pixel 7",
+  "before": {
+    "hashes": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "browser": "Chrome/157.0.8103.78",
+    "results": {
+      "wholeTown": true,
+      "key": "-599,-2011",
+      "edges": 4,
+      "depth": 0.004833821836828789,
+      "sideDepth": 0.004831427111033348,
+      "sweeps": [
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ]
+      ]
+    }
+  },
+  "after": {
+    "hashes": {
+      "host": "21c2728f9940006d2f3f77ed04e430ec356c388a735d1711a9eb7a0ca4c4bd30",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "browser": "Chrome/157.0.8103.78",
+    "results": {
+      "wholeTown": true,
+      "key": "-599,-2011",
+      "edges": 8,
+      "depth": 0,
+      "sideDepth": 0.04128853558179024,
+      "sweeps": [
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ]
+      ]
+    }
+  }
+}
