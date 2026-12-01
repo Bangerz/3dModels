@@ -1,0 +1,42 @@
+{
+  "rawSha256": "1b504651c981bacd833bb98ef7fa3f24c61a781926fe72006c0aec16d23055bb",
+  "build": {
+    "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+    "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+  },
+  "input": [
+    {
+      "at": 99200,
+      "type": "keyDown"
+    },
+    {
+      "at": 104700,
+      "type": "keyUp"
+    }
+  ],
+  "timing": {
+    "origin": 1796101425727.4,
+    "elapsedMs": 9112.39999999851
+  },
+  "measurement": "Browser animation frame callbacks during normal vehicle play and one accelerator hold",
+  "result": {
+    "previous": 111005.3,
+    "worst": 22.200000000000728,
+    "frames": 9194,
+    "spikes": [],
+    "start": {
+      "x": 885.45,
+      "z": -596.4
+    },
+    "hidden": false,
+    "end": {
+      "x": 874.2694838771204,
+      "z": -506.47735704531823
+    },
+    "ageMs": 111359.89999999851,
+    "distanceM": 90.61504100715922
+  },
+  "quality": "medium"
+}

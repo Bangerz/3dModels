@@ -1,0 +1,37 @@
+{
+  "v54Source": "242589a98462b604cf4de6db4318ca745b4cbb8e",
+  "hashes": {
+    "host": "3c7c22e46cc757872d35fcebbefcc79a7bdd3779f522005c0157484757a76593",
+    "model": "339b496c70f27c5fdc5ff209418db1b300e1c3cd55ced501917e32e405b6d9b4",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0"
+  },
+  "baseline": {
+    "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+    "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0"
+  },
+  "patches": {
+    "road-clipping": {
+      "commit": "33541b71b84fc5c2c6156ca60e0a27018e4912ca",
+      "file": "src/features/inverloch3d/pavementCoverage.ts",
+      "sourceSha256": "152010ae7c16ba3533967cac1c64c3ca19f4a72af541ba70b54054d08393ec4c",
+      "singleOverlayModelSha256": "503ec661121f54a21c55c56eb9900173f69518885d7bfec0633774dc58eb6fe4"
+    },
+    "mesh-buffers": {
+      "commit": "1af4a1941f2565adc53f59bb389b222f7225158b",
+      "file": "src/features/inverloch3d/builder.ts",
+      "sourceSha256": "98e79710b3ad94c64b27b4999204ddd00d0720cd6a0e00975e37613e53a643f0",
+      "singleOverlayModelSha256": "eee850dd21be100238579dc340324e3ef466d2458e481ae091708174da38f42b"
+    },
+    "boost-ring": {
+      "commit": "3295239b67ec6966941a5f2decce8843b78054a5",
+      "file": "src/features/inverloch3d/scene.ts",
+      "sourceSha256": "04a0c43d728794637bdc9c7bf786667c6445cba8e761e60f3fbf691583289c36",
+      "singleOverlayModelSha256": "024c83f27ea4fce4628cd0793b95aef312ed7e880f7a4a475c0857e21bda0402"
+    }
+  },
+  "ringHostCommit": "a3bb33095b0c946c5a9231710d8fce1d9b524c77",
+  "hostPath": "beta/inverloch/index.html",
+  "modelPath": "town3d/inverloch-model-v54-f16f466a.js",
+  "mapPath": "town3d/town.json"
+}

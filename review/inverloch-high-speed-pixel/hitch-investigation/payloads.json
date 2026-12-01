@@ -1,0 +1,62 @@
+{
+  "original": {
+    "model": {
+      "sha256": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "rawBytes": 820123,
+      "gzip6Bytes": 239182
+    },
+    "host": {
+      "sha256": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "rawBytes": 3635767,
+      "gzip6Bytes": 1104107
+    }
+  },
+  "mesh buffers": {
+    "model": {
+      "sha256": "eee850dd21be100238579dc340324e3ef466d2458e481ae091708174da38f42b",
+      "rawBytes": 820844,
+      "gzip6Bytes": 239494
+    },
+    "host": {
+      "sha256": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "rawBytes": 3635767,
+      "gzip6Bytes": 1104107
+    }
+  },
+  "boost gauge": {
+    "model": {
+      "sha256": "024c83f27ea4fce4628cd0793b95aef312ed7e880f7a4a475c0857e21bda0402",
+      "rawBytes": 820162,
+      "gzip6Bytes": 239204
+    },
+    "host": {
+      "sha256": "3c7c22e46cc757872d35fcebbefcc79a7bdd3779f522005c0157484757a76593",
+      "rawBytes": 3635790,
+      "gzip6Bytes": 1104118
+    }
+  },
+  "road clipping": {
+    "model": {
+      "sha256": "503ec661121f54a21c55c56eb9900173f69518885d7bfec0633774dc58eb6fe4",
+      "rawBytes": 820374,
+      "gzip6Bytes": 239301
+    },
+    "host": {
+      "sha256": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "rawBytes": 3635767,
+      "gzip6Bytes": 1104107
+    }
+  },
+  "combined": {
+    "model": {
+      "sha256": "339b496c70f27c5fdc5ff209418db1b300e1c3cd55ced501917e32e405b6d9b4",
+      "rawBytes": 821134,
+      "gzip6Bytes": 239638
+    },
+    "host": {
+      "sha256": "3c7c22e46cc757872d35fcebbefcc79a7bdd3779f522005c0157484757a76593",
+      "rawBytes": 3635790,
+      "gzip6Bytes": 1104118
+    }
+  }
+}

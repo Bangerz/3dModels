@@ -1,0 +1,86 @@
+{
+  "Medium": {
+    "before": {
+      "elapsedMs": [
+        888.3478,
+        1172.7982000000002,
+        774.4946
+      ],
+      "medianElapsedMs": 888.35,
+      "sampledBytes": 2127625600,
+      "sampledBytesByStage": {
+        "buildRoads": 1523156008,
+        "buildBuildings": 604469592
+      },
+      "builderFixtureSHA256": "5e6441b87f7aee70aadae1a4ddf80382171b85924c545a4913174755dcdf2089",
+      "geometrySHA256": {
+        "roadGeometry": "d3e6617fd3b443004729a296901a016fa8a90852200dee4ce318dbd11b5c760b",
+        "buildingGeometry": "a8d79463362d1ece8f39445fa09b251cb944a22935217911123e58ed60418b0e",
+        "pavementEnd": "574b980143735821217f325c19221edabf749ac468866af269dcad164bc7cee8",
+        "routePaths": "81507fcf6c9d38271cf26adffd89b92fc1ea7205fd3a65ae053b4bb30e6779c0"
+      }
+    },
+    "after": {
+      "elapsedMs": [
+        777.8876,
+        761.7154,
+        658.9598999999998
+      ],
+      "medianElapsedMs": 761.72,
+      "sampledBytes": 1470130968,
+      "sampledBytesByStage": {
+        "buildRoads": 1331276784,
+        "buildBuildings": 138854184
+      },
+      "builderFixtureSHA256": "5e6441b87f7aee70aadae1a4ddf80382171b85924c545a4913174755dcdf2089",
+      "geometrySHA256": {
+        "roadGeometry": "d3e6617fd3b443004729a296901a016fa8a90852200dee4ce318dbd11b5c760b",
+        "buildingGeometry": "a8d79463362d1ece8f39445fa09b251cb944a22935217911123e58ed60418b0e",
+        "pavementEnd": "574b980143735821217f325c19221edabf749ac468866af269dcad164bc7cee8",
+        "routePaths": "81507fcf6c9d38271cf26adffd89b92fc1ea7205fd3a65ae053b4bb30e6779c0"
+      }
+    }
+  },
+  "High": {
+    "before": {
+      "elapsedMs": [
+        917.6850999999999,
+        751.5735999999999,
+        804.1084000000001
+      ],
+      "medianElapsedMs": 804.11,
+      "sampledBytes": 2109144360,
+      "sampledBytesByStage": {
+        "buildRoads": 1518931968,
+        "buildBuildings": 590212392
+      },
+      "builderFixtureSHA256": "5e6441b87f7aee70aadae1a4ddf80382171b85924c545a4913174755dcdf2089",
+      "geometrySHA256": {
+        "roadGeometry": "a8a2d05d81fca0359bc4ce2347d96aded6b8842b27eaafa8f9a0184a885c478f",
+        "buildingGeometry": "e80a90d3d7ea3ddb3f224ea697ab4e2ed9979d45e303f308d1639dd65d6b3b8d",
+        "pavementEnd": "5652c09b136f3f779714a7b5fe161f3156f236278523ee986cd0bdfc9fc0f9fe",
+        "routePaths": "ef8a14420efd78897b9877c02880a341c8af19954971df3169e84bcc6794b76c"
+      }
+    },
+    "after": {
+      "elapsedMs": [
+        706.8762,
+        667.2302,
+        862.8515000000002
+      ],
+      "medianElapsedMs": 706.88,
+      "sampledBytes": 1473043120,
+      "sampledBytesByStage": {
+        "buildRoads": 1319992904,
+        "buildBuildings": 153050216
+      },
+      "builderFixtureSHA256": "5e6441b87f7aee70aadae1a4ddf80382171b85924c545a4913174755dcdf2089",
+      "geometrySHA256": {
+        "roadGeometry": "a8a2d05d81fca0359bc4ce2347d96aded6b8842b27eaafa8f9a0184a885c478f",
+        "buildingGeometry": "e80a90d3d7ea3ddb3f224ea697ab4e2ed9979d45e303f308d1639dd65d6b3b8d",
+        "pavementEnd": "5652c09b136f3f779714a7b5fe161f3156f236278523ee986cd0bdfc9fc0f9fe",
+        "routePaths": "ef8a14420efd78897b9877c02880a341c8af19954971df3169e84bcc6794b76c"
+      }
+    }
+  }
+}

@@ -10,12 +10,39 @@
       "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
     },
     "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 146.7,
+      "peakKmh": 159.74,
+      "travelledM": 67.23
+    },
     "p50p95p99Ms": [
       15.95,
       22.8,
       24.2
     ],
     "sceneFps": 59.892,
+    "medianDrawCalls": 207,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.84,
+        "p95Ms": 22.8,
+        "p99Ms": 24.1,
+        "maxMs": 146.7
+      },
+      "last40s": {
+        "rendersPerSecond": 59.98,
+        "p95Ms": 23.0,
+        "p99Ms": 24.5,
+        "maxMs": 32.5
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        17.3,
+        534,
+        985
+      ]
+    ],
     "skinC": [
       32.68,
       34.85
@@ -75,12 +102,39 @@
       "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
     },
     "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 134.7,
+      "peakKmh": 159.71,
+      "travelledM": 66.95
+    },
     "p50p95p99Ms": [
       15.8,
       22.8,
       24.7
     ],
     "sceneFps": 59.586,
+    "medianDrawCalls": 207,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.51,
+        "p95Ms": 22.8,
+        "p99Ms": 24.6,
+        "maxMs": 604.9
+      },
+      "last40s": {
+        "rendersPerSecond": 59.73,
+        "p95Ms": 22.8,
+        "p99Ms": 26.42,
+        "maxMs": 33.2
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        21,
+        534,
+        985
+      ]
+    ],
     "skinC": [
       28.51,
       33.55
@@ -140,12 +194,39 @@
       "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
     },
     "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 23.9,
+      "peakKmh": 166.22,
+      "travelledM": 129.09
+    },
     "p50p95p99Ms": [
       15.9,
       22.8,
       24.2
     ],
     "sceneFps": 59.909,
+    "medianDrawCalls": 207,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.95,
+        "p95Ms": 22.8,
+        "p99Ms": 23.9,
+        "maxMs": 41.1
+      },
+      "last40s": {
+        "rendersPerSecond": 59.83,
+        "p95Ms": 22.8,
+        "p99Ms": 24.71,
+        "maxMs": 31.5
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        14.6,
+        534,
+        985
+      ]
+    ],
     "skinC": [
       33.42,
       35.66
@@ -205,12 +286,39 @@
       "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
     },
     "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 131,
+      "peakKmh": 159.66,
+      "travelledM": 66.96
+    },
     "p50p95p99Ms": [
       16,
       22.8,
       24.2
     ],
     "sceneFps": 59.887,
+    "medianDrawCalls": 207,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.87,
+        "p95Ms": 22.8,
+        "p99Ms": 24.1,
+        "maxMs": 131
+      },
+      "last40s": {
+        "rendersPerSecond": 59.92,
+        "p95Ms": 22.7,
+        "p99Ms": 24.4,
+        "maxMs": 33.5
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        20.5,
+        534,
+        985
+      ]
+    ],
     "skinC": [
       36.0,
       37.72
@@ -260,6 +368,98 @@
     ]
   },
   {
+    "label": "cuttriss-stock-A3",
+    "rawSHA256": "2f087624206d60fefd3d8cdf1e880bc2405f7e971d26483562f92d6841cfafb3",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 123.7,
+      "peakKmh": 165.89,
+      "travelledM": 127.74
+    },
+    "p50p95p99Ms": [
+      16.2,
+      22.7,
+      24.2
+    ],
+    "sceneFps": 59.858,
+    "medianDrawCalls": 207,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.89,
+        "p95Ms": 22.8,
+        "p99Ms": 24.11,
+        "maxMs": 123.7
+      },
+      "last40s": {
+        "rendersPerSecond": 59.75,
+        "p95Ms": 22.6,
+        "p99Ms": 24.49,
+        "maxMs": 30.4
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        18.8,
+        534,
+        985
+      ]
+    ],
+    "skinC": [
+      39.59,
+      40.57
+    ],
+    "batteryC": [
+      33.9,
+      35
+    ],
+    "thermalStatus": 1,
+    "over50ms": 1,
+    "worst": [
+      {
+        "intervalMs": 123.7,
+        "elapsedMs": 92239.5,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 882.7,
+        "z": -574.28
+      },
+      {
+        "intervalMs": 40.2,
+        "elapsedMs": 3440.3,
+        "phase": "Cuttriss boosted bend (cycle 1)",
+        "x": 885.24,
+        "z": -594.7
+      },
+      {
+        "intervalMs": 40.2,
+        "elapsedMs": 92489.4,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 881.62,
+        "z": -564.73
+      },
+      {
+        "intervalMs": 38.5,
+        "elapsedMs": 11124.1,
+        "phase": "A'Beckett square impact (cycle 1)",
+        "x": -235.11,
+        "z": -359.87
+      },
+      {
+        "intervalMs": 36.9,
+        "elapsedMs": 92087.3,
+        "phase": "Cuttriss boosted bend (cycle 8)",
+        "x": 883.3,
+        "z": -579.13
+      }
+    ]
+  },
+  {
     "label": "cuttriss-ring-B1",
     "rawSHA256": "2c0f0af3d9a021d28f3f5a24e2f0ed952d679c5bc8b82ab9be9a2cea0dc41273",
     "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
@@ -270,12 +470,39 @@
       "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
     },
     "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 135.3,
+      "peakKmh": 165.68,
+      "travelledM": 127.55
+    },
     "p50p95p99Ms": [
       16.65,
       22.7,
       23.9
     ],
     "sceneFps": 59.926,
+    "medianDrawCalls": 170,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.89,
+        "p95Ms": 22.7,
+        "p99Ms": 23.9,
+        "maxMs": 135.3
+      },
+      "last40s": {
+        "rendersPerSecond": 60.02,
+        "p95Ms": 22.9,
+        "p99Ms": 24.1,
+        "maxMs": 31.5
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        14.2,
+        534,
+        985
+      ]
+    ],
     "skinC": [
       37.07,
       39.45
@@ -321,6 +548,287 @@
         "phase": "A'Beckett square impact (cycle 4)",
         "x": -236.35,
         "z": -360.02
+      }
+    ]
+  },
+  {
+    "label": "cuttriss-alloc-ring-B1",
+    "rawSHA256": "6f95a34490ca904b5864850f7db154f107f1a08534cc865879884a8e071f7cf3",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "3c7c22e46cc757872d35fcebbefcc79a7bdd3779f522005c0157484757a76593",
+      "model": "024c83f27ea4fce4628cd0793b95aef312ed7e880f7a4a475c0857e21bda0402",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 25,
+      "peakKmh": 166.34,
+      "travelledM": 129.4
+    },
+    "p50p95p99Ms": [
+      16.7,
+      22.7,
+      24
+    ],
+    "sceneFps": 59.955,
+    "medianDrawCalls": 170,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.98,
+        "p95Ms": 22.7,
+        "p99Ms": 23.9,
+        "maxMs": 48.2
+      },
+      "last40s": {
+        "rendersPerSecond": 59.88,
+        "p95Ms": 22.73,
+        "p99Ms": 24.2,
+        "maxMs": 31.4
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        13.9,
+        534,
+        985
+      ]
+    ],
+    "skinC": [
+      40.67,
+      41.04
+    ],
+    "batteryC": [
+      35.1,
+      35.8
+    ],
+    "thermalStatus": 1,
+    "over50ms": 0,
+    "worst": [
+      {
+        "intervalMs": 48.2,
+        "elapsedMs": 6641.6,
+        "phase": "A'Beckett fence scrape (cycle 1)",
+        "x": -247.52,
+        "z": -361.5
+      },
+      {
+        "intervalMs": 37.7,
+        "elapsedMs": 124139.2,
+        "phase": "A'Beckett square impact (cycle 10)",
+        "x": -247.48,
+        "z": -361.32
+      },
+      {
+        "intervalMs": 36.1,
+        "elapsedMs": 11088.1,
+        "phase": "A'Beckett square impact (cycle 1)",
+        "x": -236.55,
+        "z": -360.04
+      },
+      {
+        "intervalMs": 33.7,
+        "elapsedMs": 19653.4,
+        "phase": "A'Beckett fence scrape (cycle 2)",
+        "x": -235.27,
+        "z": -361.48
+      },
+      {
+        "intervalMs": 32.9,
+        "elapsedMs": 61503.5,
+        "phase": "A'Beckett square impact (cycle 5)",
+        "x": -236.0,
+        "z": -359.98
+      }
+    ]
+  },
+  {
+    "label": "cuttriss-builder-B1",
+    "rawSHA256": "3b5d9c4f2255415ae40aa18bd5766af02460428fbf27768b7b3cab2d30ec3706",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "eee850dd21be100238579dc340324e3ef466d2458e481ae091708174da38f42b",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 24.7,
+      "peakKmh": 166.34,
+      "travelledM": 129.37
+    },
+    "p50p95p99Ms": [
+      16.9,
+      23.3,
+      27.7
+    ],
+    "sceneFps": 58.889,
+    "medianDrawCalls": 205,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.4,
+        "p95Ms": 23.1,
+        "p99Ms": 26.67,
+        "maxMs": 66.7
+      },
+      "last40s": {
+        "rendersPerSecond": 57.83,
+        "p95Ms": 24.0,
+        "p99Ms": 28.69,
+        "maxMs": 32.8
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        19.8,
+        534,
+        985
+      ],
+      [
+        147312,
+        411,
+        758
+      ]
+    ],
+    "skinC": [
+      41.15,
+      41.15
+    ],
+    "batteryC": [
+      35.8,
+      36.4
+    ],
+    "thermalStatus": 1,
+    "over50ms": 1,
+    "worst": [
+      {
+        "intervalMs": 66.7,
+        "elapsedMs": 100030.5,
+        "phase": "A'Beckett square impact (cycle 8)",
+        "x": -224.56,
+        "z": -358.64
+      },
+      {
+        "intervalMs": 40.6,
+        "elapsedMs": 3439,
+        "phase": "Cuttriss boosted bend (cycle 1)",
+        "x": 885.22,
+        "z": -594.51
+      },
+      {
+        "intervalMs": 40,
+        "elapsedMs": 100447.2,
+        "phase": "A'Beckett square impact (cycle 8)",
+        "x": -224.56,
+        "z": -358.64
+      },
+      {
+        "intervalMs": 39,
+        "elapsedMs": 121941.4,
+        "phase": "A'Beckett fence scrape (cycle 10)",
+        "x": -190.32,
+        "z": -357.07
+      },
+      {
+        "intervalMs": 38.2,
+        "elapsedMs": 99946.1,
+        "phase": "A'Beckett square impact (cycle 8)",
+        "x": -224.56,
+        "z": -358.64
+      }
+    ]
+  },
+  {
+    "label": "cuttriss-combined-B1",
+    "rawSHA256": "bf4756266c1577cee91d15f7e1ea3d9d4cbaa838708a6f0b20d95ec85cffc6f1",
+    "input": "1341def7a5b958501f18b34fa5aec750df7f344c7078726fb53eae2c48cbe81a",
+    "build": {
+      "host": "3c7c22e46cc757872d35fcebbefcc79a7bdd3779f522005c0157484757a76593",
+      "model": "339b496c70f27c5fdc5ff209418db1b300e1c3cd55ced501917e32e405b6d9b4",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "passed": 70,
+    "eighthBoostedBend": {
+      "worstSceneMs": 24.2,
+      "peakKmh": 166.14,
+      "travelledM": 129.1
+    },
+    "p50p95p99Ms": [
+      16.4,
+      23.1,
+      25.1
+    ],
+    "sceneFps": 59.796,
+    "medianDrawCalls": 170,
+    "frameWindows": {
+      "first120s": {
+        "rendersPerSecond": 59.95,
+        "p95Ms": 22.9,
+        "p99Ms": 24.5,
+        "maxMs": 58.4
+      },
+      "last40s": {
+        "rendersPerSecond": 59.38,
+        "p95Ms": 23.5,
+        "p99Ms": 26.25,
+        "maxMs": 43.2
+      }
+    },
+    "renderBufferChangesMsWidthHeight": [
+      [
+        14.1,
+        534,
+        985
+      ]
+    ],
+    "skinC": [
+      40.87,
+      41.44
+    ],
+    "batteryC": [
+      36.7,
+      36.9
+    ],
+    "thermalStatus": 1,
+    "over50ms": 1,
+    "worst": [
+      {
+        "intervalMs": 58.4,
+        "elapsedMs": 57348.8,
+        "phase": "A'Beckett fence scrape (cycle 5)",
+        "x": -238.12,
+        "z": -361.48
+      },
+      {
+        "intervalMs": 43.2,
+        "elapsedMs": 170038.5,
+        "phase": "Cuttriss boosted bend (cycle 14)",
+        "x": 894.94,
+        "z": -481.48
+      },
+      {
+        "intervalMs": 38.9,
+        "elapsedMs": 6638.6,
+        "phase": "A'Beckett fence scrape (cycle 1)",
+        "x": -247.46,
+        "z": -361.5
+      },
+      {
+        "intervalMs": 37.7,
+        "elapsedMs": 132993.3,
+        "phase": "A'Beckett fence scrape (cycle 11)",
+        "x": -236.89,
+        "z": -361.48
+      },
+      {
+        "intervalMs": 34.6,
+        "elapsedMs": 7036,
+        "phase": "A'Beckett fence scrape (cycle 1)",
+        "x": -235.57,
+        "z": -361.48
       }
     ]
   }

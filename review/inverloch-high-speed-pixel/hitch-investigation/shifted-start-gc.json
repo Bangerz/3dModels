@@ -11,7 +11,7 @@
     "disabled-by-default-v8.gc",
     "disabled-by-default-v8.gc_stats"
   ],
-  "thresholdWindow": "Largest interval beginning 98\u2013108 seconds after timestamp on version request",
+  "thresholdWindow": "Largest interval beginning 98\u2013108 seconds after timestamp on version request. This window can exclude the largest event in a candidate drive.",
   "alignedRuns": [
     {
       "run": "warm-A",
@@ -61,6 +61,27 @@
       "elapsedS": 92.611,
       "intervalMs": 135.3,
       "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    },
+    {
+      "run": "cuttriss-stock-A3",
+      "startOfIntervalSinceVersionRequestS": 102.754,
+      "elapsedS": 92.116,
+      "intervalMs": 123.7,
+      "phaseAtStart": "Cuttriss boosted bend (cycle 8)"
+    },
+    {
+      "run": "cuttriss-builder-B1",
+      "startOfIntervalSinceVersionRequestS": 106.261,
+      "elapsedS": 95.303,
+      "intervalMs": 29.3,
+      "phaseAtStart": "A'Beckett fence scrape (cycle 8)"
+    },
+    {
+      "run": "cuttriss-combined-B1",
+      "startOfIntervalSinceVersionRequestS": 105.063,
+      "elapsedS": 95.21,
+      "intervalMs": 30,
+      "phaseAtStart": "A'Beckett fence scrape (cycle 8)"
     }
   ],
   "oldSpaceCollection": {

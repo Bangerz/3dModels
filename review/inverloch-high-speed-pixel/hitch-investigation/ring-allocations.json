@@ -1,0 +1,70 @@
+{
+  "cuttriss-alloc-A1": {
+    "startup": {
+      "samples": 15413,
+      "bytes": {
+        "other": 2472282648,
+        "main getParameters": 30403012,
+        "shadow rest of getProgram": 14198304,
+        "main rest of getProgram": 40503492,
+        "shadow getParameters": 46689012
+      },
+      "sha256": "0cd0c7ebd6dca88af36c14e9080efddbc691ac78b3e099c6be26d57117cedbbb"
+    },
+    "all": {
+      "samples": 64336,
+      "bytes": {
+        "main getParameters": 2358927824,
+        "other": 4411706236,
+        "shadow getParameters": 1053911256,
+        "shadow rest of getProgram": 358963084,
+        "main rest of getProgram": 892641428
+      },
+      "sha256": "33346c9a77d56d0f7f74486a79def889ecb44ccab244a664fd4d7b1b259dda0e"
+    },
+    "driveEstimatedMiB": {
+      "main getParameters": 2220.65,
+      "main rest of getProgram": 812.66,
+      "other": 1849.58,
+      "shadow getParameters": 960.56,
+      "shadow rest of getProgram": 328.79
+    },
+    "driveSeconds": 176.4,
+    "totalDriveEstimatedMiB": 6172.24,
+    "sampledMiBPerSecond": 34.99
+  },
+  "cuttriss-alloc-ring-B1": {
+    "startup": {
+      "samples": 15407,
+      "bytes": {
+        "other": 2448886204,
+        "shadow getParameters": 54935680,
+        "shadow rest of getProgram": 17741200,
+        "main getParameters": 33339464,
+        "main rest of getProgram": 46187324
+      },
+      "sha256": "f13cd8b62cb31dc9ea3a2520e36e35928a89fe6cded4cf3f12cbe36a5d3c4d51"
+    },
+    "all": {
+      "samples": 49004,
+      "bytes": {
+        "main getParameters": 897825364,
+        "shadow rest of getProgram": 368810300,
+        "shadow getParameters": 1055724904,
+        "other": 4348732376,
+        "main rest of getProgram": 367199048
+      },
+      "sha256": "b17a328f0be6f522adbfd40d3e80f4a6fa5556a1ee7b1bc8e91c59c550224337"
+    },
+    "driveEstimatedMiB": {
+      "main getParameters": 824.44,
+      "main rest of getProgram": 306.14,
+      "other": 1811.83,
+      "shadow getParameters": 954.43,
+      "shadow rest of getProgram": 334.81
+    },
+    "driveSeconds": 176.4,
+    "totalDriveEstimatedMiB": 4231.65,
+    "sampledMiBPerSecond": 23.99
+  }
+}
