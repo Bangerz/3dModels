@@ -1,0 +1,94 @@
+{
+  "before": {
+    "device": "Pixel 7",
+    "input": "c6a8d088718da1d2fe80c77937b80cc3dbb1fb75906014382da7ea730046a586",
+    "build": {
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "cases": [
+      {
+        "direction": "westbound",
+        "speedAtCrossingKmh": 51.03,
+        "travelledM": 44.63,
+        "heldInputs": true,
+        "passed": true
+      },
+      {
+        "direction": "eastbound",
+        "speedAtCrossingKmh": 51.03,
+        "travelledM": 44.31,
+        "heldInputs": true,
+        "passed": true
+      },
+      {
+        "direction": "Reilly northbound",
+        "speedAtCrossingKmh": 51.04,
+        "travelledM": 44.77,
+        "heldInputs": true,
+        "passed": true
+      },
+      {
+        "direction": "Reilly southbound",
+        "speedAtCrossingKmh": 51.04,
+        "travelledM": 44.97,
+        "heldInputs": true,
+        "passed": true
+      }
+    ],
+    "sceneIntervalMs": [
+      17.15,
+      22.955,
+      24.251
+    ],
+    "rawSha256": "3316ed9dcd2ad46bac969b1d7ec24d257e6933e92853192aeb206c1e1d9461ae"
+  },
+  "after": {
+    "device": "Pixel 7",
+    "input": "c6a8d088718da1d2fe80c77937b80cc3dbb1fb75906014382da7ea730046a586",
+    "build": {
+      "host": "39efd53b3f561745f91c2abd20d555e6d4aa314ff3192de2088083e1fa11e208",
+      "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+    },
+    "cases": [
+      {
+        "direction": "westbound",
+        "speedAtCrossingKmh": 51.04,
+        "travelledM": 44.76,
+        "heldInputs": true,
+        "passed": true
+      },
+      {
+        "direction": "eastbound",
+        "speedAtCrossingKmh": 51.04,
+        "travelledM": 44.75,
+        "heldInputs": true,
+        "passed": true
+      },
+      {
+        "direction": "Reilly northbound",
+        "speedAtCrossingKmh": 51.04,
+        "travelledM": 44.97,
+        "heldInputs": true,
+        "passed": true
+      },
+      {
+        "direction": "Reilly southbound",
+        "speedAtCrossingKmh": 51.04,
+        "travelledM": 44.76,
+        "heldInputs": true,
+        "passed": true
+      }
+    ],
+    "sceneIntervalMs": [
+      16.2,
+      22.6,
+      23.9
+    ],
+    "rawSha256": "8e4a53df15dd5ca6f1cf3e22521a8ca2aa5e6f4a908b6e6cf6f97f751f48e66c"
+  }
+}

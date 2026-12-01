@@ -44,3 +44,13 @@ One additional cold baseline run at western A’Beckett recorded a 408 ms interv
 The Ramsey link adds 38 local triangles and 66 gzip bytes beyond the first four approach fixes. Both graphics tiers retained the first four approach profiles. A wider guard check identified an existing 79–88 mm height change on Hopetoun Street at Williams Street, outside the named routes. [Matched Pixel crossings and artifact hashes](physical-crossings.json) · [Ramsey geometry, costs and desktop runs](ramsey-link.json).
 
 On the same handset, both player headings and both travel directions cleared the repaired corner of the original Reilly parked ute. Driving into its actual side still gave a collision. The two loaded pages used the same renderer and map. Only their hosts differed. The three-town emulated two-finger checks also passed immediately after load and after 30 seconds on the combined four-junction and parked-ute candidate. [Physical grid measurements and loaded build hashes](pixel-parked.json).
+
+## Authored town-centre pavement
+
+Downward rays hit the authored bitumen inside the town-centre block and the town road on its outside. The largest height step over 8 mm of travel fell from 54.47 to 3.49 mm on eastern A’Beckett (432 pairs) and from 49.44 to 0.79 mm at the Reilly exit of the original benchmark (404 pairs). One interior lane on each street measured 46.62 → 0.10 mm and 49.20 → 0.62 mm respectively. The native road vertex data stayed identical. The authored pavement gained 266 triangles in its existing draw and 667 compressed bytes in the beta host.
+
+![Measured change in road height across the width of both streets](town-centre-road-steps.png)
+
+On the Pixel, the original and modified hosts crossed both streets in both directions on the same four throttle inputs. All eight crossings passed at 51.03–51.04 km/h. Both hosts loaded identical renderer and map bytes. A separate local build combined the two new host PRs and both new renderer-source PRs with the tested v54 changes. The handset completed the four town-centre crossings on that combined build with 761 scene renders in 12.8 seconds and zero page, measurement or HTTP errors. The public beta and production have separate release approval.
+
+[Town-centre pavement PR](https://github.com/Ashley-Pettit/3dModels/pull/724) · [Direct ray measurements](town-centre-survey.json) · [Four input schedules](town-centre-inputs.json) · [Matched Pixel results](town-centre-pixel.json) · [Combined local build and Pixel record](local-combined-pixel.json).

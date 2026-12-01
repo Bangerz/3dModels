@@ -1,0 +1,108 @@
+{
+  "localHostIntegration": "45aa1d6d655e1e99343b8315abd1e2df24d81fb4",
+  "publicHostPRs": [
+    590,
+    591,
+    593,
+    722,
+    724
+  ],
+  "rendererPRs": [
+    66,
+    67,
+    68,
+    69,
+    70
+  ],
+  "device": "Pixel 7",
+  "input": "c6a8d088718da1d2fe80c77937b80cc3dbb1fb75906014382da7ea730046a586",
+  "actualSHA256": {
+    "host": "c5719b4c4b85a9174be8f8f0f597122f8876d653b7b4a881abc12b8e5b91f6c3",
+    "model": "d8c27db9cfd9ddc0fc551455ed525686a3ee5319420d406f4f5d34f03534010c",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+  },
+  "rawSHA256": "90e37f1a9b8b8249da90dc170cfae2877db69accb181b067faeffb6af70ed1da",
+  "controls": [
+    {
+      "name": "westbound",
+      "passed": true,
+      "heldInputs": true,
+      "maxInputDelayMs": 9.800000000745058,
+      "peakKmh": 58.79906311902135,
+      "travelledM": 44.97612734666564,
+      "nearestTargetGapM": null,
+      "npcTravelM": null,
+      "worstSceneMs": 45.90000000037253,
+      "worstFrame": {
+        "ms": 734.3000000007451,
+        "x": -91.69993179267263,
+        "z": -342.6439138580371
+      },
+      "injectedStallMs": 0,
+      "contact": null
+    },
+    {
+      "name": "eastbound",
+      "passed": true,
+      "heldInputs": true,
+      "maxInputDelayMs": 8.700000001117587,
+      "peakKmh": 58.66071925522452,
+      "travelledM": 44.69072842909027,
+      "nearestTargetGapM": null,
+      "npcTravelM": null,
+      "worstSceneMs": 109.70000000111759,
+      "worstFrame": {
+        "ms": 144.10000000149012,
+        "x": -115.06360617506733,
+        "z": -345.7863893191496
+      },
+      "injectedStallMs": 0,
+      "contact": null
+    },
+    {
+      "name": "Reilly northbound",
+      "passed": true,
+      "heldInputs": true,
+      "maxInputDelayMs": 5.800000000745058,
+      "peakKmh": 58.696367630352626,
+      "travelledM": 44.75930231436879,
+      "nearestTargetGapM": null,
+      "npcTravelM": null,
+      "worstSceneMs": 24.09999999962747,
+      "worstFrame": {
+        "ms": 792,
+        "x": -153.94532572779005,
+        "z": -453.72645417767967
+      },
+      "injectedStallMs": 0,
+      "contact": null
+    },
+    {
+      "name": "Reilly southbound",
+      "passed": true,
+      "heldInputs": true,
+      "maxInputDelayMs": 3,
+      "peakKmh": 58.71404740153032,
+      "travelledM": 44.92746037887293,
+      "nearestTargetGapM": null,
+      "npcTravelM": null,
+      "worstSceneMs": 23.799999998882413,
+      "worstFrame": {
+        "ms": 424,
+        "x": -151.64731506814476,
+        "z": -472.11053945484156
+      },
+      "injectedStallMs": 0,
+      "contact": null
+    }
+  ],
+  "status": "complete",
+  "timingWindowMs": 12800,
+  "sceneRenders": 761,
+  "pageErrors": [],
+  "sampleErrors": [],
+  "HTTPStatuses": [
+    200
+  ]
+}

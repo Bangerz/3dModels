@@ -1,0 +1,474 @@
+{
+  "commit": "d9f600429fe00a003a1ad8fe2c7e3a3853f59039",
+  "parent": "2241c1483f50920782b8f2d1417eee6c48ea080b",
+  "branch": "codex/inverloch-abeckett-east-pavement",
+  "referenceCombinedCommit": "550a865459d24fe3f39d563599a70c4cda701000",
+  "hashesBefore": {
+    "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+    "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+  },
+  "hashesAfter": {
+    "host": "39efd53b3f561745f91c2abd20d555e6d4aa314ff3192de2088083e1fa11e208",
+    "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+  },
+  "seams": {
+    "abeckett": {
+      "sampleCount": 432,
+      "maxAbsStepMmBefore": 54.47429270436288,
+      "maxAbsStepMmAfter": 3.490041606658778,
+      "acrossLaneCoordinates": [
+        -346.65000000000305,
+        -335.87500000001285
+      ],
+      "rays": [
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.845039694189985,
+              "x": -99.65980749511719,
+              "z": -344.219,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.897457226457686,
+              "x": -99.65180749511718,
+              "z": -344.219,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.896955788343712,
+              "x": -99.65980749511719,
+              "z": -344.219,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.897457226457686,
+              "x": -99.65180749511718,
+              "z": -344.219,
+              "material": "ffffff"
+            }
+          ]
+        },
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.839551598566459,
+              "x": -99.65980749511719,
+              "z": -343.714,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.88617080721434,
+              "x": -99.65180749511718,
+              "z": -343.714,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.886271974492622,
+              "x": -99.65980749511719,
+              "z": -343.714,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.88617080721434,
+              "x": -99.65180749511718,
+              "z": -343.714,
+              "material": "ffffff"
+            }
+          ]
+        },
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.836285202291698,
+              "x": -99.65980749511719,
+              "z": -342.705,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.863620318072684,
+              "x": -99.65180749511718,
+              "z": -342.705,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.863741153684524,
+              "x": -99.65980749511719,
+              "z": -342.705,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.863620318072684,
+              "x": -99.65180749511718,
+              "z": -342.705,
+              "material": "ffffff"
+            }
+          ]
+        },
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.823250840322755,
+              "x": -99.65980749511719,
+              "z": -339,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.82635983270821,
+              "x": -99.65180749511718,
+              "z": -339,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 12.826498842845933,
+              "x": -99.65980749511719,
+              "z": -339,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 12.82635983270821,
+              "x": -99.65180749511718,
+              "z": -339,
+              "material": "ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    "reilly": {
+      "sampleCount": 404,
+      "maxAbsStepMmBefore": 49.443885384469866,
+      "maxAbsStepMmAfter": 0.7921744781711482,
+      "acrossLaneCoordinates": [
+        -155.82499999999837,
+        -145.74999999999608
+      ],
+      "rays": [
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.167923764756896,
+              "x": -155.085,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.217123395865823,
+              "x": -155.085,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.216498669721755,
+              "x": -155.085,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.217123395865823,
+              "x": -155.085,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ]
+        },
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.1635491184371,
+              "x": -154.078,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.210612984168662,
+              "x": -154.078,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.210023739191925,
+              "x": -154.078,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.210612984168662,
+              "x": -154.078,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ]
+        },
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.15917006834718,
+              "x": -153.07,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.204096107315895,
+              "x": -153.07,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.203509049007497,
+              "x": -153.07,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.204096107315895,
+              "x": -153.07,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ]
+        },
+        {
+          "before": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.150416312463065,
+              "x": -151.055,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.191068818765963,
+              "x": -151.055,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ],
+          "after": [
+            {
+              "buffer": 1,
+              "asphaltY": 17.19068544726629,
+              "x": -151.055,
+              "z": -460.72506,
+              "material": "ffffff"
+            },
+            {
+              "buffer": 0,
+              "asphaltY": 17.191068818765963,
+              "x": -151.055,
+              "z": -460.73306,
+              "material": "ffffff"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "geometry": {
+    "unchangedNativeSurface": {
+      "end": 1388925,
+      "hash": "0d87a246ae2e87c8ef202bf846063d3ebab7796417ea80b145f14591308f90e3"
+    },
+    "hostTrianglesBefore": 1146,
+    "hostTrianglesAfter": 1412,
+    "hostTrianglesByteIdentical": 1087,
+    "replaced": 59,
+    "added": 325,
+    "neighborhoodBounds": [
+      [
+        -112,
+        -99,
+        -354,
+        -331
+      ],
+      [
+        -159,
+        -144,
+        -462,
+        -445
+      ]
+    ],
+    "unchangedFullyExteriorTriangles": 1059,
+    "exteriorSha256": "2c8bf18bc6c3a80cc9c16519ab8186141363059e265e09fad5eec2972a864ef2"
+  },
+  "drive": {
+    "inputSha256": "c6a8d088718da1d2fe80c77937b80cc3dbb1fb75906014382da7ea730046a586",
+    "browser": "Chrome/158.0.8127.37",
+    "runs": [
+      {
+        "label": "joins-before",
+        "phaseResults": [
+          {
+            "name": "westbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.021,
+            "travelM": 41.95,
+            "heldInputs": true,
+            "contact": null
+          },
+          {
+            "name": "eastbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.03,
+            "travelM": 44.52,
+            "heldInputs": true,
+            "contact": null
+          },
+          {
+            "name": "Reilly northbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.036,
+            "travelM": 44.83,
+            "heldInputs": true,
+            "contact": null
+          },
+          {
+            "name": "Reilly southbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.036,
+            "travelM": 44.83,
+            "heldInputs": true,
+            "contact": null
+          }
+        ]
+      },
+      {
+        "label": "joins-after-isolated",
+        "phaseResults": [
+          {
+            "name": "westbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.021,
+            "travelM": 43.65,
+            "heldInputs": true,
+            "contact": null
+          },
+          {
+            "name": "eastbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.031,
+            "travelM": 44.84,
+            "heldInputs": true,
+            "contact": null
+          },
+          {
+            "name": "Reilly northbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.036,
+            "travelM": 44.83,
+            "heldInputs": true,
+            "contact": null
+          },
+          {
+            "name": "Reilly southbound",
+            "crossed": true,
+            "crossingSpeedKmh": 51.036,
+            "travelM": 44.83,
+            "heldInputs": true,
+            "contact": null
+          }
+        ]
+      }
+    ]
+  },
+  "rejectedRun": {
+    "file": "drive/both-after.json",
+    "error": "Missing native scene samples in a street window",
+    "reason": "Overlapping geometry sessions left the Reilly northbound display window without a native render sample. The isolated repeat covers all four crossings."
+  },
+  "addedHostBytes": 1844,
+  "addedGzipBytes": 667,
+  "touch": [
+    {
+      "town": "inverloch",
+      "waitMinutes": "0",
+      "passed": true
+    },
+    {
+      "town": "inverloch",
+      "waitMinutes": "0.5",
+      "passed": true
+    },
+    {
+      "town": "moorooka",
+      "waitMinutes": "0",
+      "passed": true
+    },
+    {
+      "town": "moorooka",
+      "waitMinutes": "0.5",
+      "passed": true
+    },
+    {
+      "town": "logan",
+      "waitMinutes": "0",
+      "passed": true
+    },
+    {
+      "town": "logan",
+      "waitMinutes": "0.5",
+      "passed": true
+    }
+  ],
+  "v52Check": {
+    "model": "462c79440c70060954ccec8c1aa35057c869494593ca88b16b0c764f98c2c0a8",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "seams": {
+      "abeckett": {
+        "count": 432,
+        "maxAbsStepMm": 3.490041606658778
+      },
+      "reilly": {
+        "count": 404,
+        "maxAbsStepMm": 0.7921744781711482
+      }
+    }
+  }
+}
