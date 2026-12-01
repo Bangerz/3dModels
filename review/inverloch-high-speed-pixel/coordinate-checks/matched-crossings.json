@@ -1,0 +1,122 @@
+{
+  "cuttriss-north": {
+    "before": {
+      "rawReportSha256": "4d6061066214e817812d6af77ef4a476bd8a6bdc2f223acc3343ceb366bea5a5",
+      "input": "e7ede0000c67e6f7b58bebba49f6ba54e52c673a5d829689d99e8937656e26ed",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 54.88,
+      "riseOver12mm": 79.857,
+      "terrainRiseOver12mm": -0.143,
+      "maxBodyDeviationMm": 23.36,
+      "maxPitchRateDegS": 21.24,
+      "positionX": 968.495,
+      "positionZ": -1232.653
+    },
+    "after": {
+      "rawReportSha256": "cf8ea1d3759a7fa95995275b8655564d041616a4e63a1379596856c1dd9f5498",
+      "input": "e7ede0000c67e6f7b58bebba49f6ba54e52c673a5d829689d99e8937656e26ed",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 54.88,
+      "riseOver12mm": -0.127,
+      "terrainRiseOver12mm": -0.143,
+      "maxBodyDeviationMm": 12.3,
+      "maxPitchRateDegS": 2.29,
+      "positionX": 968.495,
+      "positionZ": -1232.653
+    }
+  },
+  "cuttriss-south": {
+    "before": {
+      "rawReportSha256": "641c9eac9226b9b5f4f85cc65be606b9c838bafdab455cbd9cad67eb323055fa",
+      "input": "dd346b1bc44a63e4cbdabaedc81b4e5eec68380c39c0b8ec4624f592715fb877",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 54.88,
+      "riseOver12mm": 40.006,
+      "terrainRiseOver12mm": 0.135,
+      "maxBodyDeviationMm": 21.47,
+      "maxPitchRateDegS": 11.95,
+      "positionX": 922.966,
+      "positionZ": -300.558
+    },
+    "after": {
+      "rawReportSha256": "1dda101b7e214bc274832426ad8e1c4fe695f16b9905404a50898f10b5386ea5",
+      "input": "dd346b1bc44a63e4cbdabaedc81b4e5eec68380c39c0b8ec4624f592715fb877",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 54.88,
+      "riseOver12mm": 0.103,
+      "terrainRiseOver12mm": 0.135,
+      "maxBodyDeviationMm": 4.17,
+      "maxPitchRateDegS": 1.77,
+      "positionX": 922.966,
+      "positionZ": -300.558
+    }
+  },
+  "abeckett-west-clear": {
+    "before": {
+      "rawReportSha256": "74a1ce615eb0fb799570c653d9c9a128ddb3b1e3035127417b27c34327034742",
+      "input": "4ea429b929fee2ce674d8daf32657d8c05c9f841ab228fa19f23f5a9b23a0b0a",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 54.9,
+      "riseOver12mm": 94.015,
+      "terrainRiseOver12mm": 0.874,
+      "maxBodyDeviationMm": 20.92,
+      "maxPitchRateDegS": 22.71,
+      "positionX": -424.168,
+      "positionZ": -383.94
+    },
+    "after": {
+      "rawReportSha256": "f6821c73cbf59b5bbcdd33e9f8000f2b23bbe3d7b7f490c0da937b2c964ab976",
+      "input": "4ea429b929fee2ce674d8daf32657d8c05c9f841ab228fa19f23f5a9b23a0b0a",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 55.17,
+      "riseOver12mm": 1.253,
+      "terrainRiseOver12mm": 0.874,
+      "maxBodyDeviationMm": 20.05,
+      "maxPitchRateDegS": 13.08,
+      "positionX": -424.168,
+      "positionZ": -383.94
+    }
+  },
+  "abeckett-east": {
+    "before": {
+      "rawReportSha256": "7c33463d5f01e16a1f5892319b0dfdac5f4c34f02b2f09cba854dd68abd2f394",
+      "input": "985396dc5714d236a47e03ff6ee5ea6d16926522ff8b533b3d536ec0edde2914",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 54.88,
+      "riseOver12mm": 80.873,
+      "terrainRiseOver12mm": 0.073,
+      "maxBodyDeviationMm": 14.5,
+      "maxPitchRateDegS": 20.39,
+      "positionX": -64.914,
+      "positionZ": -333.448
+    },
+    "after": {
+      "rawReportSha256": "d770becbea2fcdc59291a49f608c6998b9d63c7293e3b0e6da3be82d7d5fcb37",
+      "input": "985396dc5714d236a47e03ff6ee5ea6d16926522ff8b533b3d536ec0edde2914",
+      "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+      "renderer": "e6004028ee1e2842fd62a51efbacfe8557d899a053d38f1dabc0bb11ef0d4a8a",
+      "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+      "crossingKmh": 54.88,
+      "riseOver12mm": 0.081,
+      "terrainRiseOver12mm": 0.073,
+      "maxBodyDeviationMm": 22.18,
+      "maxPitchRateDegS": 4.35,
+      "positionX": -64.914,
+      "positionZ": -333.448
+    }
+  }
+}

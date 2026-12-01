@@ -1,0 +1,626 @@
+[
+  {
+    "id": "-599,-2011",
+    "street": "Original route abeckett",
+    "station": 224.25,
+    "x": -147.33396619748225,
+    "z": -506.81546815308116,
+    "geo": [
+      -38.63243444449611,
+      145.72830790648894
+    ],
+    "colliderDepthM": 0.004834029642522331,
+    "displayHullSeparatingAxisGapM": 0.11045232394025106
+  },
+  {
+    "id": "-559,-2332",
+    "street": "Original route abeckett",
+    "station": 301,
+    "x": -137.85484031271224,
+    "z": -582.9778517264174,
+    "geo": [
+      -38.63174834943516,
+      145.72841677186338
+    ],
+    "colliderDepthM": 0.01645463835885408,
+    "displayHullSeparatingAxisGapM": -0.01471229040046751
+  },
+  {
+    "id": "-555,-2359",
+    "street": "Original route abeckett",
+    "station": 307.75,
+    "x": -137.02116372402074,
+    "z": -589.6761711680866,
+    "geo": [
+      -38.631688008835646,
+      145.72842634642913
+    ],
+    "colliderDepthM": 0.17559087497157955,
+    "displayHullSeparatingAxisGapM": -0.17347650779367996
+  },
+  {
+    "id": "-552,-2385",
+    "street": "Original route abeckett",
+    "station": 316.25,
+    "x": -135.97148581982304,
+    "z": -598.1111090039373,
+    "geo": [
+      -38.63161202422334,
+      145.7284384017156
+    ],
+    "colliderDepthM": 0.11716412196624637,
+    "displayHullSeparatingAxisGapM": -0.11447899660134908
+  },
+  {
+    "id": "-548,-2413",
+    "street": "Original route abeckett",
+    "station": 325.25,
+    "x": -134.85983463364857,
+    "z": -607.0421913361338,
+    "geo": [
+      -38.631531570183036,
+      145.72845116874964
+    ],
+    "colliderDepthM": 0.2445004277600431,
+    "displayHullSeparatingAxisGapM": -0.18541907528891954
+  },
+  {
+    "id": "-545,-2441",
+    "street": "Original route abeckett",
+    "station": 330.5,
+    "x": -134.2197884299837,
+    "z": -612.2529949288979,
+    "geo": [
+      -38.631484629601076,
+      145.72845851951917
+    ],
+    "colliderDepthM": 0.13205505324036315,
+    "displayHullSeparatingAxisGapM": -0.11924293476610615
+  },
+  {
+    "id": "-541,-2470",
+    "street": "Original route abeckett",
+    "station": 337.25,
+    "x": -134.11338623119502,
+    "z": -618.9723975001169,
+    "geo": [
+      -38.631424099078,
+      145.72845974152162
+    ],
+    "colliderDepthM": 1.1465734363513107,
+    "displayHullSeparatingAxisGapM": -0.9811699102882345
+  },
+  {
+    "id": "3785,-4218",
+    "street": "Original route cuttriss",
+    "station": 87,
+    "x": 945.1161472136182,
+    "z": -1054.7362006468811,
+    "geo": [
+      -38.627498599650956,
+      145.74085442102185
+    ],
+    "colliderDepthM": 0.8420128164319489,
+    "displayHullSeparatingAxisGapM": -0.8162759363804071
+  },
+  {
+    "id": "3785,-4218",
+    "street": "Cuttriss Street return left lane",
+    "station": 766.5,
+    "x": 945.0686939390768,
+    "z": -1054.5766147510853,
+    "geo": [
+      -38.62750003725164,
+      145.74085387603296
+    ],
+    "colliderDepthM": 0.8170057833303619,
+    "displayHullSeparatingAxisGapM": -0.791268435293432
+  },
+  {
+    "id": "3765,-4077",
+    "street": "Original route cuttriss",
+    "station": 122.75,
+    "x": 940.1896870602018,
+    "z": -1019.3272682941991,
+    "geo": [
+      -38.62781757461551,
+      145.74079784186722
+    ],
+    "colliderDepthM": 0.8420154701169672,
+    "displayHullSeparatingAxisGapM": -0.8174327497832792
+  },
+  {
+    "id": "3765,-4077",
+    "street": "Cuttriss Street return left lane",
+    "station": 730,
+    "x": 940.0388781766142,
+    "z": -1018.4248404456024,
+    "geo": [
+      -38.627825703973606,
+      145.74079610986516
+    ],
+    "colliderDepthM": 0.8170031040881084,
+    "displayHullSeparatingAxisGapM": -0.7924200947683175
+  },
+  {
+    "id": "3647,-3350",
+    "street": "Cuttriss Street forward left lane",
+    "station": 403.5,
+    "x": 912.7997024321706,
+    "z": -837.3028634088975,
+    "geo": [
+      -38.62945730855377,
+      145.74048327478906
+    ],
+    "colliderDepthM": 0.8170026350140228,
+    "displayHullSeparatingAxisGapM": -0.797338457166461
+  },
+  {
+    "id": "3613,-3067",
+    "street": "Cuttriss Street forward left lane",
+    "station": 474.75,
+    "x": 904.3106030218925,
+    "z": -766.5603889601699,
+    "geo": [
+      -38.630094579343385,
+      145.74038577961943
+    ],
+    "colliderDepthM": 0.8170026002378983,
+    "displayHullSeparatingAxisGapM": -0.7975436175254345
+  },
+  {
+    "id": "3576,-2764",
+    "street": "Cuttriss Street forward left lane",
+    "station": 551,
+    "x": 895.0261808648116,
+    "z": -690.8850012583439,
+    "geo": [
+      -38.63077628739008,
+      145.74027915036828
+    ],
+    "colliderDepthM": 0.8170027548960828,
+    "displayHullSeparatingAxisGapM": -0.7971040823738349
+  },
+  {
+    "id": "3566,-1895",
+    "street": "Cuttriss Street forward left lane",
+    "station": 772.75,
+    "x": 893.1839923850189,
+    "z": -471.14109152057756,
+    "geo": [
+      -38.63275581066747,
+      145.74025799329735
+    ],
+    "colliderDepthM": 0.8170199130304179,
+    "displayHullSeparatingAxisGapM": -0.7958145332956974
+  },
+  {
+    "id": "3662,-1526",
+    "street": "Cuttriss Street return left lane",
+    "station": 83,
+    "x": 914.8085078246312,
+    "z": -378.9665709123726,
+    "geo": [
+      -38.63358614816963,
+      145.74050634541328
+    ],
+    "colliderDepthM": 0.8170243050582731,
+    "displayHullSeparatingAxisGapM": -0.7934370868366614
+  },
+  {
+    "id": "3548,-2103",
+    "street": "Cuttriss Street return left lane",
+    "station": 232.25,
+    "x": 885.9618062809374,
+    "z": -525.376917116968,
+    "geo": [
+      -38.63226723703935,
+      145.7401750483081
+    ],
+    "colliderDepthM": 0.8170228037017673,
+    "displayHullSeparatingAxisGapM": -0.7931992528315277
+  },
+  {
+    "id": "3554,-2415",
+    "street": "Cuttriss Street return left lane",
+    "station": 311.5,
+    "x": 887.4044664246522,
+    "z": -603.2845093553178,
+    "geo": [
+      -38.63156542058171,
+      145.74019161689665
+    ],
+    "colliderDepthM": 0.8170029920961678,
+    "displayHullSeparatingAxisGapM": -0.7953931543614772
+  },
+  {
+    "id": "3709,-3677",
+    "street": "Cuttriss Street return left lane",
+    "station": 629.5,
+    "x": 926.1896870877591,
+    "z": -918.883643415517,
+    "geo": [
+      -38.62872240284829,
+      145.74063705539197
+    ],
+    "colliderDepthM": 0.8170000004769303,
+    "displayHullSeparatingAxisGapM": -0.7867197846161389
+  },
+  {
+    "id": "3837,-4595",
+    "street": "Cuttriss Street return left lane",
+    "station": 859.75,
+    "x": 957.9188620979447,
+    "z": -1146.936977117339,
+    "geo": [
+      -38.62666802562761,
+      145.74100145697926
+    ],
+    "colliderDepthM": 0.8170062076396178,
+    "displayHullSeparatingAxisGapM": -0.7850054208876145
+  },
+  {
+    "id": "3857,-4759",
+    "street": "Cuttriss Street return left lane",
+    "station": 903,
+    "x": 963.2854693250237,
+    "z": -1189.8796805042293,
+    "geo": [
+      -38.626281184048935,
+      145.74106309111227
+    ],
+    "colliderDepthM": 0.8170052712307544,
+    "displayHullSeparatingAxisGapM": -0.794834356984893
+  },
+  {
+    "id": "-278,-1366",
+    "street": "A'Beckett Street forward left lane",
+    "station": 14.25,
+    "x": -70.64601734090093,
+    "z": -340.0649205192342,
+    "geo": [
+      -38.6339365866531,
+      145.72918864827568
+    ],
+    "colliderDepthM": 0.45446723718974846,
+    "displayHullSeparatingAxisGapM": -0.46672949965523003
+  },
+  {
+    "id": "-1033,-1460",
+    "street": "A'Beckett Street forward left lane",
+    "station": 199.5,
+    "x": -254.50291405278278,
+    "z": -363.0608839641479,
+    "geo": [
+      -38.633729431674475,
+      145.72707709810214
+    ],
+    "colliderDepthM": 0.40230858512412604,
+    "displayHullSeparatingAxisGapM": -0.3703510722837109
+  },
+  {
+    "id": "-1060,-1463",
+    "street": "A'Beckett Street forward left lane",
+    "station": 207.75,
+    "x": -262.69713360138155,
+    "z": -364.01874238244534,
+    "geo": [
+      -38.63372080298011,
+      145.72698298955348
+    ],
+    "colliderDepthM": 0.44107327126212503,
+    "displayHullSeparatingAxisGapM": -0.4383720960352093
+  },
+  {
+    "id": "-1252,-1488",
+    "street": "A'Beckett Street forward left lane",
+    "station": 262,
+    "x": -316.45918895632184,
+    "z": -370.9635688951479,
+    "geo": [
+      -38.63365824176621,
+      145.7263655458821
+    ],
+    "colliderDepthM": 0.41234571924568864,
+    "displayHullSeparatingAxisGapM": -0.3998778745436198
+  },
+  {
+    "id": "-1361,-1503",
+    "street": "A'Beckett Street forward left lane",
+    "station": 287,
+    "x": -341.24360677493223,
+    "z": -374.2396526575607,
+    "geo": [
+      -38.633628729758016,
+      145.72608090308282
+    ],
+    "colliderDepthM": 0.2656140890957467,
+    "displayHullSeparatingAxisGapM": -0.25503035238983784
+  },
+  {
+    "id": "-1388,-1506",
+    "street": "A'Beckett Street forward left lane",
+    "station": 293.75,
+    "x": -347.9353799944962,
+    "z": -375.12422020399765,
+    "geo": [
+      -38.63362076129122,
+      145.72600404975202
+    ],
+    "colliderDepthM": 0.4066598839890211,
+    "displayHullSeparatingAxisGapM": -0.3998274329340461
+  },
+  {
+    "id": "-1445,-1514",
+    "street": "A'Beckett Street forward left lane",
+    "station": 310,
+    "x": -364.04526356122744,
+    "z": -377.25368047514326,
+    "geo": [
+      -38.63360157843341,
+      145.72581903179483
+    ],
+    "colliderDepthM": 0.2913330621235345,
+    "displayHullSeparatingAxisGapM": -0.28518814489711986
+  },
+  {
+    "id": "-1495,-1520",
+    "street": "A'Beckett Street forward left lane",
+    "station": 322.5,
+    "x": -376.43747163670685,
+    "z": -378.89172168769124,
+    "geo": [
+      -38.63358682243533,
+      145.72567671040477
+    ],
+    "colliderDepthM": 0.4422467053865825,
+    "displayHullSeparatingAxisGapM": -0.43812699064949356
+  },
+  {
+    "id": "-1521,-1524",
+    "street": "A'Beckett Street forward left lane",
+    "station": 328,
+    "x": -381.89004295933154,
+    "z": -379.6124615656574,
+    "geo": [
+      -38.633580329780465,
+      145.7256140889958
+    ],
+    "colliderDepthM": 0.30265359341480313,
+    "displayHullSeparatingAxisGapM": -0.29558324169067873
+  },
+  {
+    "id": "-1547,-1527",
+    "street": "A'Beckett Street forward left lane",
+    "station": 333.5,
+    "x": -387.3426164464721,
+    "z": -380.3331990220327,
+    "geo": [
+      -38.63357383714741,
+      145.72555146756196
+    ],
+    "colliderDepthM": 0.41090072476711725,
+    "displayHullSeparatingAxisGapM": -0.4038309103735287
+  },
+  {
+    "id": "-1572,-1531",
+    "street": "A'Beckett Street forward left lane",
+    "station": 340.5,
+    "x": -394.282233880585,
+    "z": -381.2505269914702,
+    "geo": [
+      -38.63356557356426,
+      145.72547176780276
+    ],
+    "colliderDepthM": 0.2386418949692749,
+    "displayHullSeparatingAxisGapM": -0.23150435851636075
+  },
+  {
+    "id": "-1628,-1538",
+    "street": "A'Beckett Street forward left lane",
+    "station": 355,
+    "x": -408.6572083537923,
+    "z": -383.1506612126116,
+    "geo": [
+      -38.63354845654871,
+      145.72530667483977
+    ],
+    "colliderDepthM": 0.33827441436174266,
+    "displayHullSeparatingAxisGapM": -0.33311621417186643
+  },
+  {
+    "id": "-1653,-1541",
+    "street": "A'Beckett Street forward left lane",
+    "station": 360.25,
+    "x": -413.86193746576316,
+    "z": -383.8386394611305,
+    "geo": [
+      -38.633542259021056,
+      145.72524689983618
+    ],
+    "colliderDepthM": 0.41376236618781015,
+    "displayHullSeparatingAxisGapM": -0.4098592812495667
+  },
+  {
+    "id": "-1681,-1545",
+    "street": "A'Beckett Street forward left lane",
+    "station": 370.75,
+    "x": -424.2713922254434,
+    "z": -385.2145942591378,
+    "geo": [
+      -38.63352986398105,
+      145.7251273498688
+    ],
+    "colliderDepthM": 0.33969022719825914,
+    "displayHullSeparatingAxisGapM": -0.31630669320003335
+  },
+  {
+    "id": "-1657,-1508",
+    "street": "A'Beckett Street return left lane",
+    "station": 17.75,
+    "x": -412.95361810381587,
+    "z": -378.3220391546425,
+    "geo": [
+      -38.633591954317424,
+      145.7252573316554
+    ],
+    "colliderDepthM": 0.41262263466209514,
+    "displayHullSeparatingAxisGapM": -0.4244328087297049
+  },
+  {
+    "id": "-1633,-1505",
+    "street": "A'Beckett Street return left lane",
+    "station": 26.25,
+    "x": -404.52691696885046,
+    "z": -377.20816843414934,
+    "geo": [
+      -38.6336019884204,
+      145.72535411019655
+    ],
+    "colliderDepthM": 0.4554144952595237,
+    "displayHullSeparatingAxisGapM": -0.4671610627829068
+  },
+  {
+    "id": "-1605,-1501",
+    "street": "A'Beckett Street return left lane",
+    "station": 30,
+    "x": -400.80925282369526,
+    "z": -376.7167551480966,
+    "geo": [
+      -38.63360641522813,
+      145.72539680663334
+    ],
+    "colliderDepthM": 0.3812787198770692,
+    "displayHullSeparatingAxisGapM": -0.39396893869860605
+  },
+  {
+    "id": "-1577,-1497",
+    "street": "A'Beckett Street return left lane",
+    "station": 38.75,
+    "x": -392.1347250789996,
+    "z": -375.5701103358637,
+    "geo": [
+      -38.63361674457059,
+      145.7254964314007
+    ],
+    "colliderDepthM": 0.3072255021152741,
+    "displayHullSeparatingAxisGapM": -0.3223856374905836
+  },
+  {
+    "id": "-1525,-1491",
+    "street": "A'Beckett Street return left lane",
+    "station": 53.25,
+    "x": -377.75975157438967,
+    "z": -373.6699687871951,
+    "geo": [
+      -38.63363386165215,
+      145.72566152435257
+    ],
+    "colliderDepthM": 0.5237962197503789,
+    "displayHullSeparatingAxisGapM": -0.5325054827896452
+  },
+  {
+    "id": "-1474,-1484",
+    "street": "A'Beckett Street return left lane",
+    "station": 65.75,
+    "x": -365.3675434989103,
+    "z": -372.0319275746471,
+    "geo": [
+      -38.63364861765023,
+      145.72580384574263
+    ],
+    "colliderDepthM": 0.45962661552895434,
+    "displayHullSeparatingAxisGapM": -0.4736280924988705
+  },
+  {
+    "id": "-1449,-1480",
+    "street": "A'Beckett Street return left lane",
+    "station": 69.25,
+    "x": -361.8977253845128,
+    "z": -371.5732749250323,
+    "geo": [
+      -38.63365274933969,
+      145.72584369573016
+    ],
+    "colliderDepthM": 0.2873352286418801,
+    "displayHullSeparatingAxisGapM": -0.30269896886022707
+  },
+  {
+    "id": "-1337,-1466",
+    "street": "A'Beckett Street return left lane",
+    "station": 98.25,
+    "x": -333.1478067818249,
+    "z": -367.77298804972673,
+    "geo": [
+      -38.63368698353685,
+      145.72617388130766
+    ],
+    "colliderDepthM": 0.48669793867978506,
+    "displayHullSeparatingAxisGapM": -0.5135528122362985
+  },
+  {
+    "id": "-1284,-1459",
+    "street": "A'Beckett Street return left lane",
+    "station": 113.5,
+    "x": -318.0293130450332,
+    "z": -365.7745768981957,
+    "geo": [
+      -38.63370498586236,
+      145.7263475134022
+    ],
+    "colliderDepthM": 0.4881127701748139,
+    "displayHullSeparatingAxisGapM": -0.5193590014220035
+  },
+  {
+    "id": "-1201,-1448",
+    "street": "A'Beckett Street return left lane",
+    "station": 133,
+    "x": -298.6974705084487,
+    "z": -363.21920306051913,
+    "geo": [
+      -38.63372800548552,
+      145.72656953474703
+    ],
+    "colliderDepthM": 0.4810048706230217,
+    "displayHullSeparatingAxisGapM": -0.5045185708097506
+  },
+  {
+    "id": "-1064,-1430",
+    "street": "A'Beckett Street return left lane",
+    "station": 163,
+    "x": -268.90683394681446,
+    "z": -359.3581912467858,
+    "geo": [
+      -38.63376278671231,
+      145.72691167270827
+    ],
+    "colliderDepthM": 0.38518890030740494,
+    "displayHullSeparatingAxisGapM": -0.39472955057078707
+  },
+  {
+    "id": "-1037,-1427",
+    "street": "A'Beckett Street return left lane",
+    "station": 169.75,
+    "x": -262.20248494546786,
+    "z": -358.57449310288337,
+    "geo": [
+      -38.63376984651533,
+      145.72698867046876
+    ],
+    "colliderDepthM": 0.4238913347456368,
+    "displayHullSeparatingAxisGapM": -0.4306866190497658
+  },
+  {
+    "id": "-393,-1347",
+    "street": "A'Beckett Street return left lane",
+    "station": 338.5,
+    "x": -94.77492210144112,
+    "z": -337.9121664863319,
+    "geo": [
+      -38.63395597934855,
+      145.72891153387886
+    ],
+    "colliderDepthM": 0.2794092725179258,
+    "displayHullSeparatingAxisGapM": -0.27783570403374824
+  }
+]

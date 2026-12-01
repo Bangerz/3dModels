@@ -82,3 +82,5 @@ Both worst frames occurred on the eighth boosted Cuttriss bend. The new one came
 [Build hashes, frame and temperature measurements, and forward/reverse wall checks](corrected-host.json)
 
 [Five real-control scenarios at both frame targets, with and without a late frame](controls-matrix/results.md)
+
+[Mapped pavement steps and the parked-ute near miss on A’Beckett and Cuttriss routes](coordinate-checks/README.md)

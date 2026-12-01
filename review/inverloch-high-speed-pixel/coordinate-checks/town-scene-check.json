@@ -1,0 +1,47 @@
+{
+  "source": "Staged combined v54 loaded in headless Chrome, Medium, then same page with only the committed parked-vehicle shape registration substituted.",
+  "baseline": {
+    "host": "cf98c6714cfee5d8199491ac1c2c0643e54d10d5c6d03ad0d998a37ade3b4523",
+    "model": "f16f466a4671461dbe4bb47c12417a407432b462cb6f594aa2a9161e2b543cc9",
+    "map": "95eb43ae2919c9123e8da46fe41df3731d559607228a6ada0836ed7c6644e7f0",
+    "three": "218b9f9420af1ee2b773fa066cee0eeb52f7ac76ca2fa11b11b732c1ba0a6e39"
+  },
+  "before": {
+    "wholeTown": true,
+    "parkedKey": "-599,-2011",
+    "edges": 4,
+    "depth": 0.004833821836828789,
+    "sideDepth": 0.004831427111033348,
+    "sweeps": [
+      [
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        false,
+        true
+      ]
+    ]
+  },
+  "after": {
+    "wholeTown": true,
+    "parkedKey": "-599,-2011",
+    "edges": 8,
+    "depth": 0,
+    "sideDepth": 0.04128853558179024,
+    "sweeps": [
+      [
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false
+      ]
+    ]
+  }
+}

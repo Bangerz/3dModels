@@ -1,0 +1,28 @@
+# A’Beckett and Cuttriss route checks
+
+The survey covered both travel lanes of the mapped roads, the 633 m pose replay and the five native-control trajectories from cycle eight of the corrected Pixel 7 drive. The boosted bend was outside the earlier Cuttriss survey. On Medium, 226,269 paved samples produced zero terrain penetrations and zero pairs of interior asphalt faces within 1 mm at the top surface. Paint and other decorative overlays were outside this measurement. All 46 parked blockers encountered in the wider survey corresponded to a visible vehicle. The actual boosted pixel trajectory crossed zero mapped blockers. [Survey data](survey.json.gz) · [Parked vehicle comparisons](parked-checks.json)
+
+## Four approach roads
+
+A desktop Chrome run drove the native ute on identical timed controls through each junction at approximately 55 km/h on Medium. Each pair used the same host HTML and town map. The original renderer was the Pixel-tested v54. A local renderer combines that source with the [four-junction change](https://github.com/Ashley-Pettit/ai-forge/commit/5a434a7a2d5d3d8b0d9a53a0826be550381594cf). The step is the absolute road-height change over 12 mm of travel. The western A’Beckett approach uses a clear lane beside a parked vehicle.
+
+| Junction | Latitude, longitude | Step before → after | Peak car-body pitch rate before → after |
+|---|---|---:|---:|
+| Cuttriss / Inverloch–Venus Bay Road | -38.625896, 145.741123 | 79.86 → 0.13 mm | 21.2 → 2.3 °/s |
+| Cuttriss / The Esplanade | -38.634292, 145.740600 | 40.01 → 0.10 mm | 11.9 → 1.8 °/s |
+| A’Beckett / Sandy Mount Avenue | -38.633541, 145.725129 | 94.02 → 1.25 mm | 22.7 → 13.1 °/s |
+| A’Beckett / Ramsey Boulevard | -38.633996, 145.729254 | 80.87 → 0.08 mm | 20.4 → 4.3 °/s |
+
+The four joins add 309 pavement triangles per surveyed tier and 805 gzip bytes to the combined renderer. There is no additional per-frame game logic. The largest body-height deviation from the straight 8 m chord increased on the eastern A’Beckett crossing from 14.5 to 22.2 mm, while its peak pitch rate fell. Adjacent Ramsey roundabout arms and the separate eastern town-centre pavement boundary require their own checks.
+
+![Measured before and after road profiles](junction-profiles.png)
+
+[Native-control crossings, input and build hashes](matched-crossings.json) · [Before geometry](native-before.json.gz) · [After geometry](native-after.json.gz)
+
+## Reilly Street parked ute
+
+At −38.632434°, 145.728308° the original rectangular blocker clipped the player by 4.83 mm. The rendered ute left 103–110 mm of clearance across Low through Ultra. Fitting this bay’s original parked pose gives the player 67.82 mm of clearance and preserves the real side contact 0.67 m earlier on the trace. The full-town host accepted both clear travel directions and both player headings. Taking, relocating, hiding and restoring the ute are covered by the collision fixture.
+
+![Reilly Street near miss and exact collider outlines](reilly-parked-snag.png)
+
+[Footprints and preset measurements](reilly-parked-snag.json) · [Full-town before and after collision checks](town-scene-check.json)
